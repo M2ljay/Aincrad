@@ -1,0 +1,86 @@
+# Entry. Entity IDs marked EDIT are filled in once paired.
+
+script:
+  leaving_home:
+    alias: Leaving home
+    description: >
+      Heading-out routine: tells the person anything open or unlocked, then
+      turns off lights, media and the AC. Use for "I'm heading out",
+      "I'm leaving", or the leaving button by the door.
+    sequence:
+      - variables:
+          open_now: "{{ state_attr('sensor.open_doors_and_windows', 'names') | reject('search', '(?i)front door|entry') | list }}"
+          unlocked: "{{ state_attr('sensor.unlocked_locks', 'names') }}"
+      - if: "{{ open_now | count > 0 or unlocked | count > 0 }}"
+        then:
+          - action: script.jarvis_speak
+            data:
+              message: >
+                Before you go: {{ (open_now + unlocked) | join(', ') }}
+                {{ 'is' if (open_now + unlocked) | count == 1 else 'are' }} still
+                {{ 'open' if unlocked | count == 0 else 'open or unlocked' }}.
+        else:
+          - action: script.jarvis_speak
+            data:
+              message: "All secure. Lights off in a moment."
+      - delay: "00:00:30"
+      - action: light.turn_off
+        target: {entity_id: all}
+      - action: media_player.media_pause
+        target: {entity_id: all}
+        continue_on_error: true
+      - action: climate.turn_off
+        target: {entity_id: all}
+        continue_on_error: true
+
+automation:
+  # Leaving button by the door: press = leaving, hold = I'm home.
+  - id: entry_button
+    alias: "Entry: leaving / home button"
+    triggers:
+      - trigger: state                 # Zigbee2MQTT exposes button presses as an "action" sensor
+        entity_id: sensor.entry_button_action               # EDIT
+        to: single
+        id: leave
+      - trigger: state
+        entity_id: sensor.entry_button_action               # EDIT
+        to: hold
+        id: home
+    actions:
+      - if: "{{ trigger.id == 'leave' }}"
+        then:
+          - action: script.leaving_home
+        else:
+          - action: input_boolean.turn_off
+            target: {entity_id: input_boolean.sleep_mode}
+          - action: light.turn_on
+            target: {area_id: living_room}
+            data: {brightness_pct: 80}
+            continue_on_error: true
+
+  # Knock on the front door (vibration while it stays shut).
+  - id: entry_knock
+    alias: "Entry: someone's knocking"
+    mode: single
+    max_exceeded: silent
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.front_door_vibration       # EDIT
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: binary_sensor.front_door                 # EDIT (contact)
+        state: "off"
+        for: "00:00:10"
+    actions:
+      - if: "{{ states.person | selectattr('state', 'eq', 'home') | list | count > 0 }}"
+        then:
+          - action: script.jarvis_speak
+            data:
+              message: "Someone's knocking at the front door."
+        else:
+          - action: notify.household
+            data:
+              title: Knock at the door
+              message: "Someone knocked at {{ now().strftime('%-I:%M %p') }} while nobody was home."
+      - delay: "00:01:00"

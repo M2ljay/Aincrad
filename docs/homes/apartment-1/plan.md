@@ -1,5 +1,9 @@
 # Apartment 1: plan
 
+**Start with [summary.md](summary.md)** for totals and buying order. The room
+plans in `rooms/` are the detailed, current versions; the sections below are
+the original overview.
+
 One bedroom, one bath, about 750 sq ft, on the ground floor with a patio. Open kitchen and living/dining (25'x18')
 with a sliding door to the patio, bedroom (15'x11') with a walk-in closet,
 bathroom with the stacked washer/dryer beside it, three hall/entry closets.
