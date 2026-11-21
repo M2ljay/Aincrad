@@ -74,12 +74,25 @@ Everything below is renter-friendly: no wiring, no drilling.
 
 About **$1,300-1,500 in total**, or **~$875 without phase 6**. Each phase works on its own.
 
-## Heating and cooling
+## Heating and cooling (from photos, Nov 2026)
 
-Not shown on the plan. In apartments like this (in-unit washer/dryer,
-balcony) heating and cooling are often per-unit and tenant-paid. To check:
-- A **thermostat on a wall** (often in the hallway) means it's yours.
-- One of the hall closets holding a **large unit with a filter** (air
-  handler) confirms it.
-- An electric bill that rises in summer/winter points the same way.
-If it's yours, a smart thermostat is a reversible swap, with the landlord's OK.
+**Heat: hot-water baseboard.** Fin-tube baseboard along the walls, fed by the
+building's boiler; the apartment's breaker panel has no heating circuit (its
+circuits are range, dryer, washer, A.C., kitchen plugs). The wall thermostat
+(White-Rodgers, non-programmable) may open a valve for this unit's loop, or it
+may be left over. Test: set it to HEAT, 5°F above room temperature, and check
+whether the baseboard pipes warm within 30 minutes (and back off when lowered).
+
+- **If it responds:** a smart thermostat can replace it (landlord's OK, keep
+  the original). It's likely a 2-wire heat-only connection, which narrows the
+  choice: check the wires before buying.
+- **If not:** heat is the building's. Jarvis still tracks temperature per room
+  and can tell you when it's too cold to report to the landlord.
+
+**Cooling: Frigidaire through-the-wall AC** with an IR remote. Controlled by
+an IR blaster (Broadlink RM4 Mini, ~$25) placed with a clear line of sight to
+the unit, plus the SmartIR integration (installed via HACS), which provides
+ready-made Frigidaire remote codes. The result is a normal thermostat card in
+Home Assistant: mode, temperature, fan speed, and voice control
+("Jarvis, cool the bedroom to 70"). Use a room temperature sensor for the
+reading, since the unit doesn't report its state back.
