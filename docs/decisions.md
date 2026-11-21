@@ -5,6 +5,7 @@ made that someone (or a future Claude session) might otherwise undo.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-21 | Buying order: comfort and entertainment first; cat and safety phases last | User's priority. |
 | 2026-11-21 | Litter box in the utility closet (door held ajar, VINDSTYRKA inside, STARKVIND in the hallway) | Quieter than the bathroom (washer/dryer), keeps dust and odour away from the shower; away from the feeding station. Breaker panel kept clear. |
 | 2026-11-21 | Patio left out of the plan (sitting space); only its door is secured | User's choice. |
 | 2026-11-21 | Music: YouTube Music and Apple Music through Music Assistant; new speakers must support both AirPlay 2 and Google Cast | Household services. Cast lets the Fold's YouTube Music app play directly; AirPlay covers the iPhone and Macs; both are fallbacks if a Music Assistant provider needs attention. |

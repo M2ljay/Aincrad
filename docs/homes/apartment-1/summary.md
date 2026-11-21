@@ -25,18 +25,18 @@ local voice software free.
 
 Each phase works on its own. Spread it out however suits.
 
-| Phase | What | ~Cost | Why now |
+| Phase | What | ~Cost | Notes |
 |---|---|---|---|
 | **1. Foundation** | SLZB-MR1, USB-C Ethernet adapter, 8-port switch, living-room Voice PE | ~$180 | Brings Jarvis online; everything else plugs into this |
-| **2. Safety** | All leak sensors, door/window contacts, smoke alarm, patio door bar, freezer probe, front-door vibration sensor | ~$350 | Protects the home (and the deposit) from day one |
-| **3. Cat-ready** | Feeder, fountain kit, litter kit (sensor, VINDSTYRKA, hallway STARKVIND, latch), check houseplants | ~$500 | The cat is coming soon |
-| **4. Shower music** | Sonos Roam 2, bathroom Voice PE, Music Assistant switched on | ~$240 | A must |
-| **5. Bedroom** | Lighting, FP2, buttons, blackout curtain + motor, blind motor, AIR-1, purifier | ~$1,000 | Sleep and daily comfort |
-| **6. Living room** | Lighting and TV sync, FP2, Tap Dial, air mouse, blinds, IR blaster, AIR-1, purifier | ~$900 | Evenings, gaming, films |
-| **7. Kitchen and bathroom** | Lights, motion, appliance plugs, dishwasher sensor, fan Bot, toe-kick light | ~$550 | Everyday convenience |
-| **8. Climate** | Bedroom portable AC with heat (before summer) | ~$380 | Seasonal |
-| **9. Extras** | Kitchen tablet, kitchen Voice PE, Cube, scale, SwitchBot coffee Bot, camera | ~$500 | When it's fun |
-| **10. Sound system** | Receiver, bookshelf pair, sealed sub | ~$1,750+ | Low priority, staged |
+| **2. Shower music** | Sonos Roam 2, bathroom Voice PE, Music Assistant switched on | ~$240 | A must |
+| **3. Bedroom** | Lighting, FP2, buttons, blackout curtain + motor, blind motor, AIR-1, purifier | ~$1,000 | Sleep and daily comfort |
+| **4. Living room** | Lighting and TV sync, FP2, Tap Dial, air mouse, blinds, IR blaster, AIR-1, purifier | ~$900 | Evenings, gaming, films |
+| **5. Kitchen and bathroom** | Lights, motion, appliance plugs, dishwasher sensor, fan Bot, toe-kick light | ~$550 | Everyday convenience |
+| **6. Climate** | Bedroom portable AC with heat (before summer) | ~$380 | Seasonal |
+| **7. Extras** | Kitchen tablet, kitchen Voice PE, Cube, scale, SwitchBot coffee Bot, camera | ~$500 | When it's fun |
+| **8. Sound system** | Receiver, bookshelf pair, sealed sub | ~$1,750+ | Staged |
+| **9. Cat** | Feeder, fountain kit, litter kit (sensor, VINDSTYRKA, hallway STARKVIND, latch) | ~$500 | Smart extras; the cat needs only ordinary bowls and a litter box on day one. Check houseplants against the ASPCA list before arrival regardless. |
+| **10. Safety** | Leak sensors, door/window contacts, Zigbee smoke alarm, patio door bar, freezer probe, front-door vibration sensor | ~$350 | The landlord's smoke alarms cover the basics meanwhile; the ground-floor alerts and leak alarms start working once these arrive |
 
 ## Software, alongside phase 1 (free)
 
