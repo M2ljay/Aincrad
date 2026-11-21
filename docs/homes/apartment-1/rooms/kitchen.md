@@ -8,8 +8,9 @@ CREAMi. On the rack in the dining corner: microwave, air fryer, blender, juicer.
 
 Confirmed: the wall switch hidden behind the tall rack runs the flush ceiling
 light. Still to check: the pendant takes a standard bulb. Cooking: a few times
-a week. The cat station goes next to the counter. A Zevo plug-in insect trap
-under the left cabinet (gnats).
+a week. The cat's feeding station goes next to the kitchen bin, at the
+hallway end of the kitchen. A Zevo plug-in insect trap under the left cabinet
+(fruit flies and fungus gnats).
 
 ## Lighting
 
@@ -54,27 +55,35 @@ under the left cabinet (gnats).
 - Fridge stays off smart plugs (too easy to switch off by accident); the
   freezer probe covers it.
 
-## Cat station (next to the counter)
+## Cat feeding station (next to the kitchen bin)
 
 | Item | Role |
 |---|---|
 | Aqara Pet Feeder C1 (Zigbee) | Scheduled meals, "has the cat been fed?", missed-meal and low-food alerts |
 | Water fountain + Zigbee smart plug + leak sensor under it | Runtime and filter reminders, spill alert |
 
-Keep it out of the walkway at the open end of the galley, away from the range.
+Leave a little space between the bowls and the bin: a closed-lid pedal bin
+(as you have) keeps the cat out of it, but food next to rubbish draws fruit
+flies. Keep the fountain where splashes land on the floor, not the wall.
 
-## Gnats
+## Gnats (fruit flies and fungus gnats)
 
-The Zevo trap catches adults; stopping them means finding where they breed:
-- **Drain flies** (fuzzy, moth-like, near the sink): the drain. Clean it with a
-  brush and an enzyme drain cleaner for a week.
-- **Fruit flies** (tan, red eyes, near fruit and the bin): ripe produce, the
-  bin, recycling. Fridge the fruit, empty the bin more often.
-- **Fungus gnats** (black, near houseplants): overwatered soil. Let the top
-  inch dry out.
-The Zevo is pet-safe (light and a sticky pad, no insecticide), so it can stay
-when the cat arrives. Once the cat's here, keep an eye on the cat food:
-standing wet food draws flies.
+The Zevo trap catches adults; these steps stop the breeding:
+- **Fruit flies:** ripe fruit into the fridge, bin and recycling emptied more
+  often and rinsed; a small cup of cider vinegar with a drop of dish soap
+  catches the rest.
+- **Fungus gnats:** they breed in damp houseplant soil. Let the top inch dry
+  out between waterings, water from below where possible, and add BTI
+  ("mosquito bits") to the watering can for a few weeks; it kills the larvae
+  and is harmless to people and pets.
+- **Tech help (optional):** Zigbee soil-moisture sensors in the pots (~$15
+  each) tell Jarvis when a plant actually needs water, which ends
+  overwatering, the main cause of fungus gnats.
+- **Before the cat arrives:** check every houseplant against the ASPCA's
+  toxic-plant list. Lilies are dangerous to cats even in small amounts;
+  pothos, snake plants and several other common ones are toxic too.
+
+The Zevo is pet-safe (light and a sticky pad, no insecticide), so it can stay.
 
 ## Kitchen display
 

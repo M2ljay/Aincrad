@@ -108,7 +108,7 @@ can be reached from outside and passers-by can see in after dark.
 
 | Item | Role |
 |---|---|
-| Feeder and fountain | At the cat station next to the kitchen counter (see kitchen.md) |
+| Feeder and fountain | At the feeding station next to the kitchen bin (see kitchen.md) |
 | Litter box: vibration sensor on it + AIR-1 nearby | Logs visits, reminds you to scoop after a set number, flags odour (VOC). Self-cleaning boxes are mostly cloud-only, so not the default. |
 | Litter location | **Bathroom:** has an exhaust fan and easy-clean floors, but it's small and next to the washer/dryer, whose noise and vibration can put a cat off. **Front closet:** quieter and out of sight; needs the door held ajar (a no-drill door stop or latch strap) and a small purifier, since closets don't ventilate. The sensors work the same in either. |
 | Purifier near the litter box: IKEA STARKVIND (Zigbee) | Second purifier for this big space; auto mode follows PM2.5 |
@@ -187,7 +187,7 @@ prices. Sound system listed separately (staged, low priority, not in the total).
 | 14 | 1 | Broadlink RM4 Mini | Controls the Frigidaire AC by IR | $25 |
 | 15 | 1 | Apollo AIR-1 | CO2, PM2.5, VOC, temperature for the room; drives the purifier | $100 |
 | 16 | 1 | IKEA STARKVIND purifier (Zigbee) | Living/dining air (a second one goes by the litter box) | $230 |
-| **Cat** (the feeder and fountain are in the kitchen list: the station is by the counter) |||||
+| **Cat** (the feeder and fountain are in the kitchen list: the station is by the kitchen bin) |||||
 | 17 | 1 | Indoor camera with local RTSP (Reolink E1 Pro), optional | Check on the cat from any device; covers the patio door too | $50 |
 | | | | **Total** | **~$1,195** |
 

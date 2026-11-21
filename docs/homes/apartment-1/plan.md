@@ -62,6 +62,8 @@ Detailed plan: [rooms/bedroom.md](rooms/bedroom.md). Summary:
 - Robot vacuum with Home Assistant support (open plan + hard floors suit one
   well); runs when everyone has left.
 - Zigbee mesh: the plugs act as repeaters, so coverage is easy at this size.
+- Optional: Zigbee soil-moisture sensors in the houseplants (~$15 each):
+  water only when needed, which stops fungus gnats.
 
 ## Windows
 
