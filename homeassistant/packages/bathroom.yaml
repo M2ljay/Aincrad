@@ -1,0 +1,86 @@
+# Bathroom and laundry. Entity IDs marked EDIT are filled in once paired.
+# Bathroom devices go in the Area "Bathroom" (area id: bathroom).
+
+template:
+  - binary_sensor:
+      # Motion sensors miss someone standing still behind a shower curtain, so:
+      # door shut + motion since it shut = occupied until the door opens again.
+      - name: Bathroom occupied
+        unique_id: bathroom_occupied
+        state: >
+          {% set door_open = is_state('binary_sensor.bathroom_door', 'on') %}      {# EDIT #}
+          {% set motion = is_state('binary_sensor.bathroom_motion_occupancy', 'on') %}  {# EDIT #}
+          {% set door_changed = states.binary_sensor.bathroom_door.last_changed if states.binary_sensor.bathroom_door else now() %}
+          {% set motion_changed = states.binary_sensor.bathroom_motion_occupancy.last_changed if states.binary_sensor.bathroom_motion_occupancy else now() %}
+          {{ motion or (not door_open and motion_changed > door_changed) }}
+
+automation:
+  - id: bathroom_lights
+    alias: "Bathroom: lights follow occupancy"
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.bathroom_occupied
+    actions:
+      - choose:
+          - conditions: "{{ trigger.to_state.state == 'on' and is_state('input_boolean.sleep_mode', 'on') }}"
+            sequence:     # 3am: only the toe-kick strip, faint and warm
+              - action: light.turn_on
+                target: {entity_id: light.bathroom_toe_kick}        # EDIT
+                data: {brightness_pct: 5, rgb_color: [255, 120, 0]}
+          - conditions: "{{ trigger.to_state.state == 'on' }}"
+            sequence:
+              - action: light.turn_on
+                target: {area_id: bathroom}
+                data: {brightness_pct: 100, color_temp_kelvin: 4000}
+        default:
+          - delay: "00:01:00"
+          - action: light.turn_off
+            target: {area_id: bathroom}
+
+  # Exhaust fan (hard-wired, its own switch): a SwitchBot Bot in switch mode
+  # flips it when the shower raises the humidity, and back when it clears.
+  - id: bathroom_fan_humidity
+    alias: "Bathroom: fan on after showers"
+    mode: restart
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.bathroom_humidity                 # EDIT
+        above: 70
+        id: humid
+      - trigger: numeric_state
+        entity_id: sensor.bathroom_humidity                 # EDIT
+        below: 60
+        for: "00:10:00"
+        id: dry
+    actions:
+      - action: "switch.turn_{{ 'on' if trigger.id == 'humid' else 'off' }}"
+        target: {entity_id: switch.bathroom_fan_bot}         # EDIT
+
+  # Washer done but the dryer hasn't started: wet laundry sours, so nudge.
+  - id: laundry_move_to_dryer
+    alias: "Laundry: move it to the dryer"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.washer_vibration            # EDIT
+        from: "on"
+        to: "off"
+        for: "00:35:00"
+    conditions:
+      - condition: template
+        value_template: >
+          {{ (as_timestamp(trigger.to_state.last_changed)
+              - as_timestamp(trigger.from_state.last_changed)) > 900
+             and is_state('binary_sensor.dryer_vibration', 'off') }}   {# EDIT #}
+    actions:
+      - repeat:
+          count: 3
+          sequence:
+            - if: "{{ is_state('binary_sensor.dryer_vibration', 'on') }}"   # EDIT
+              then:
+                - stop: "Dryer started"
+            - action: script.jarvis_speak
+              data:
+                message: "The washing has been sitting for a while. Shall we move it to the dryer?"
+            - delay: "01:00:00"

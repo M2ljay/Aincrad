@@ -31,6 +31,9 @@ Detailed plan: [rooms/kitchen.md](rooms/kitchen.md) (~$920 with the cat station,
 - Motion sensor for hands-free kitchen light.
 
 ### Bathroom and laundry
+
+Detailed plan: [rooms/bathroom.md](rooms/bathroom.md) (~$470, ~$375 core). Earlier summary:
+
 - Leak sensors under the sink and behind the washer/dryer.
 - Vibration sensors on the washer and dryer (laundry-done announcements).
 - Humidity sensor; night-light bulb with a motion sensor for 3am trips.
