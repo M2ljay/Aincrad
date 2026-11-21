@@ -1,0 +1,18 @@
+# MQTT login and coordinator address come from .env (see docker-compose.yml).
+version: 4
+homeassistant:
+  enabled: true
+mqtt:
+  base_topic: zigbee2mqtt
+  server: mqtt://mosquitto:1883
+serial:
+  adapter: ember        # SLZB-06M / ZBDongle-E (EFR32 chips). Use "zstack" for SLZB-06 / ZBDongle-P.
+frontend:
+  enabled: true
+  port: 8099
+advanced:
+  network_key: GENERATE
+  pan_id: GENERATE
+  ext_pan_id: GENERATE
+  log_level: info
+permit_join: false

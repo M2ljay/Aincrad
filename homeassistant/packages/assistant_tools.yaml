@@ -1,0 +1,88 @@
+# Scripts exposed to the Claude voice/chat agent as tools.
+# Expose them in Settings > Voice assistants > Expose. Their descriptions are what
+# Claude reads to decide when to call them, so keep them precise.
+
+template:
+  - sensor:
+      - name: Open doors and windows
+        unique_id: hub_open_openings
+        icon: mdi:door-open
+        state: >
+          {{ states.binary_sensor
+             | selectattr('attributes.device_class', 'in', ['door', 'window', 'garage_door', 'opening'])
+             | selectattr('state', 'eq', 'on') | list | count }}
+        attributes:
+          names: >
+            {{ states.binary_sensor
+               | selectattr('attributes.device_class', 'in', ['door', 'window', 'garage_door', 'opening'])
+               | selectattr('state', 'eq', 'on') | map(attribute='name') | list }}
+      - name: Unlocked locks
+        unique_id: hub_unlocked_locks
+        icon: mdi:lock-open-variant
+        state: "{{ states.lock | rejectattr('state', 'eq', 'locked') | list | count }}"
+        attributes:
+          names: "{{ states.lock | rejectattr('state', 'eq', 'locked') | map(attribute='name') | list }}"
+      - name: Lights on
+        unique_id: hub_lights_on
+        icon: mdi:lightbulb-group
+        state: "{{ states.light | selectattr('state', 'eq', 'on') | list | count }}"
+
+script:
+  agenda:
+    alias: Get agenda
+    description: >
+      Returns calendar events for the next N hours (default 24). Use this whenever
+      the user asks what is on their schedule, what's next, or if they are free.
+    fields:
+      hours:
+        description: How many hours ahead to look
+        example: 24
+        selector:
+          number: {min: 1, max: 336}
+    sequence:
+      - action: calendar.get_events
+        target:
+          entity_id: "{{ states('input_text.hub_calendar') }}"
+        data:
+          duration:
+            hours: "{{ hours | default(24) | int }}"
+        response_variable: result
+      - variables:
+          events: "{{ result[states('input_text.hub_calendar')].events }}"
+      - stop: done
+        response_variable: events
+    mode: parallel
+
+  house_status:
+    alias: House status
+    description: >
+      Returns which doors/windows are open, which locks are unlocked, how many
+      lights are on, and who is home. Use for "is the house locked up?",
+      "did I leave anything open?" or a general status check.
+    sequence:
+      - variables:
+          status:
+            open: "{{ state_attr('sensor.open_doors_and_windows', 'names') }}"
+            unlocked: "{{ state_attr('sensor.unlocked_locks', 'names') }}"
+            lights_on: "{{ states('sensor.lights_on') }}"
+            home: "{{ states.person | selectattr('state', 'eq', 'home') | map(attribute='name') | list }}"
+            away: "{{ states.person | rejectattr('state', 'eq', 'home') | map(attribute='name') | list }}"
+      - stop: done
+        response_variable: status
+    mode: parallel
+
+  announce:
+    alias: Send announcement to phones
+    description: >
+      Sends a push notification to everyone's phone. Use when the user asks to
+      notify, remind or tell the household something.
+    fields:
+      message:
+        description: The text to send
+        required: true
+        selector: {text: {}}
+    sequence:
+      - action: notify.household
+        data:
+          title: Home
+          message: "{{ message }}"

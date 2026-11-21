@@ -1,0 +1,78 @@
+# Home hub stack. Runs alongside RomM on the same box; nothing here touches RomM.
+#
+# Ports used on the host:
+#   8123  Home Assistant (web UI + phone apps)
+#   1883  MQTT broker (LAN only)
+#   8099  Zigbee2MQTT web UI
+#   5580  Matter server (local only)
+#   1143 / 1025  Proton Mail Bridge IMAP/SMTP (127.0.0.1 only, optional)
+#
+# Start:            docker compose up -d
+# With Proton Mail: docker compose --profile email up -d
+
+services:
+  homeassistant:
+    image: ghcr.io/home-assistant/home-assistant:stable
+    container_name: homeassistant
+    restart: unless-stopped
+    network_mode: host          # needed for device discovery (mDNS, Matter, HomeKit, Chromecast)
+    environment:
+      - TZ=${TZ}
+    volumes:
+      - ./homeassistant:/config
+      - /etc/localtime:/etc/localtime:ro
+      - /run/dbus:/run/dbus:ro  # Bluetooth
+    depends_on:
+      - mosquitto
+
+  mosquitto:
+    image: eclipse-mosquitto:2
+    container_name: mosquitto
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/config:/mosquitto/config
+      - ./mosquitto/data:/mosquitto/data
+      - ./mosquitto/log:/mosquitto/log
+
+  zigbee2mqtt:
+    image: koenkk/zigbee2mqtt:latest
+    container_name: zigbee2mqtt
+    restart: unless-stopped
+    ports:
+      - "8099:8099"
+    environment:
+      - TZ=${TZ}
+      - ZIGBEE2MQTT_CONFIG_MQTT_USER=${MQTT_USER}
+      - ZIGBEE2MQTT_CONFIG_MQTT_PASSWORD=${MQTT_PASSWORD}
+      - ZIGBEE2MQTT_CONFIG_SERIAL_PORT=${ZIGBEE_COORDINATOR}
+    volumes:
+      - ./zigbee2mqtt:/app/data
+    depends_on:
+      - mosquitto
+
+  matter-server:
+    image: ghcr.io/home-assistant-libs/python-matter-server:stable
+    container_name: matter-server
+    restart: unless-stopped
+    network_mode: host
+    security_opt:
+      - apparmor:unconfined
+    volumes:
+      - ./matter:/data
+      - /run/dbus:/run/dbus:ro
+
+  # Optional: lets Home Assistant (and so Claude) see new mail in Proton.
+  # Needs a PAID Proton plan. Community image, not made by Proton.
+  # First-time login: docker compose run --rm protonmail-bridge init
+  protonmail-bridge:
+    image: shenxn/protonmail-bridge:latest
+    container_name: protonmail-bridge
+    restart: unless-stopped
+    profiles: ["email"]
+    ports:
+      - "127.0.0.1:1143:143"
+      - "127.0.0.1:1025:25"
+    volumes:
+      - ./protonmail:/root

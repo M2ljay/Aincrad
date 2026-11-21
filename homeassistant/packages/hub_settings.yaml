@@ -1,0 +1,37 @@
+# The few names you must edit after setup, in one place.
+#
+# 1. Phones: after installing the Home Assistant app on each phone, look under
+#    Settings > Devices > Mobile App for the notify action names
+#    (notify.mobile_app_<phone_name>) and put them below.
+# 2. Calendar and Claude agent entity IDs are set in the input_text helpers
+#    below; change them in the UI (Settings > Helpers) without editing YAML.
+
+notify:
+  - platform: group
+    name: household            # -> notify.household, used by every routine
+    services:
+      - action: mobile_app_iphone    # EDIT
+      - action: mobile_app_android   # EDIT
+
+input_text:
+  hub_calendar:
+    name: Main calendar entity
+    initial: calendar.personal                 # EDIT to your Google Calendar entity
+  hub_writer_agent:
+    name: Claude writer agent
+    initial: conversation.claude_writer        # EDIT: the agent WITHOUT home control
+
+input_datetime:
+  morning_brief_time:
+    name: Morning brief time
+    has_date: false
+    has_time: true
+    initial: "07:00:00"
+
+input_boolean:
+  guest_mode:
+    name: Guest mode (pause away automations)
+    icon: mdi:account-multiple
+  vacation_mode:
+    name: Vacation mode
+    icon: mdi:airplane

@@ -1,0 +1,115 @@
+# Daily routines. They rely only on device classes and domains, so they work
+# no matter which brands you buy.
+
+script:
+  goodnight:
+    alias: Goodnight
+    description: >
+      Bedtime routine: turns off all lights, locks all locks, and reports
+      anything still open. Use when the user says goodnight or going to bed.
+    sequence:
+      - action: light.turn_off
+        target: {entity_id: all}
+      - action: lock.lock
+        target: {entity_id: all}
+        continue_on_error: true
+      - delay: "00:00:05"
+      - variables:
+          report:
+            still_open: "{{ state_attr('sensor.open_doors_and_windows', 'names') }}"
+            still_unlocked: "{{ state_attr('sensor.unlocked_locks', 'names') }}"
+      - stop: done
+        response_variable: report
+
+automation:
+  - id: hub_morning_brief
+    alias: "Routine: morning brief"
+    triggers:
+      - trigger: time
+        at: input_datetime.morning_brief_time
+    conditions:
+      - condition: state
+        entity_id: input_boolean.vacation_mode
+        state: "off"
+    actions:
+      - action: script.agenda
+        data: {hours: 16}
+        response_variable: agenda
+      - action: weather.get_forecasts
+        target: {entity_id: weather.forecast_home}
+        data: {type: daily}
+        response_variable: wx
+      - action: conversation.process
+        data:
+          agent_id: "{{ states('input_text.hub_writer_agent') }}"
+          text: >
+            Write my morning brief for a phone notification: at most 5 short
+            lines, plain text, no greeting fluff. Cover today's events with
+            times, the weather (high/low, rain), and one practical note (e.g.
+            leave early, bring an umbrella). If the calendar is empty say so.
+            Calendar: {{ agenda | tojson }}
+            Weather: {{ wx['weather.forecast_home'].forecast[:1] | tojson }}
+        response_variable: brief
+      - action: notify.household
+        data:
+          title: Good morning
+          message: "{{ brief.response.speech.plain.speech }}"
+
+  - id: hub_event_reminder
+    alias: "Routine: 15-minute event reminder"
+    triggers:
+      - trigger: calendar
+        event: start
+        offset: "-0:15:00"
+        entity_id: calendar.personal      # EDIT to match input_text.hub_calendar
+    actions:
+      - action: notify.household
+        data:
+          title: "In 15 min: {{ trigger.calendar_event.summary }}"
+          message: "{{ trigger.calendar_event.location | default('', true) }}"
+
+  - id: hub_everyone_left
+    alias: "Presence: everyone left"
+    triggers:
+      - trigger: template
+        value_template: "{{ states.person | selectattr('state', 'eq', 'home') | list | count == 0 }}"
+        for: "00:05:00"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.guest_mode
+        state: "off"
+    actions:
+      - action: light.turn_off
+        target: {entity_id: all}
+      - if:
+          - condition: numeric_state
+            entity_id: sensor.open_doors_and_windows
+            above: 0
+        then:
+          - action: notify.household
+            data:
+              title: Nobody's home
+              message: "Lights off. Still open: {{ state_attr('sensor.open_doors_and_windows', 'names') | join(', ') }}"
+      - if:
+          - condition: numeric_state
+            entity_id: sensor.unlocked_locks
+            above: 0
+        then:
+          - action: notify.household
+            data:
+              title: Nobody's home
+              message: "Unlocked: {{ state_attr('sensor.unlocked_locks', 'names') | join(', ') }}. Lock now?"
+              data:
+                actions:
+                  - action: HUB_LOCK_ALL
+                    title: Lock all
+
+  - id: hub_lock_all_action
+    alias: "Presence: lock all from notification"
+    triggers:
+      - trigger: event
+        event_type: mobile_app_notification_action
+        event_data: {action: HUB_LOCK_ALL}
+    actions:
+      - action: lock.lock
+        target: {entity_id: all}

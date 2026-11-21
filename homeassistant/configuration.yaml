@@ -1,0 +1,17 @@
+# Home Assistant core config. Most features live in packages/ so each one can be
+# read, changed or removed on its own.
+default_config:
+
+homeassistant:
+  name: Home
+  packages: !include_dir_named packages
+
+automation: !include automations.yaml   # automations made in the UI
+script: !include scripts.yaml           # scripts made in the UI
+scene: !include scenes.yaml
+
+recorder:
+  purge_keep_days: 14
+
+logger:
+  default: warning

@@ -1,0 +1,23 @@
+# Proton Mail via Proton Bridge (paid Proton plan). To enable:
+#   1. docker compose --profile email up -d, then log in (see docs/setup.md)
+#   2. Add the IMAP integration in the UI: server 127.0.0.1, port 1143,
+#      username/password from Bridge, SSL: disabled (traffic stays on the box)
+#   3. Rename this file to email.yaml
+# Notifies only for senders you mark as important, to avoid noise.
+
+automation:
+  - id: hub_important_mail
+    alias: "Email: important sender"
+    triggers:
+      - trigger: event
+        event_type: imap_content
+    conditions:
+      - condition: template
+        value_template: >
+          {% set vip = ['boss@example.com', 'school@example.org'] %}
+          {{ trigger.event.data.sender | lower in vip }}
+    actions:
+      - action: notify.household
+        data:
+          title: "Mail from {{ trigger.event.data.sender }}"
+          message: "{{ trigger.event.data.subject }}"

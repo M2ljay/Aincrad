@@ -1,0 +1,66 @@
+# Safety rule: Claude never unlocks doors, opens the garage or disarms an alarm
+# on its own. Do NOT expose lock/cover/alarm entities to the voice assistant.
+# Instead it can call request_unlock, which asks for a tap on your phone.
+
+script:
+  request_unlock:
+    alias: Request unlock (needs phone confirmation)
+    description: >
+      Asks the household to confirm an unlock on their phone. This is the ONLY
+      way to unlock a door or open a garage. Tell the user a confirmation was
+      sent to their phone.
+    fields:
+      lock:
+        description: Entity ID of the lock or garage door
+        required: true
+        example: lock.front_door
+        selector: {entity: {domain: [lock, cover]}}
+    sequence:
+      - action: notify.household
+        data:
+          title: Confirm unlock
+          message: "Unlock {{ state_attr(lock, 'friendly_name') or lock }}?"
+          data:
+            tag: unlock_request
+            actions:
+              - action: "HUB_UNLOCK|{{ lock }}"
+                title: Unlock
+                authenticationRequired: true    # iPhone: needs Face ID / passcode
+                destructive: true
+              - action: HUB_UNLOCK_DENY
+                title: Cancel
+
+automation:
+  - id: hub_confirm_unlock
+    alias: "Security: perform confirmed unlock"
+    triggers:
+      - trigger: event
+        event_type: mobile_app_notification_action
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.event.data.action.startswith('HUB_UNLOCK|') }}"
+    actions:
+      - variables:
+          target: "{{ trigger.event.data.action.split('|')[1] }}"
+      - choose:
+          - conditions: "{{ target.startswith('lock.') }}"
+            sequence:
+              - action: lock.unlock
+                target: {entity_id: "{{ target }}"}
+          - conditions: "{{ target.startswith('cover.') }}"
+            sequence:
+              - action: cover.open_cover
+                target: {entity_id: "{{ target }}"}
+
+  - id: hub_door_left_open
+    alias: "Security: door left open 10 minutes"
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.open_doors_and_windows
+        above: 0
+        for: "00:10:00"
+    actions:
+      - action: notify.household
+        data:
+          title: Left open
+          message: "Still open: {{ state_attr('sensor.open_doors_and_windows', 'names') | join(', ') }}"
