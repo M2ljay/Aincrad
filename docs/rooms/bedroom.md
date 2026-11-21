@@ -48,16 +48,18 @@ instead, two layers that open and close on their own:
 ## Cooling
 
 The apartment runs warm all year, so the bedroom needs cooling only; no heater.
-The window decides the unit. **Needed: does it slide sideways, open up/down,
-or crank out? And its width.**
+The window is a **horizontal slider** (both sashes slide, a screen on one
+side), which rules out the U-shaped window units (they need up/down windows).
 
 | Option | Notes | ~Cost |
 |---|---|---|
-| **U-shaped inverter window AC** (e.g. Midea U) | The quietest window type: the window closes into the U and the compressor stays outside, which matters for sleep. Needs an up/down window. Midea units integrate with Home Assistant locally. Lease check: most allow window units, some require approval. | $350-450 |
-| **Portable AC** with a window hose kit | Fits sliding windows. Louder (compressor in the room); pick a dual-hose inverter model for efficiency. Needs HA support or an IR remote. | $350-500 |
-| **Fan only** (interim) | A fan on a smart plug, run with the living-room AC to pull cool air in. Costs almost nothing; enough on mild nights. | $40 |
+| **Slider/casement window AC** (tall, narrow unit made for sideways-sliding windows) | Recommended. Compressor outside, so quieter and more efficient than a portable. Fits in the sash opening on the side without the screen (or take the screen out while it's in). Leaves most of the glass clear for daylight. Controlled by an IR blaster in the bedroom, or Wi-Fi if the model has local HA support. The blackout curtain needs to clear its front so it isn't blowing into the fabric. Lease check for window units. | $400-500 + $25 IR blaster |
+| **Portable AC** (dual-hose inverter) with a sliding-window kit | Fits too. Louder (compressor in the room) and takes floor space by the window, which competes with the desk. | $350-550 |
+| **Fan only** (interim) | A fan on a smart plug, run with the living-room AC. | $40 |
 
-Start with the fan; add the AC once the window type is confirmed.
+Measure before buying: the sash opening's **height** and the **width** it can
+open to. Casement/slider units typically need about 15" of width and 21-24" of
+height.
 
 **Routine:** about an hour before your usual bedtime, if the bedroom is above
 your sleep temperature, Jarvis starts cooling it, so it's ready when you
@@ -117,4 +119,4 @@ Blinds tilt closed on hot sunny afternoons.
 | Purifier + air-quality sensor | $240 |
 | Speaker, presence, motion, buttons | $165 |
 | **Subtotal without cooling** | **~$740-780** |
-| Cooling | $40 (fan) to $450-500 (AC) |
+| Cooling | $40 (fan) or ~$425-525 (slider window AC + IR blaster) |
