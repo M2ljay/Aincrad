@@ -33,14 +33,35 @@ each mains-powered device strengthens the mesh.
 | mmWave presence sensor per main room (Aqara FP1E Zigbee, or Aqara FP2 Wi-Fi) | Unlike motion sensors, they detect you sitting still, so Jarvis knows you're still on the couch | $50-80 ea |
 | Wall tablet (any Android tablet or Fire HD + a mount) | Always-on control panel by the door or kitchen; can be styled as a HUD | $80-150 |
 
-## Bigger items (tell me about your home first)
+## Renting: the ground rules
 
-- **Smart lock**: which one depends on your door and whether you rent. A
-  Zigbee or Matter lock keeps it local.
-- **Thermostat**: depends on your HVAC wiring (I need to know if you have a
-  C-wire, and whether it's a heat pump).
-- **Cameras/doorbell**: prefer ones with local streaming (RTSP/ONVIF) over
-  cloud-only ones.
+Everything here should leave with you when you move out, and nothing should
+need the landlord's permission:
+
+- **No rewiring.** Smart bulbs and plugs instead of wall switches.
+- **No holes.** Battery sensors mount with the adhesive they come with or
+  Command strips; the Voice speaker and tablet stand on furniture.
+- **Keep every original part** (thermostat, bulbs, anything swapped) in a
+  labelled box to put back before you leave.
+- **Water leak sensors are especially worth it** in a rental: a leak under the
+  sink that reaches the unit below becomes your problem fast.
+- **Apartment AC/heat** (window unit, wall unit, mini-split): an IR blaster
+  like the Broadlink RM4 Mini (~$25) lets Jarvis control it through its remote
+  codes, locally, without touching the unit.
+
+## Bigger items (check your lease first)
+
+- **Smart lock**: only a *retrofit* lock that fits over the inside thumb-turn
+  and keeps the existing key and cylinder, and only if the lease allows it.
+  Many leases require landlord access with their key, which a retrofit keeps
+  working. Skip it entirely if the building manages the locks.
+- **Thermostat**: if the apartment has its own wall thermostat, swapping it is
+  reversible, but ask the landlord first and keep the original. If heat is
+  building-controlled, skip it and use the IR blaster or smart plugs for
+  portable units.
+- **Cameras**: indoor only, pointed at your own space. Exterior or hallway
+  cameras usually aren't yours to install in an apartment building. Prefer
+  ones with local streaming (RTSP/ONVIF) over cloud-only ones.
 
 ## Buying rules
 

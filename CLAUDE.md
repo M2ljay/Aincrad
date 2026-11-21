@@ -12,6 +12,10 @@ clarity, and keep it out of committed files, commit messages and docs.
 
 ## Rules for changes
 
+- The household rents an apartment: suggest only renter-friendly, removable
+  hardware (no rewiring, no drilling, original parts kept). Locks, thermostats
+  and cameras need a lease check first.
+
 - Security actions (locks, garage, alarm) must always go through
   `request_unlock` with phone confirmation. Never expose those entities to the
   voice assistant.

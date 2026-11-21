@@ -11,6 +11,10 @@ frontend:
   enabled: true
   port: 8099
 advanced:
+  # Channel 25 sits clear of the busy Wi-Fi channels 1/6/11, which matters in an
+  # apartment building full of neighbours' routers. Set before pairing anything:
+  # changing it later means re-pairing every device.
+  channel: 25
   network_key: GENERATE
   pan_id: GENERATE
   ext_pan_id: GENERATE
