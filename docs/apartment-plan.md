@@ -15,7 +15,7 @@ Everything below is renter-friendly: no wiring, no drilling.
 - One IR blaster that sees both the TV and the Frigidaire AC (the apartment's
   only AC is in this room).
 - Contact sensor on the balcony slider.
-- Curtain motors that clip onto a curtain rod for the slider (needs curtains on a rod).
+- Vertical blinds: a bead-chain motor on each blind's tilt chain (see Windows).
 
 ### Kitchen
 - Leak sensors under the sink and next to the dishwasher.
@@ -33,7 +33,7 @@ Everything below is renter-friendly: no wiring, no drilling.
 - Voice speaker on the nightstand.
 - **Aqara FP1E** presence sensor (Zigbee); detects you lying still.
 - Smart bulbs in bedside lamps (2); temp/humidity sensor.
-- Curtain motor on the window (sunrise wake-up).
+- Bead-chain motor on the blind's tilt chain (sunrise wake-up: slats tilt open).
 - A button on each side of the bed (goodnight / lights).
 - No AC in here: a fan on a smart plug, so Jarvis can run it with the living-room
   AC on hot nights to pull cool air through.
@@ -54,13 +54,28 @@ Everything below is renter-friendly: no wiring, no drilling.
   well); runs when everyone has left.
 - Zigbee mesh: the plugs act as repeaters, so coverage is easy at this size.
 
+## Windows
+
+Every window has vertical blinds with a bead chain on the left that tilts the
+slats. The landlord's blinds stay as they are; a **Zigbee bead-chain motor**
+(about $40-60 each) loops onto the existing chain and pulls it, turning the tilt
+into something Jarvis controls: open, closed or anywhere between.
+
+- Check before buying: the chain is a continuous loop, and the bead size
+  (usually 4.5 mm; the motor must match).
+- Mount the motor on the wall or sill beside the chain with strong removable
+  adhesive strips, so nothing is drilled.
+- It tilts the slats (light and privacy) rather than drawing the blinds to the
+  side, which suits wake-up, privacy at night and keeping the sun off the TV.
+
 ## What Jarvis can do with it
 
 - "Laundry's done, sir." (spoken in the room you're in)
 - Leak anywhere: immediate spoken alarm, even during quiet hours, plus phones.
 - Fridge door open 3 minutes: a reminder.
 - Leaving with the balcony door open: a warning before you're out of reach.
-- Sunrise wake-up: bedroom curtains open gradually at alarm time.
+- Sunrise wake-up: bedroom blinds tilt open gradually at alarm time.
+- Sun on the screen or a hot afternoon: living-room blinds tilt closed.
 - Couch zone + evening: dims the lights for a film when the TV turns on.
 - Vacuum runs once nobody's home and reports when it's done.
 
@@ -71,9 +86,9 @@ Everything below is renter-friendly: no wiring, no drilling.
 | 1. Core | Coordinator, Ethernet adapter, living-room speaker | $115 |
 | 2. Safety | 4 leak sensors, door + balcony contacts, fridge contact | $100 |
 | 3. Living / kitchen | FP2, bulbs, plugs, light strip, IR blaster, sensors, air quality | $300 |
-| 4. Bedroom | Speaker, FP1E, bulbs, curtain motor, buttons, closet light | $250 |
+| 4. Bedroom | Speaker, FP1E, bulbs, blind motor, buttons, closet light, fan plug | $260 |
 | 5. Bath / laundry / balcony | Vibration sensors, humidity, night light, outdoor sensor + plug | $110 |
-| 6. Extras | Living-room curtain motors, robot vacuum | $400-650 |
+| 6. Extras | Living-room blind motors, robot vacuum | $350-600 |
 
 About **$1,300-1,500 in total**, or **~$875 without phase 6**. Each phase works on its own.
 
