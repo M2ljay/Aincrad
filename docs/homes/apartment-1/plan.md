@@ -9,7 +9,7 @@ Everything below is renter-friendly: no wiring, no drilling.
 
 ### Living / dining (open plan with the kitchen)
 
-Detailed plan (draft): [rooms/living-room.md](rooms/living-room.md). Earlier summary:
+Detailed plan: [rooms/living-room.md](rooms/living-room.md) (~$1,370, sound system separate). Earlier summary:
 
 - Voice speaker on a shelf or console (one covers living, dining and kitchen).
 - **Aqara FP2** presence sensor (Wi-Fi). It splits one big room into zones

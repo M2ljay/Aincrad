@@ -159,3 +159,54 @@ Not chosen: Sonos (single brand, higher cost per room).
 - **Quiet automatically:** the receiver's room correction and dynamic
   volume/night mode, which Home Assistant can switch on during sleep mode and
   late evenings.
+
+## Shopping list
+
+Local control throughout (Zigbee via the SLZB-MR1, or local Wi-Fi). Rough US
+prices. Sound system listed separately (staged, low priority, not in the total).
+
+| # | Qty | Device | Role | ~Price |
+|---|---|---|---|---|
+| **Network** |||||
+| 1 | 1 | 8-port gigabit switch (TP-Link TL-SG108 / Netgear GS308) + short Ethernet cables | Wired server, coordinator, TV, PC, future receiver | $40 |
+| **Voice, presence, controls** |||||
+| 2 | 1 | Home Assistant Voice Preview Edition | Jarvis for the living/dining area | $59 |
+| 3 | 1 | Aqara FP2 presence sensor (zones: couch, dining, PC/TV) | Who's where in the big room; mount high (cat) | $80 |
+| 4 | 1 | Philips Hue Tap Dial switch (Zigbee) | By the couch: dial = volume, 4 buttons = scenes / pause / all off | $50 |
+| 5 | 1 | Air-mouse remote with USB receiver (WeChip/Rii) | Anyone can run Playhub and Stremio | $20 |
+| **Lighting** |||||
+| 6 | 1 | ESP32 WLED controller + addressable strip for the back of the TV | Picture-synced light (HyperHDR on the PC), music-reactive later | $50 |
+| 7 | 2 | Floor lamps: one by the couch (in the switched outlet), one corner uplight | Evening light for the living area | $90 |
+| 8 | 4 | Philips Hue White and Color Ambiance bulbs | 2 floor lamps + dining fixture (check how many bulbs it takes) | $140 |
+| 9 | 2 | Lutron Aurora | Dining-light switch and the switched-outlet switch: always powered, dimmable | $80 |
+| **Windows and security** |||||
+| 10 | 2 | Zigbee bead-chain blind motors | Large window and patio door blinds (glare, sunset privacy) | $90 |
+| 11 | 3 | Aqara door/window sensors | Patio door, large window, entry door | $45 |
+| 12 | 1 | Aqara vibration sensor | On the patio door glass: forced-entry warning | $20 |
+| 13 | 1 | No-drill patio door security bar | Physical security for the slider | $25 |
+| **Climate and air** |||||
+| 14 | 1 | Broadlink RM4 Mini | Controls the Frigidaire AC by IR | $25 |
+| 15 | 1 | Apollo AIR-1 | CO2, PM2.5, VOC, temperature for the room; drives the purifier | $100 |
+| 16 | 1 | IKEA STARKVIND purifier (Zigbee) | Living/dining air (a second one goes by the litter box) | $230 |
+| **Cat station** |||||
+| 17 | 1 | Aqara Pet Feeder C1 (Zigbee) | Scheduled meals, missed-meal and low-food alerts | $110 |
+| 18 | 1 | Cat water fountain + Zigbee smart plug + leak sensor under it | Runtime/filter reminders, spill alert | $65 |
+| 19 | 1 | Indoor camera with local RTSP (Reolink E1 Pro), optional | Check on the cat from any device | $50 |
+| | | | **Total** | **~$1,370** |
+
+**Budget version (~$1,110):** Innr bulbs, light-switch guards instead of the
+Auroras, Apollo AIR-1 swapped for an IKEA VINDSTYRKA, no vibration sensor or
+camera.
+
+**Buying order:** network switch and voice/presence first (with the core
+hardware), then security (sensors, bar), then lighting and blinds, then the
+cat station before the cat arrives, then air.
+
+### Sound system, stage one (later; not in the total)
+
+| Device | ~Price |
+|---|---|
+| Denon AVR-X1800H or X2800H receiver (eARC from the C9, Atmos, room correction, AirPlay 2, local HA integration) | $700-1,000 |
+| Pair of bookshelf speakers on stands (KEF, ELAC, Polk Reserve class) | $400-800 |
+| Sealed subwoofer (SVS SB-1000 Pro / SB-2000 Pro class) + isolation feet | $650-1,000 |
+| Later: centre, surrounds, Atmos speakers; WiiM streamers for other rooms | as you go |
