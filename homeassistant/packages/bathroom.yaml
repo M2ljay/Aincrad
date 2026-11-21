@@ -14,6 +14,12 @@ template:
           {% set motion_changed = states.binary_sensor.bathroom_motion_occupancy.last_changed if states.binary_sensor.bathroom_motion_occupancy else now() %}
           {{ motion or (not door_open and motion_changed > door_changed) }}
 
+input_boolean:
+  shower_music:
+    name: Shower music
+    initial: true
+    icon: mdi:shower-head
+
 automation:
   - id: bathroom_lights
     alias: "Bathroom: lights follow occupancy"
@@ -84,3 +90,60 @@ automation:
               data:
                 message: "The washing has been sitting for a while. Shall we move it to the dryer?"
             - delay: "01:00:00"
+
+  # Shower music: when the shower starts (humidity spike while the bathroom is
+  # occupied), whatever is playing elsewhere moves to the bathroom speaker; if
+  # nothing is playing, the "Shower" playlist starts. Pauses once you've left.
+  # Uses Music Assistant (docker compose --profile music).
+  - id: bathroom_shower_music
+    alias: "Bathroom: music follows you into the shower"
+    mode: single
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.bathroom_humidity                 # EDIT
+        above: 70
+    conditions:
+      - condition: state
+        entity_id: binary_sensor.bathroom_occupied
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.shower_music
+        state: "on"
+    actions:
+      - variables:
+          speaker: media_player.bathroom                    # EDIT: the Roam 2 in Music Assistant
+          playing: >
+            {{ states.media_player | selectattr('state', 'eq', 'playing')
+               | rejectattr('entity_id', 'eq', 'media_player.bathroom')
+               | map(attribute='entity_id') | select('search', 'music_assistant|mass|_ma_')
+               | list }}
+          quiet: "{{ is_state('input_boolean.sleep_mode', 'on') or now().hour < 9 }}"
+      - action: media_player.volume_set
+        target: {entity_id: "{{ speaker }}"}
+        data: {volume_level: "{{ 0.3 if quiet else 0.55 }}"}
+      - if: "{{ playing | count > 0 }}"
+        then:
+          - action: music_assistant.transfer_queue
+            target: {entity_id: "{{ speaker }}"}
+            data: {source_player: "{{ playing[0] }}"}
+        else:
+          - action: music_assistant.play_media
+            target: {entity_id: "{{ speaker }}"}
+            data:
+              media_id: Shower                               # EDIT: your playlist's name
+              media_type: playlist
+
+  - id: bathroom_shower_music_stop
+    alias: "Bathroom: pause music after leaving"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.bathroom_occupied
+        to: "off"
+        for: "00:05:00"
+    conditions:
+      - condition: state
+        entity_id: media_player.bathroom                    # EDIT
+        state: playing
+    actions:
+      - action: media_player.media_pause
+        target: {entity_id: media_player.bathroom}          # EDIT

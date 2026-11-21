@@ -32,7 +32,7 @@ Detailed plan: [rooms/kitchen.md](rooms/kitchen.md) (~$920 with the cat station,
 
 ### Bathroom and laundry
 
-Detailed plan: [rooms/bathroom.md](rooms/bathroom.md) (~$470, ~$375 core). Earlier summary:
+Detailed plan: [rooms/bathroom.md](rooms/bathroom.md) (~$650 including shower music). Earlier summary:
 
 - Leak sensors under the sink and behind the washer/dryer.
 - Vibration sensors on the washer and dryer (laundry-done announcements).

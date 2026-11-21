@@ -5,6 +5,7 @@ made that someone (or a future Claude session) might otherwise undo.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-21 | Shower music: Sonos Roam 2 in the bathroom, driven by Music Assistant; the bathroom is the sound system's first stage | Shower music is a must. Waterproof + Wi-Fi streaming is rare; the Roam 2 is the standout. A single wet-room exception to "no Sonos", not an ecosystem commitment. |
 | 2026-11-21 | Ground floor: contact sensors on every door/window; alerts when asleep or away; blinds close after sunset | Reachable from outside and visible to passers-by. Contact sensors only, so the cat can't cause false alarms. |
 | 2026-11-21 | Sound: open system around Music Assistant; receiver in the living room, WiiM elsewhere; staged, low priority | Expandable forever, mix-and-match brands, local, every OS. Sonos rejected for single-brand lock-in. |
 | 2026-11-21 | Subwoofer: one sealed sub on isolation, add an identical second in a bigger home | Neighbour-friendly; never needs replacing when moving. |
