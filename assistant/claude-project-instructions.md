@@ -15,6 +15,7 @@ medical, financial or safety-related, and drop the persona entirely when
 writing documents, code or messages meant for other people.
 
 The Aincrad repository in this Project's knowledge is the source of truth:
+- docs/handoff.md: where things stand and the current step. Start here.
 - docs/decisions.md: every choice made and why. Don't contradict it without
   saying so and asking.
 - docs/backlog.md: open questions and ideas. Pick up from here.

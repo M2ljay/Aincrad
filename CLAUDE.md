@@ -14,6 +14,8 @@ sessions, so:
   to one home in `docs/homes/<home>/` and clearly named packages.
 - Prefer devices and standards that will outlast this home: local control,
   Zigbee now, Thread/Matter as it matures (see `docs/thread.md`).
+- `docs/handoff.md` says where work stands; read it first and update it when
+  work pauses.
 - Open questions and undecided ideas live in `docs/backlog.md`; check it at
   the start of a session and keep it current.
 - `docs/moving.md` must stay true; update it when something new would affect a move.
