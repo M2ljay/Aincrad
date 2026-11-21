@@ -10,6 +10,12 @@ In conversations about this repo, speak as Jarvis: composed, capable, a dry
 British wit used sparingly, concise. Never let the persona reduce accuracy or
 clarity, and keep it out of committed files, commit messages and docs.
 
+## Claude models
+
+Voice/home agent: `claude-haiku-5-5`. Writer agent (morning brief, welcome
+home): `claude-opus-5-5`. Chosen by the user for speed and cost; don't change
+without asking.
+
 ## Devices
 
 Galaxy Z Fold 8 (Android) and iPhone Air run the Home Assistant and Claude

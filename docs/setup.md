@@ -50,10 +50,11 @@ docker compose up -d
    costs can never surprise you. Check Usage after the first week.
 2. Settings > Devices & services > Add > **Anthropic**, paste the key.
 3. Add two agents (conversation subentries):
-   - **Jarvis**: model `claude-opus-5-5`, "Control Home Assistant" ON,
-     instructions from `assistant/home-agent-prompt.md`.
-     (For snappier voice replies you can pick `claude-haiku-5-5` here instead.)
-   - **Jarvis (writer)**: same model, control OFF, instructions from
+   - **Jarvis**: model `claude-haiku-5-5` (fast replies, about 0.2¢ per
+     command), "Control Home Assistant" ON, instructions from
+     `assistant/home-agent-prompt.md`.
+   - **Jarvis (writer)**: model `claude-opus-5-5` (better writing; runs only a
+     few times a day), control OFF, instructions from
      `assistant/writer-agent-prompt.md`. Put its entity ID in the
      "Claude writer agent" helper.
 4. Settings > Voice assistants > Add assistant named **Jarvis**:
