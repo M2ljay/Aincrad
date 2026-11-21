@@ -12,7 +12,8 @@ Everything below is renter-friendly: no wiring, no drilling.
 - **Aqara FP2** presence sensor (Wi-Fi). It splits one big room into zones
   (couch, dining table, entry), so Jarvis knows you're on the couch, not just "in the room".
 - Smart bulbs in floor/table lamps (3); temp/humidity + air-quality sensor.
-- IR blaster aimed at the TV (and AC, if there's a wall or window unit).
+- One IR blaster that sees both the TV and the Frigidaire AC (the apartment's
+  only AC is in this room).
 - Contact sensor on the balcony slider.
 - Curtain motors that clip onto a curtain rod for the slider (needs curtains on a rod).
 
@@ -34,6 +35,8 @@ Everything below is renter-friendly: no wiring, no drilling.
 - Smart bulbs in bedside lamps (2); temp/humidity sensor.
 - Curtain motor on the window (sunrise wake-up).
 - A button on each side of the bed (goodnight / lights).
+- No AC in here: a fan on a smart plug, so Jarvis can run it with the living-room
+  AC on hot nights to pull cool air through.
 - Walk-in closet: motion sensor + smart bulb (light on as you walk in), if the
   closet has a light fixture.
 
@@ -89,7 +92,8 @@ whether the baseboard pipes warm within 30 minutes (and back off when lowered).
 - **If not:** heat is the building's. Jarvis still tracks temperature per room
   and can tell you when it's too cold to report to the landlord.
 
-**Cooling: Frigidaire through-the-wall AC** with an IR remote. Controlled by
+**Cooling: Frigidaire through-the-wall AC in the living room** (the only AC),
+with an IR remote. Controlled by
 an IR blaster (Broadlink RM4 Mini, ~$25) placed with a clear line of sight to
 the unit, plus the SmartIR integration (installed via HACS), which provides
 ready-made Frigidaire remote codes. The result is a normal thermostat card in
