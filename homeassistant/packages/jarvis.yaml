@@ -8,8 +8,11 @@
 
 input_text:
   jarvis_title:
-    name: How Jarvis addresses you
+    name: How Jarvis addresses Vonn
     initial: sir                # also fine: "Vonn", "Mr. Vonn"
+  jarvis_title_angel:
+    name: How Jarvis addresses Angel
+    initial: ma'am              # also fine: "Angel", "Miss Angel"
 
 input_boolean:
   sleep_mode:
@@ -177,8 +180,8 @@ automation:
     triggers:
       - trigger: state
         entity_id:              # EDIT: one line per person (Settings > People)
-          - person.me
-          - person.partner
+          - person.vonn
+          - person.angel        # only if Angel uses the Home Assistant app
         to: home
     conditions:
       - condition: template
@@ -186,6 +189,9 @@ automation:
     actions:
       - variables:
           who: "{{ trigger.to_state.name }}"
+          title: >
+            {{ states('input_text.jarvis_title_angel') if trigger.entity_id == 'person.angel'
+               else states('input_text.jarvis_title') }}
       # Wait until they're actually inside and a room sees them (max 5 min).
       - wait_template: "{{ states('sensor.jarvis_occupied_speakers') | int(0) > 0 }}"
         timeout: "00:05:00"
@@ -202,7 +208,7 @@ automation:
             Jarvis voice welcoming them back, mentioning only what's useful:
             the next event in the coming hours, and anything open or unlocked.
             If nothing is notable, just a short welcome.
-            Address them as "{{ states('input_text.jarvis_title') }}".
+            Address them as "{{ title }}".
             Calendar: {{ agenda | tojson }}  House: {{ house | tojson }}
         response_variable: line
       - action: script.jarvis_speak

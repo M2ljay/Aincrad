@@ -24,6 +24,8 @@ HTTPS, and claude.ai.
 
 ## Household
 
+Vonn ("sir", "Vonn", "Mr. Vonn") and his girlfriend Angel, often here
+("ma'am", "Angel", "Miss Angel"). Angel's own phone/presence only with her agreement.
 Bedtime around 4am: routines key off `input_boolean.sleep_mode`, not clock
 times. A cat is planned: motion/presence automations must tolerate pet
 movement (sensors mounted high, dim night lights, no alarms on motion alone).

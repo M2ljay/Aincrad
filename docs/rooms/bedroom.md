@@ -45,15 +45,17 @@ instead, two layers that open and close on their own:
 | "Good morning" after 11am | Everything opens straight away |
 | "Jarvis, open the blinds" | Always works, whatever the time |
 
-## Cooling
+## Heating and cooling
 
-The apartment runs warm all year, so the bedroom needs cooling only; no heater.
+The apartment runs warm all year, so cooling is what matters; a unit that also
+heats covers the odd cold spell.
 The window is a **horizontal slider** (both sashes slide, a screen on one
 side), which rules out the U-shaped window units (they need up/down windows).
 
 | Option | Notes | ~Cost |
 |---|---|---|
-| **Slider/casement window AC** (tall, narrow unit made for sideways-sliding windows) | Recommended. Compressor outside, so quieter and more efficient than a portable. Fits in the sash opening on the side without the screen (or take the screen out while it's in). Leaves most of the glass clear for daylight. Controlled by an IR blaster in the bedroom, or Wi-Fi if the model has local HA support. The blackout curtain needs to clear its front so it isn't blowing into the fabric. Lease check for window units. | $400-500 + $25 IR blaster |
+| **Portable AC with heat** (standing unit, single hose) | Chosen for budget. Heats and cools; stands beside the desk with its hose to the window (sliding-window kits are usually included). Size by the **SACC** rating, about 5,500-7,000 BTU for this room (the bigger "ASHRAE" number on the box overstates it). Prefer a heat-pump heat mode over a plain heater, and either an IR remote (IR blaster, $25) or a Midea model, which Home Assistant controls locally. Noise: 50-55 dB, so the routine cools the room before bed and runs it on low/sleep through the night. | $300-400 + $25 IR blaster |
+| **Slider/casement window AC** (tall, narrow unit made for sideways-sliding windows) | Quieter and more efficient (compressor outside), but cooling only and pricier. Compressor outside, so quieter and more efficient than a portable. Fits in the sash opening on the side without the screen (or take the screen out while it's in). Leaves most of the glass clear for daylight. Controlled by an IR blaster in the bedroom, or Wi-Fi if the model has local HA support. The blackout curtain needs to clear its front so it isn't blowing into the fabric. Lease check for window units. | $400-500 + $25 IR blaster |
 | **Portable AC** (dual-hose inverter) with a sliding-window kit | Fits too. Louder (compressor in the room) and takes floor space by the window, which competes with the desk. | $350-550 |
 | **Fan only** (interim) | A fan on a smart plug, run with the living-room AC. | $40 |
 
@@ -119,4 +121,4 @@ Blinds tilt closed on hot sunny afternoons.
 | Purifier + air-quality sensor | $240 |
 | Speaker, presence, motion, buttons | $165 |
 | **Subtotal without cooling** | **~$740-780** |
-| Cooling | $40 (fan) or ~$425-525 (slider window AC + IR blaster) |
+| Heating/cooling | ~$325-425 (portable AC with heat + IR blaster) |
