@@ -21,13 +21,6 @@ input_text:
     name: Claude writer agent
     initial: conversation.claude_writer        # EDIT: the agent WITHOUT home control
 
-input_datetime:
-  morning_brief_time:
-    name: Morning brief time
-    has_date: false
-    has_time: true
-    initial: "07:00:00"
-
 input_boolean:
   guest_mode:
     name: Guest mode (pause away automations)

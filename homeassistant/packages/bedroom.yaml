@@ -1,0 +1,123 @@
+# Bedroom. Entity IDs marked EDIT are filled in once devices are paired.
+# Assumes the bedroom's devices are assigned to the Area "Bedroom" (area id: bedroom).
+
+input_number:
+  wake_light_minutes:
+    name: Wake-up light duration
+    min: 5
+    max: 45
+    step: 5
+    initial: 20
+    unit_of_measurement: min
+    icon: mdi:weather-sunset-up
+
+automation:
+  # Sunrise in a blacked-out room: the lamps fade up before the Z Fold's alarm.
+  - id: bedroom_wake_light
+    alias: "Bedroom: wake-up light before alarm"
+    triggers:
+      - trigger: template
+        value_template: >
+          {% set alarm = states('sensor.galaxy_z_fold8_next_alarm') %}   {# EDIT #}
+          {{ alarm not in ['unknown', 'unavailable', 'none'] and
+             now() >= as_datetime(alarm) - timedelta(minutes=states('input_number.wake_light_minutes') | int) and
+             now() < as_datetime(alarm) }}
+    conditions:
+      - condition: state
+        entity_id: input_boolean.sleep_mode
+        state: "on"
+    actions:
+      - action: light.turn_on
+        target: {area_id: bedroom}
+        data:
+          brightness_pct: 1
+          color_temp_kelvin: 2200
+      - action: light.turn_on
+        target: {area_id: bedroom}
+        data:
+          brightness_pct: 70
+          color_temp_kelvin: 3000
+          transition: "{{ states('input_number.wake_light_minutes') | int * 60 }}"
+      - delay:
+          minutes: "{{ states('input_number.wake_light_minutes') | int }}"
+      - action: cover.open_cover
+        target: {area_id: bedroom}
+        continue_on_error: true
+
+  # 3am-style trips while asleep: a faint amber glow, never full lights.
+  # A cat will set this off too; at 3% amber that's harmless.
+  - id: bedroom_night_path
+    alias: "Bedroom: night path light"
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.bedside_motion_occupancy   # EDIT
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.sleep_mode
+        state: "on"
+    actions:
+      - action: light.turn_on
+        target: {entity_id: light.under_bed_strip}           # EDIT
+        data:
+          brightness_pct: 3
+          rgb_color: [255, 120, 0]
+      - wait_for_trigger:
+          - trigger: state
+            entity_id: binary_sensor.bedside_motion_occupancy   # EDIT
+            to: "off"
+            for: "00:02:00"
+        timeout: "00:10:00"
+      - action: light.turn_off
+        target: {entity_id: light.under_bed_strip}           # EDIT
+
+  # Walk-in closet: light on when you step in, off after.
+  - id: bedroom_closet_light
+    alias: "Bedroom: closet light on motion"
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.closet_motion_occupancy     # EDIT
+        to: "on"
+    actions:
+      - action: light.turn_on
+        target: {entity_id: light.closet}                    # EDIT
+        data:
+          brightness_pct: "{{ 20 if is_state('input_boolean.sleep_mode', 'on') else 100 }}"
+      - wait_for_trigger:
+          - trigger: state
+            entity_id: binary_sensor.closet_motion_occupancy   # EDIT
+            to: "off"
+            for: "00:01:00"
+      - action: light.turn_off
+        target: {entity_id: light.closet}                    # EDIT
+
+  # Goodnight extras: PC to sleep, purifier quiet.
+  - id: bedroom_goodnight
+    alias: "Bedroom: goodnight extras"
+    triggers:
+      - trigger: event
+        event_type: aincrad_goodnight
+    actions:
+      - action: button.press           # HASS.Agent on the ROG Flow Z13
+        target: {entity_id: button.flow_z13_sleep}           # EDIT
+        continue_on_error: true
+      - action: fan.set_preset_mode
+        target: {area_id: bedroom}
+        data: {preset_mode: auto}      # STARKVIND: auto follows air quality quietly
+        continue_on_error: true
+
+  # Desk lighting follows the PC.
+  - id: bedroom_desk_light
+    alias: "Bedroom: bias light with the PC"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.flow_z13_in_use             # EDIT (HASS.Agent)
+    conditions:
+      - condition: state
+        entity_id: input_boolean.sleep_mode
+        state: "off"
+    actions:
+      - action: "light.turn_{{ 'on' if trigger.to_state.state == 'on' else 'off' }}"
+        target: {entity_id: light.desk_bias}                 # EDIT

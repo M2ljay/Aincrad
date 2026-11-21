@@ -22,6 +22,13 @@ Galaxy Z Fold 8 (Android) and iPhone Air run the Home Assistant and Claude
 apps. A Steam Frame (SteamOS) uses the browser: Home Assistant over Tailscale
 HTTPS, and claude.ai.
 
+## Household
+
+Bedtime around 4am: routines key off `input_boolean.sleep_mode`, not clock
+times. A cat is planned: motion/presence automations must tolerate pet
+movement (sensors mounted high, dim night lights, no alarms on motion alone).
+Rooms are planned one at a time in `docs/rooms/`.
+
 ## Rules for changes
 
 - The household rents an apartment: suggest only renter-friendly, removable

@@ -11,17 +11,25 @@ input_text:
     name: How Jarvis addresses you
     initial: sir                # also fine: "Vonn", "Mr. Vonn"
 
+input_boolean:
+  sleep_mode:
+    name: Sleep mode
+    icon: mdi:sleep
+    # On with "goodnight", off with "good morning" (voice or bedside button).
+    # Follows the household's real schedule (bed around 4am) instead of a clock.
+
 input_datetime:
+  # Fallback quiet window, used even if nobody said goodnight.
   jarvis_quiet_start:
-    name: Quiet hours start
+    name: Quiet hours start (fallback)
     has_date: false
     has_time: true
-    initial: "22:30:00"
+    initial: "05:00:00"
   jarvis_quiet_end:
-    name: Quiet hours end
+    name: Quiet hours end (fallback)
     has_date: false
     has_time: true
-    initial: "07:00:00"
+    initial: "11:00:00"
 
 template:
   - binary_sensor:
@@ -32,7 +40,8 @@ template:
           {% set s = states('input_datetime.jarvis_quiet_start') %}
           {% set e = states('input_datetime.jarvis_quiet_end') %}
           {% set n = now().strftime('%H:%M:%S') %}
-          {{ (n >= s or n < e) if s > e else (s <= n < e) }}
+          {{ is_state('input_boolean.sleep_mode', 'on')
+             or ((n >= s or n < e) if s > e else (s <= n < e)) }}
   - sensor:
       # Speakers in rooms where someone is right now; empty if nobody detected.
       - name: Jarvis occupied speakers

@@ -28,6 +28,7 @@ brief. Security actions (unlock, garage, alarm) always need a tap on your phone.
 | `docker-compose.yml` | Home Assistant, MQTT, Zigbee2MQTT, Matter, optional Proton Bridge |
 | `homeassistant/packages/` | Routines, assistant tools, security rules, phone/calendar settings |
 | `assistant/` | Instructions for the two Claude agents |
+| `docs/rooms/` | Detailed plan per room (bedroom first) |
 | `docs/apartment-plan.md` | Room-by-room plan for this apartment, phases and budget |
 | `docs/shopping-list.md` | What to buy, core first |
 | `docs/setup.md` | Phase-by-phase setup |
@@ -46,7 +47,8 @@ dry wit (all in `assistant/`). Beyond answering, it:
 - **Follows up**: after a heads-up it listens for your answer, no wake word needed.
 - **Remembers**: "Jarvis, remember I like the bedroom at 19 degrees." Stored
   in a to-do list you can read and edit.
-- **Keeps quiet at night**: quiet hours send things to phones instead.
+- **Follows your sleep, not a clock**: "Goodnight" starts sleep mode (silence, dark,
+  blinds closed); "Good morning" ends it with the brief. Built for a ~4am bedtime.
 
 ## What it does once set up
 

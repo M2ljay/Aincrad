@@ -69,7 +69,7 @@ docker compose up -d
      **Hey Jarvis** (built in, runs on the speaker itself).
    - Make it the preferred assistant.
 5. Settings > Voice assistants > **Expose**: expose lights, switches, climate,
-   sensors and the scripts `agenda`, `house_status`, `announce`, `goodnight`,
+   sensors and the scripts `agenda`, `house_status`, `announce`, `goodnight`, `good_morning`,
    `request_unlock`. **Do not expose locks, garage doors or alarm panels.**
 
 ### Making it feel like Jarvis (after Phase 2)
@@ -79,7 +79,7 @@ docker compose up -d
 2. Add a **Local To-do** list called "Jarvis memory" (that's its long-term
    memory; you can read and edit it in the To-do panel).
 3. Edit `packages/jarvis.yaml`: your person entities in "welcome home", your
-   calendar in "heads-up", and set quiet hours + how you want to be addressed
+   calendar in "heads-up", and set the fallback quiet hours + how you want to be addressed
    in Settings > Helpers.
 4. Expose `jarvis_speak`, `jarvis_remember`, `jarvis_recall` to the assistant.
 
@@ -160,7 +160,8 @@ debug automations by talking to you.
 
 ## Day-to-day
 
-- Morning brief time: Settings > Helpers > Morning brief time.
+- The day follows **sleep mode**: "Goodnight" turns it on, "Good morning" turns it off
+  and brings the morning brief. Quiet hours follow it too (fallback window in Helpers).
 - Guest mode / vacation mode: toggles in Helpers, pause the presence and brief
   automations.
 - After editing YAML: Developer tools > YAML > check configuration, then reload.

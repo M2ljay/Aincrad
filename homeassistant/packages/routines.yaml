@@ -5,11 +5,19 @@ script:
   goodnight:
     alias: Goodnight
     description: >
-      Bedtime routine: turns off all lights, locks all locks, and reports
-      anything still open. Use when the user says goodnight or going to bed.
+      Bedtime routine: sleep mode on, all lights off, blinds closed, locks
+      locked, and reports anything still open. Use when the user says
+      goodnight or is going to bed.
     sequence:
+      - action: input_boolean.turn_on
+        target: {entity_id: input_boolean.sleep_mode}
       - action: light.turn_off
         target: {entity_id: all}
+      - action: cover.close_cover
+        target: {entity_id: all}
+        continue_on_error: true
+      - event: aincrad_goodnight      # rooms hook their own extras onto this
+        event_data: {}
       - action: lock.lock
         target: {entity_id: all}
         continue_on_error: true
@@ -21,13 +29,47 @@ script:
       - stop: done
         response_variable: report
 
+  good_morning:
+    alias: Good morning
+    description: >
+      Wake-up routine: ends sleep mode, brings the lights up gently and opens
+      the blinds; the morning brief follows. Use when the user says good
+      morning or that they're up.
+    sequence:
+      - action: input_boolean.turn_off
+        target: {entity_id: input_boolean.sleep_mode}
+      - action: cover.open_cover
+        target: {entity_id: all}
+        continue_on_error: true
+      - event: aincrad_good_morning
+        event_data: {}
+
 automation:
-  - id: hub_morning_brief
-    alias: "Routine: morning brief"
+  - id: hub_sleep_mode_failsafe
+    alias: "Routine: end sleep mode by 2pm"
     triggers:
       - trigger: time
-        at: input_datetime.morning_brief_time
+        at: "14:00:00"
     conditions:
+      - condition: state
+        entity_id: input_boolean.sleep_mode
+        state: "on"
+    actions:
+      - action: input_boolean.turn_off
+        target: {entity_id: input_boolean.sleep_mode}
+
+  - id: hub_morning_brief
+    alias: "Routine: morning brief (when you get up)"
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.sleep_mode
+        from: "on"
+        to: "off"
+    conditions:
+      - condition: template      # a real night's sleep, not a nap or a mis-tap
+        value_template: >
+          {{ (as_timestamp(trigger.to_state.last_changed)
+              - as_timestamp(trigger.from_state.last_changed)) > 3 * 3600 }}
       - condition: state
         entity_id: input_boolean.vacation_mode
         state: "off"
@@ -43,13 +85,16 @@ automation:
         data:
           agent_id: "{{ states('input_text.hub_writer_agent') }}"
           text: >
-            Write my morning brief for a phone notification: at most 5 short
+            Write my morning brief (I keep late hours, so this may be midday): at most 5 short
             lines, plain text, no greeting fluff. Cover today's events with
             times, the weather (high/low, rain), and one practical note (e.g.
             leave early, bring an umbrella). If the calendar is empty say so.
             Calendar: {{ agenda | tojson }}
             Weather: {{ wx['weather.forecast_home'].forecast[:1] | tojson }}
         response_variable: brief
+      - action: script.jarvis_speak
+        data:
+          message: "{{ brief.response.speech.plain.speech }}"
       - action: notify.household
         data:
           title: Good morning

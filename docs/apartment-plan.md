@@ -30,6 +30,9 @@ Everything below is renter-friendly: no wiring, no drilling.
 - Humidity sensor; night-light bulb with a motion sensor for 3am trips.
 
 ### Bedroom
+
+Detailed plan: [rooms/bedroom.md](rooms/bedroom.md). Summary:
+
 - Voice speaker on the nightstand.
 - **Aqara FP1E** presence sensor (Zigbee); detects you lying still.
 - Smart bulbs in bedside lamps (2); temp/humidity sensor.
