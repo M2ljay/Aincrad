@@ -9,7 +9,7 @@ Everything below is renter-friendly: no wiring, no drilling.
 
 ### Living / dining (open plan with the kitchen)
 
-Detailed plan: [rooms/living-room.md](rooms/living-room.md) (~$1,370, sound system separate). Earlier summary:
+Detailed plan: [rooms/living-room.md](rooms/living-room.md) (~$1,195, sound system separate). Earlier summary:
 
 - Voice speaker on a shelf or console (one covers living, dining and kitchen).
 - **Aqara FP2** presence sensor (Wi-Fi). It splits one big room into zones
@@ -22,7 +22,7 @@ Detailed plan: [rooms/living-room.md](rooms/living-room.md) (~$1,370, sound syst
 
 ### Kitchen
 
-Detailed plan: [rooms/kitchen.md](rooms/kitchen.md) (~$745, budget ~$400). Earlier summary:
+Detailed plan: [rooms/kitchen.md](rooms/kitchen.md) (~$920 with the cat station, budget ~$575). Earlier summary:
 
 - Leak sensors under the sink and next to the dishwasher.
 - Contact sensor on the fridge door (left-open alert).

@@ -6,8 +6,10 @@ light above it, a flush ceiling light where the kitchen meets the dining area,
 a ceiling exhaust vent. On the counter: Ninja DualBrew coffee maker, Ninja
 CREAMi. On the rack in the dining corner: microwave, air fryer, blender, juicer.
 
-**Assumptions to confirm:** the wall switch hidden behind the tall rack runs
-the flush ceiling light; the pendant takes a standard bulb.
+Confirmed: the wall switch hidden behind the tall rack runs the flush ceiling
+light. Still to check: the pendant takes a standard bulb. Cooking: a few times
+a week. The cat station goes next to the counter. A Zevo plug-in insect trap
+under the left cabinet (gnats).
 
 ## Lighting
 
@@ -42,13 +44,37 @@ the flush ceiling light; the pendant takes a standard bulb.
   ("Your coffee is ready", in whichever room you're in). For remote starts, a
   **SwitchBot Bot** (a small Bluetooth button-presser) can press brew once
   it's prepped: "Jarvis, start the coffee".
-- **Air fryer:** energy-monitoring plug; "The air fryer has finished" announced
-  where you are.
+- **Air fryer (Dreo ChefMaker):** Dreo's control is cloud-only, so its
+  cooking programmes and probe stay in the Dreo app. An energy-monitoring plug
+  rated 15 A tells Jarvis when it finishes: "The air fryer has finished",
+  announced where you are.
 - **Dishwasher:** vibration sensor on the side panel: "The dishwasher has
   finished", and a clean/dirty status on the dashboard until the door is
   opened.
 - Fridge stays off smart plugs (too easy to switch off by accident); the
   freezer probe covers it.
+
+## Cat station (next to the counter)
+
+| Item | Role |
+|---|---|
+| Aqara Pet Feeder C1 (Zigbee) | Scheduled meals, "has the cat been fed?", missed-meal and low-food alerts |
+| Water fountain + Zigbee smart plug + leak sensor under it | Runtime and filter reminders, spill alert |
+
+Keep it out of the walkway at the open end of the galley, away from the range.
+
+## Gnats
+
+The Zevo trap catches adults; stopping them means finding where they breed:
+- **Drain flies** (fuzzy, moth-like, near the sink): the drain. Clean it with a
+  brush and an enzyme drain cleaner for a week.
+- **Fruit flies** (tan, red eyes, near fruit and the bin): ripe produce, the
+  bin, recycling. Fridge the fruit, empty the bin more often.
+- **Fungus gnats** (black, near houseplants): overwatered soil. Let the top
+  inch dry out.
+The Zevo is pet-safe (light and a sticky pad, no insecticide), so it can stay
+when the cat arrives. Once the cat's here, keep an eye on the cat food:
+standing wet food draws flies.
 
 ## Kitchen display
 
@@ -81,10 +107,12 @@ of the counter makes it reliable.
 | 11 | 1 | Aqara vibration sensor | Dishwasher finished / door opened | $20 |
 | 12 | 2 | Third Reality Zigbee smart plugs (energy monitoring) | Coffee maker, air fryer | $30 |
 | 13 | 1 | SwitchBot Bot + ESP32 Bluetooth proxy (optional) | "Start the coffee"; the proxy extends the server's Bluetooth to the kitchen | $45 |
+| 15 | 1 | Aqara Pet Feeder C1 (Zigbee) | Cat station: scheduled meals and alerts | $110 |
+| 16 | 1 | Cat water fountain + Zigbee smart plug + Aqara leak sensor | Cat station: filter reminders, spill alert | $65 |
 | 14 | 1 | Samsung Galaxy Tab A9+ + Fully Kiosk licence + magnetic mount | Kitchen dashboard | $235 |
-| | | | **Total** | **~$745** |
+| | | | **Total** | **~$920** (including the cat station) |
 
-**Budget version (~$400):** no tablet, no second Voice PE, no SwitchBot Bot.
+**Budget version (~$575):** no tablet, no second Voice PE, no SwitchBot Bot.
 
 ## Routines (in `packages/kitchen.yaml`)
 

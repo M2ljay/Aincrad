@@ -108,8 +108,7 @@ can be reached from outside and passers-by can see in after dark.
 
 | Item | Role |
 |---|---|
-| **Aqara Pet Feeder C1** (Zigbee) | Scheduled meals, "Jarvis, has the cat been fed?", alert if the hopper is low or a meal is missed. Local. |
-| Water fountain on a smart plug + leak sensor under it | Fountain runtime and filter reminders; catches spills |
+| Feeder and fountain | At the cat station next to the kitchen counter (see kitchen.md) |
 | Litter box: vibration sensor on it + AIR-1 nearby | Logs visits, reminds you to scoop after a set number, flags odour (VOC). Self-cleaning boxes are mostly cloud-only, so not the default. |
 | Litter location | **Bathroom:** has an exhaust fan and easy-clean floors, but it's small and next to the washer/dryer, whose noise and vibration can put a cat off. **Front closet:** quieter and out of sight; needs the door held ajar (a no-drill door stop or latch strap) and a small purifier, since closets don't ventilate. The sensors work the same in either. |
 | Purifier near the litter box: IKEA STARKVIND (Zigbee) | Second purifier for this big space; auto mode follows PM2.5 |
@@ -188,19 +187,16 @@ prices. Sound system listed separately (staged, low priority, not in the total).
 | 14 | 1 | Broadlink RM4 Mini | Controls the Frigidaire AC by IR | $25 |
 | 15 | 1 | Apollo AIR-1 | CO2, PM2.5, VOC, temperature for the room; drives the purifier | $100 |
 | 16 | 1 | IKEA STARKVIND purifier (Zigbee) | Living/dining air (a second one goes by the litter box) | $230 |
-| **Cat station** |||||
-| 17 | 1 | Aqara Pet Feeder C1 (Zigbee) | Scheduled meals, missed-meal and low-food alerts | $110 |
-| 18 | 1 | Cat water fountain + Zigbee smart plug + leak sensor under it | Runtime/filter reminders, spill alert | $65 |
-| 19 | 1 | Indoor camera with local RTSP (Reolink E1 Pro), optional | Check on the cat from any device | $50 |
-| | | | **Total** | **~$1,370** |
+| **Cat** (the feeder and fountain are in the kitchen list: the station is by the counter) |||||
+| 17 | 1 | Indoor camera with local RTSP (Reolink E1 Pro), optional | Check on the cat from any device; covers the patio door too | $50 |
+| | | | **Total** | **~$1,195** |
 
-**Budget version (~$1,110):** Innr bulbs, light-switch guards instead of the
+**Budget version (~$935):** Innr bulbs, light-switch guards instead of the
 Auroras, Apollo AIR-1 swapped for an IKEA VINDSTYRKA, no vibration sensor or
 camera.
 
 **Buying order:** network switch and voice/presence first (with the core
-hardware), then security (sensors, bar), then lighting and blinds, then the
-cat station before the cat arrives, then air.
+hardware), then security (sensors, bar), then lighting and blinds, then air.
 
 ### Sound system, stage one (later; not in the total)
 
