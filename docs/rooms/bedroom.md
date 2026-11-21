@@ -112,13 +112,57 @@ Blinds tilt closed on hot sunny afternoons.
 | **Closet** | Light on when you step in (dim if it's during sleep), off after a minute |
 | **Failsafe** | If sleep mode is still on at 2pm, it ends and the brief arrives |
 
+## Shopping list
+
+Everything Zigbee (or local Wi-Fi) so it runs without cloud accounts. Prices
+are rough US street prices; brands are suggestions, and equivalents listed as
+supported on zigbee2mqtt.io work the same.
+
+| # | Qty | Device | Role | ~Price |
+|---|---|---|---|---|
+| **Voice and presence** |||||
+| 1 | 1 | Home Assistant Voice Preview Edition | Jarvis on the nightstand ("Hey Jarvis") | $59 |
+| 2 | 1 | Aqara FP1E presence sensor | Knows you're in bed or at the desk, even lying still; mount high (cat) | $45 |
+| 3 | 2 | Third Reality Zigbee motion sensor | Night path by the bed; walk-in closet | $30 |
+| 4 | 2 | Aqara Wireless Mini Switch | Bedside buttons: press = lights, double = goodnight, hold = good morning | $30 |
+| **Lighting** |||||
+| 5 | 1 | Torchiere (uplight) floor lamp, standard E26 socket | Main room light in place of a ceiling fixture | $50 |
+| 6 | 1 | Bedside lamp, E26 socket | Second side of the bed | $25 |
+| 7 | 3 | Philips Hue White Ambiance bulbs (or Innr, cheaper); a bright 1600 lm one for the torchiere | Floor lamp + 2 bedside lamps; wake-up light. Hue bulbs pair straight to Zigbee, no Hue Bridge | $60 |
+| 8 | 3 | Gledopto Zigbee LED controller (RGB+CCT) + LED strip | Headboard glow (2 m), under-bed night path (1 m), monitor bias light (1 m) | $100 |
+| 9 | 1 | Innr Zigbee white bulb | Walk-in closet fixture | $12 |
+| 10 | 1 | Lutron Aurora (clips over the closet switch, locks it on, works as a dimmer) | Keeps the closet bulb powered; no wiring | $40 |
+| **Window** |||||
+| 11 | 1 | Aqara Curtain Driver E1, rod version | Opens/closes the blackout curtain (dark till 11am) | $75 |
+| 12 | 1 | Blackout curtain pair + tension rod or no-drill brackets | Real darkness for a 4am bedtime | $40 |
+| 13 | 1 | Zigbee bead-chain blind motor (Zemismart/Moes; match the bead size) | Tilts the vertical blinds | $45 |
+| **Air and climate** |||||
+| 14 | 1 | Portable AC with heat pump, ~6,000 BTU SACC, sliding-window kit, IR remote (Midea, Whynter, LG, Black+Decker) | Heating and cooling; Midea models are controlled locally without the IR blaster | $350 |
+| 15 | 1 | Broadlink RM4 Mini | IR blaster for the AC (and the TV) | $25 |
+| 16 | 1 | IKEA STARKVIND air purifier (Zigbee) | HEPA + carbon, auto mode, cat-ready | $230 |
+| 17 | 1 | IKEA VINDSTYRKA air-quality sensor (Zigbee) | PM2.5, VOC, temperature, humidity; drives the purifier and the heat log | $40 |
+| **Power and PC** |||||
+| 18 | 1 | Third Reality Zigbee smart plug (energy monitoring) | TV power; also strengthens the Zigbee mesh in this room | $15 |
+| 19 | - | HASS.Agent (free, on the Flow Z13) | PC status, sleep at goodnight, desk light follows the PC | $0 |
+| | | | **Total** | **~$1,270** |
+
+**Budget swaps:** a $8 light-switch guard instead of the Lutron Aurora (-$32);
+Innr bulbs instead of Hue (-$20); skip the monitor bias strip (-$35). Brings it
+to about $1,180.
+
+**Buying order:** voice + presence + buttons and the bulbs first (the room is
+usable with Jarvis), then window, then air and climate.
+
+**IKEA note:** IKEA is moving its smart range to Matter-over-Thread. This setup
+uses Zigbee, so check the STARKVIND and VINDSTYRKA boxes say Zigbee.
+
 ## Budget
 
 | | ~Cost |
 |---|---|
-| Lighting (floor lamp, bulbs, strips, closet kit) | $205 |
-| Darkness/daylight (blackout curtain + motor, blind motor) | $130-170 |
-| Purifier + air-quality sensor | $240 |
-| Speaker, presence, motion, buttons | $165 |
-| **Subtotal without cooling** | **~$740-780** |
-| Heating/cooling | ~$325-425 (portable AC with heat + IR blaster) |
+| Lighting (lamps, bulbs, strips, closet kit) | $287 |
+| Window (curtain + motor, blind motor) | $160 |
+| Air and climate (AC, IR blaster, purifier, sensor) | $645 |
+| Voice, presence, motion, buttons | $164 |
+| Smart plug | $15 |
+| **Total** | **~$1,270** (about $1,180 with the budget swaps) |
