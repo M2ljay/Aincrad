@@ -46,6 +46,8 @@ docker compose up -d
 1. Create an API key at console.anthropic.com (Billing: this is pay-per-use,
    separate from a Claude.ai subscription. Voice commands typically cost a
    fraction of a cent each).
+   In the Console, set a monthly **spend limit** and decide on auto-reload, so
+   costs can never surprise you. Check Usage after the first week.
 2. Settings > Devices & services > Add > **Anthropic**, paste the key.
 3. Add two agents (conversation subentries):
    - **Jarvis**: model `claude-opus-5-5`, "Control Home Assistant" ON,

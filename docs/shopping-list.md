@@ -33,6 +33,23 @@ each mains-powered device strengthens the mesh.
 | mmWave presence sensor per main room (Aqara FP1E Zigbee, or Aqara FP2 Wi-Fi) | Unlike motion sensors, they detect you sitting still, so Jarvis knows you're still on the couch | $50-80 ea |
 | Wall tablet (any Android tablet or Fire HD + a mount) | Always-on control panel by the door or kitchen; can be styled as a HUD | $80-150 |
 
+## Room kits ("maximum tech" in every room)
+
+Fitted per room type; everything renter-friendly. Prices approximate.
+
+| Room | Kit | ~Cost |
+|---|---|---|
+| **Every room** | Voice speaker, mmWave presence sensor, temp/humidity sensor, 2-3 smart bulbs, 1-2 smart plugs, contact sensor on each window | $220-300 |
+| **Living room** | + IR blaster (TV, AC, soundbar), TV integration (most smart TVs work with HA), motorised blind/curtain retrofit (Bluetooth or Zigbee, clips onto existing rod or tilt wand), air-quality sensor | +$120-200 |
+| **Bedroom** | + blind/curtain retrofit (sunrise wake-up), bedside button (goodnight/lights), optional bed presence or vibration sensor | +$80-150 |
+| **Kitchen** | + leak sensors (sink, dishwasher, fridge), plug with energy monitoring (coffee maker, kettle), under-cabinet light strip on a plug | +$60-100 |
+| **Bathroom** | + leak sensor, humidity-triggered fan only if the fan is on a plug-in (no rewiring), night-light bulb | +$30-60 |
+| **Entry** | + contact sensor on the apartment door, small button by the door (leaving/arriving scenes), optional retrofit lock (lease permitting) | +$30-60 |
+| **Whole home** | Robot vacuum with HA support, 1 indoor camera (optional) | $300-600 |
+
+Rule of thumb: about $300 per room plus $300-600 whole-home. Buy room by room
+so each one is fully working before the next.
+
 ## Renting: the ground rules
 
 Everything here should leave with you when you move out, and nothing should
