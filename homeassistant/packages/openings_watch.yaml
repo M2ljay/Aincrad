@@ -1,0 +1,114 @@
+# Ground-floor home: doors and windows are watched while everyone is asleep or
+# out. If someone without the app is staying (e.g. Angel, if she doesn't use
+# it), turn on Guest mode so their comings and goings don't raise alerts. Contact sensors only (a cat can't open a door or window, so no false
+# alarms from pets). Works with every contact sensor whose device class is
+# door, window or opening: nothing to edit.
+
+template:
+  - binary_sensor:
+      - name: House secured mode
+        unique_id: house_secured_mode
+        icon: mdi:shield-home
+        state: >
+          {{ is_state('input_boolean.sleep_mode', 'on')
+             or states.person | selectattr('state', 'eq', 'home') | list | count == 0 }}
+
+automation:
+  - id: openings_alert_secured
+    alias: "Security: door or window opened while asleep or away"
+    mode: queued
+    triggers:
+      - trigger: event
+        event_type: state_changed
+    conditions:
+      - condition: template
+        value_template: >
+          {% set e = trigger.event.data %}
+          {{ e.entity_id.startswith('binary_sensor.')
+             and e.new_state is not none and e.old_state is not none
+             and e.new_state.attributes.get('device_class') in ['door', 'window', 'opening']
+             and e.old_state.state == 'off' and e.new_state.state == 'on'
+             and 'fridge' not in e.entity_id }}
+      - condition: state
+        entity_id: binary_sensor.house_secured_mode
+        state: "on"
+      - condition: state
+        entity_id: input_boolean.guest_mode
+        state: "off"
+    actions:
+      - variables:
+          what: "{{ trigger.event.data.new_state.name }}"
+          away: "{{ states.person | selectattr('state', 'eq', 'home') | list | count == 0 }}"
+      # Arriving home: the phone can take a minute to report "home", so when
+      # the house looks empty, wait up to 90 s for someone to arrive first.
+      - if: "{{ away }}"
+        then:
+          - wait_template: "{{ states.person | selectattr('state', 'eq', 'home') | list | count > 0 }}"
+            timeout: "00:01:30"
+            continue_on_timeout: true
+          - if: "{{ wait.completed }}"
+            then:
+              - stop: "Someone arrived home"
+      - if: "{{ not away }}"
+        then:
+          - action: script.jarvis_speak
+            data:
+              urgent: true
+              message: "Pardon the interruption: the {{ what }} has just opened."
+      - action: notify.household
+        data:
+          title: "{{ what }} opened"
+          message: >
+            {{ 'Nobody is home.' if away else 'During sleep mode.' }}
+            Opened at {{ now().strftime('%-I:%M %p') }}.
+          data:
+            push:
+              interruption-level: time-sensitive
+            priority: high
+            ttl: 0
+            actions:
+              - action: HUB_ALL_LIGHTS_ON
+                title: Turn all lights on
+
+  - id: openings_lights_on_action
+    alias: "Security: all lights on from notification"
+    triggers:
+      - trigger: event
+        event_type: mobile_app_notification_action
+        event_data: {action: HUB_ALL_LIGHTS_ON}
+    actions:
+      - action: light.turn_on
+        target: {entity_id: all}
+        data: {brightness_pct: 100}
+
+  # Ground-floor privacy: once it's dark outside and lights are on inside,
+  # passers-by can see in. Blinds tilt closed at sunset.
+  - id: openings_sunset_privacy
+    alias: "Privacy: close blinds after sunset"
+    triggers:
+      - trigger: sun
+        event: sunset
+        offset: "00:15:00"
+    actions:
+      - action: cover.close_cover
+        target: {entity_id: all}
+        continue_on_error: true
+
+  # While away in the evening, make the home look lived-in.
+  - id: openings_away_lighting
+    alias: "Security: lived-in lighting while away"
+    triggers:
+      - trigger: sun
+        event: sunset
+    conditions:
+      - condition: template
+        value_template: "{{ states.person | selectattr('state', 'eq', 'home') | list | count == 0 }}"
+    actions:
+      - action: light.turn_on
+        target: {area_id: living_room}
+        data: {brightness_pct: 50}
+        continue_on_error: true
+      - delay: "{{ range(3, 5) | random }}:{{ range(10, 50) | random }}:00"
+      - action: light.turn_off
+        target: {area_id: living_room}
+        continue_on_error: true

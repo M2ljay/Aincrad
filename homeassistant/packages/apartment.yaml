@@ -63,17 +63,17 @@ automation:
           message: >
             The {{ 'washer' if 'washer' in trigger.entity_id else 'dryer' }} has finished.
 
-  - id: apt_balcony_open_leaving
-    alias: "Apartment: balcony door open when leaving"
+  - id: apt_patio_open_leaving
+    alias: "Apartment: patio door open when leaving"
     triggers:
       - trigger: template
         value_template: "{{ states.person | selectattr('state', 'eq', 'home') | list | count == 0 }}"
     conditions:
       - condition: state
-        entity_id: binary_sensor.balcony_door     # EDIT
+        entity_id: binary_sensor.patio_door     # EDIT
         state: "on"
     actions:
       - action: notify.household
         data:
-          title: Balcony door open
-          message: Nobody's home and the balcony door is open.
+          title: Patio door open
+          message: Nobody's home and the patio door is open.

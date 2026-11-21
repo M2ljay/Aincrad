@@ -1,7 +1,7 @@
 # Apartment 1: plan
 
-One bedroom, one bath, about 750 sq ft. Open kitchen and living/dining (25'x18')
-with a sliding door to the balcony, bedroom (15'x11') with a walk-in closet,
+One bedroom, one bath, about 750 sq ft, on the ground floor with a patio. Open kitchen and living/dining (25'x18')
+with a sliding door to the patio, bedroom (15'x11') with a walk-in closet,
 bathroom with the stacked washer/dryer beside it, three hall/entry closets.
 Everything below is renter-friendly: no wiring, no drilling.
 
@@ -17,7 +17,7 @@ Detailed plan (draft): [rooms/living-room.md](rooms/living-room.md). Earlier sum
 - Smart bulbs in floor/table lamps (3); temp/humidity + air-quality sensor.
 - One IR blaster that sees both the TV and the Frigidaire AC (the apartment's
   only AC is in this room).
-- Contact sensor on the balcony slider.
+- Contact sensor on the patio slider.
 - Vertical blinds: a bead-chain motor on each blind's tilt chain (see Windows).
 
 ### Kitchen
@@ -51,7 +51,7 @@ Detailed plan: [rooms/bedroom.md](rooms/bedroom.md). Summary:
 - Button by the door: "leaving" / "home" scenes.
 - Retrofit lock over the existing thumb-turn, only if the lease allows.
 
-### Balcony
+### Patio
 - Outdoor temperature sensor (real local weather for the morning brief).
 - Outdoor-rated smart plug for string lights.
 
@@ -79,7 +79,7 @@ into something Jarvis controls: open, closed or anywhere between.
 - "Laundry's done, sir." (spoken in the room you're in)
 - Leak anywhere: immediate spoken alarm, even during quiet hours, plus phones.
 - Fridge door open 3 minutes: a reminder.
-- Leaving with the balcony door open: a warning before you're out of reach.
+- Leaving with the patio door open: a warning before you're out of reach.
 - Sunrise wake-up: bedroom blinds tilt open gradually at alarm time.
 - Sun on the screen or a hot afternoon: living-room blinds tilt closed.
 - Couch zone + evening: dims the lights for a film when the TV turns on.
@@ -90,10 +90,10 @@ into something Jarvis controls: open, closed or anywhere between.
 | Phase | What | ~Cost |
 |---|---|---|
 | 1. Core | Coordinator (SLZB-MR1), Ethernet adapter, living-room speaker | $140 |
-| 2. Safety | 4 leak sensors, door + balcony contacts, fridge contact | $100 |
+| 2. Safety | 4 leak sensors, door + patio contacts, fridge contact | $100 |
 | 3. Living / kitchen | FP2, bulbs, plugs, light strip, IR blaster, sensors, air quality | $300 |
 | 4. Bedroom | Full plan in rooms/bedroom.md (lighting, window, Midea AC, purifier, CO2) | ~$1,480 (budget ~$1,270) |
-| 5. Bath / laundry / balcony | Vibration sensors, humidity, night light, outdoor sensor + plug | $110 |
+| 5. Bath / laundry / patio | Vibration sensors, humidity, night light, outdoor sensor + plug | $110 |
 | 6. Extras | Living-room blind motors, robot vacuum | $350-600 |
 
 About **$1,300-1,500 in total**, or **~$875 without phase 6**. Each phase works on its own.

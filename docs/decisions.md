@@ -5,6 +5,7 @@ made that someone (or a future Claude session) might otherwise undo.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-21 | Ground floor: contact sensors on every door/window; alerts when asleep or away; blinds close after sunset | Reachable from outside and visible to passers-by. Contact sensors only, so the cat can't cause false alarms. |
 | 2026-11-21 | Sound: open system around Music Assistant; receiver in the living room, WiiM elsewhere; staged, low priority | Expandable forever, mix-and-match brands, local, every OS. Sonos rejected for single-brand lock-in. |
 | 2026-11-21 | Subwoofer: one sealed sub on isolation, add an identical second in a bigger home | Neighbour-friendly; never needs replacing when moving. |
 | 2026-11-21 | Stremio/Playhub on the PC driven by an air-mouse remote, phone remote (HASS.Agent) and voice | Easy for everyone; GPUs lack HDMI-CEC so the TV remote can't drive the PC. |

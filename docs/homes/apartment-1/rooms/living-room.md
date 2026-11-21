@@ -4,7 +4,7 @@ Open plan with the kitchen, about 25'x18'. LG C9 OLED on a pole stand, the
 main gaming PC (Windows, Steam Big Picture) connected to it, Quest 3, the AT&T
 gateway on the TV stand (the server will sit beside it). Frigidaire
 through-the-wall AC. Two sets of floor-length vertical blinds with bead chains:
-the large side window and the balcony door. A flush ceiling light over the
+the large side window and the patio door. A flush ceiling light over the
 dining table; the switch by the TV controls a wall outlet. Green shag rug. A cat
 is coming soon.
 
@@ -77,7 +77,32 @@ add-on later.
 - Frigidaire AC through a Broadlink RM4 Mini IR blaster (one-way control; the
   Apollo AIR-1 in this room gives the real temperature). Pre-cool before you
   get home; off when everyone leaves.
-- Contact sensor on the balcony door.
+- Contact sensor on the patio door, and on the large window.
+
+## Ground floor: security and privacy
+
+The apartment is on the ground floor with a patio, so the doors and windows
+can be reached from outside and passers-by can see in after dark.
+
+- **Contact sensors on every door and window** (both living-room windows, the
+  patio door, the bedroom window, the entry door). A cat can't open them, so
+  they never false-alarm.
+- **Asleep or away:** if any door or window opens, Jarvis says so out loud
+  (when someone's home) and both phones get an urgent alert with a "turn all
+  lights on" button. Guest mode pauses it. (`packages/openings_watch.yaml`)
+- **No-drill patio door security bar** (~$25), the cheapest real upgrade for a
+  sliding door. A vibration sensor on the glass can add warning of someone
+  forcing it.
+- **Privacy:** blinds tilt closed 15 minutes after sunset; and when nobody's
+  home in the evening, living-room lights come on for a few hours so it looks
+  lived-in.
+- **Cat:** the existing "door left open 10 minutes" alert covers the patio
+  door. Keep the patio screen closed; ground-floor cats do get out.
+- **Arriving home** never triggers the alarm: when the house looks empty, it
+  waits 90 seconds for a phone to report home first. If Angel is staying
+  without the app, Guest mode stops her movements raising alerts.
+- Camera (optional): indoors, facing the patio door from inside your own
+  space. An outdoor camera on the patio needs the landlord's OK.
 
 ## Cat (arriving soon)
 
@@ -125,8 +150,9 @@ Not chosen: Sonos (single brand, higher cost per room).
 - **One sealed subwoofer** (10-12", app-based EQ; SVS SB-1000 Pro / SB-2000 Pro
   class). Sealed subs give tight bass that carries less through floors and walls
   than ported ones, and suit small rooms.
-- **On an isolation platform or feet**, so the floor doesn't carry it to the
-  unit below.
+- **On an isolation platform or feet.** On the ground floor there's no unit
+  below, and a slab floor carries bass less, so this mainly protects the
+  neighbours beside and above.
 - **Never replaced, only added to:** in a bigger home, add a second identical
   sub. Two subs give smoother bass than one bigger one, so this purchase stays
   useful in every home.
