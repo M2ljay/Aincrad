@@ -10,8 +10,8 @@ notify:
   - platform: group
     name: household            # -> notify.household, used by every routine
     services:
-      - action: mobile_app_iphone    # EDIT
-      - action: mobile_app_android   # EDIT
+      - action: mobile_app_galaxy_z_fold8   # EDIT: Galaxy Z Fold 8 (name as shown in the app)
+      - action: mobile_app_iphone_air       # EDIT: iPhone Air
 
 input_text:
   hub_calendar:

@@ -36,16 +36,23 @@ All commands over SSH on the server.
 - Keep the gateway's "Private fixed" allocation for .109, and add one for the
   Zigbee coordinator too.
 
-## Remote access (phones away from home)
+## Remote access and HTTPS (phones away from home, Steam Frame)
 
-Tailscale is the simplest free option:
+Tailscale gives every device a private, encrypted path to the server from
+anywhere, and Tailscale Serve adds a real HTTPS address. HTTPS matters: without
+it, browsers refuse microphone access, so you couldn't talk to Jarvis from the
+Steam Frame's browser.
+
 ```bash
 curl -fsSL https://tailscale.com/install.sh | sh
 sudo tailscale up
+sudo tailscale serve --bg 8123      # Home Assistant at https://serverv3.<your-tailnet>.ts.net
 ```
-Install Tailscale on both phones, then in the Home Assistant app set the
-external URL to `http://serverv3:8123` (or the server's Tailscale IP). Bonus:
-RomM becomes reachable away from home the same way.
+
+(Enable HTTPS certificates once in the Tailscale admin console under DNS if
+prompted.) Install Tailscale on the Fold, the iPhone and the Steam Frame, then
+use `https://serverv3.<your-tailnet>.ts.net` as Home Assistant's address
+everywhere. RomM is reachable the same way at `http://serverv3:8080`.
 
 ## Backups
 

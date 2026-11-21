@@ -4,7 +4,7 @@ A home assistant with Claude as the brain: smart-home control, voice around the
 house and on both phones, calendar, and daily routines.
 
 ```
- Phones (iOS + Android)        Voice speakers          Claude Desktop (MCP)
+ Z Fold 8 / iPhone Air / Steam Frame   Voice speakers   Claude Desktop (MCP)
          \                          |                        /
           \                         v                       /
            +------------->  Home Assistant  <--------------+

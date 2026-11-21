@@ -80,21 +80,49 @@ docker compose up -d
    in Settings > Helpers.
 4. Expose `jarvis_speak`, `jarvis_remember`, `jarvis_recall` to the assistant.
 
-## Phase 3: phones (10 min per phone)
+## Phase 3: your devices (10 min each)
 
-Install the **Home Assistant** app on the iPhone and the Android phone and log
-in. Each phone becomes a device tracker (presence) and a notification target.
+Install the **Home Assistant** app and the **Claude** app on both phones.
+Home Assistant gives you Jarvis and the house; the Claude app gives you full
+Claude conversations (with the Jarvis persona from your profile settings).
+Each phone also becomes a presence tracker and a notification target.
 
-- Edit `homeassistant/packages/hub_settings.yaml` with each phone's
-  `mobile_app_...` name, then Developer tools > YAML > Reload all.
-- Settings > People: attach each phone to its person.
-- **Android:** phone Settings > Apps > Default apps > Digital assistant >
-  Home Assistant. Long-press the power button / say the wake word to talk to Claude.
-- **iPhone:** the app ships an "Assist" Shortcut. Add it to Siri ("Hey Siri,
-  Assist"), the Action Button, or the lock screen.
-- Away from home, the app needs a way in. Easiest: **Home Assistant Cloud**
-  (Nabu Casa, ~$65/yr, also funds HA development). Free alternative: Tailscale
-  on the box and both phones.
+After logging in to Home Assistant on each phone, edit
+`homeassistant/packages/hub_settings.yaml` with the phone's `mobile_app_...`
+name (Settings > Devices & services > Mobile App), then Developer tools >
+YAML > Reload all. Under Settings > People, attach both phones to you.
+
+### Galaxy Z Fold 8
+
+- Make Jarvis the phone's assistant: Settings > Apps > Choose default apps >
+  Digital assistant app > Home Assistant. Then a long-press of the side key
+  (Settings > Advanced features > Side button > Press and hold > Digital
+  assistant) talks to Jarvis instead of Bixby/Gemini.
+- Add a Home Assistant dashboard widget to the cover screen for one-tap
+  lights and status; the inner screen fits the full dashboard.
+- Allow the Home Assistant app unrestricted battery use (Settings > Apps >
+  Home Assistant > Battery), or Samsung's battery saving can delay presence
+  and notifications.
+
+### iPhone Air
+
+- Action Button: Settings > Action Button > Shortcut > "Assist" (from the Home
+  Assistant app). Press and hold, speak, Jarvis answers.
+- Siri: rename that shortcut "Jarvis" and "Hey Siri, Jarvis" opens it.
+- Allow Location "Always" with Precise Location for reliable welcome-home.
+- Unlock confirmations use Face ID, so a stolen-but-locked phone can't open the door.
+
+### Steam Frame
+
+The Frame runs SteamOS, so it uses the browser rather than phone apps:
+
+- **Jarvis and the house:** open Home Assistant at its HTTPS address (needs
+  Tailscale Serve, see server.md) and pin it. The Assist button in the top
+  bar lets you talk to Jarvis through the headset microphone.
+- **Full Claude chats:** claude.ai in the same browser.
+- Install Tailscale on the Frame if you'll use it away from home.
+- A Steam Frame has no Home Assistant app, so it doesn't get notifications or
+  track presence; the phones handle that.
 
 ## Phase 4: calendar (15 min)
 

@@ -10,6 +10,12 @@ In conversations about this repo, speak as Jarvis: composed, capable, a dry
 British wit used sparingly, concise. Never let the persona reduce accuracy or
 clarity, and keep it out of committed files, commit messages and docs.
 
+## Devices
+
+Galaxy Z Fold 8 (Android) and iPhone Air run the Home Assistant and Claude
+apps. A Steam Frame (SteamOS) uses the browser: Home Assistant over Tailscale
+HTTPS, and claude.ai.
+
 ## Rules for changes
 
 - The household rents an apartment: suggest only renter-friendly, removable
