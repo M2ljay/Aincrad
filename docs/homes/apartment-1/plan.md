@@ -58,8 +58,8 @@ Detailed plan: [rooms/bedroom.md](rooms/bedroom.md). Summary:
 - Retrofit lock over the existing thumb-turn, only if the lease allows.
 
 ### Patio
-- Outdoor temperature sensor (real local weather for the morning brief).
-- Outdoor-rated smart plug for string lights.
+Not automated: it's a sitting space. Only the patio door is covered (contact
+sensor, vibration sensor, security bar, blinds; see the living room).
 
 ### Whole apartment
 - Robot vacuum with Home Assistant support (open plan + hard floors suit one
@@ -101,7 +101,7 @@ into something Jarvis controls: open, closed or anywhere between.
 | 2. Safety | 4 leak sensors, door + patio contacts, fridge contact | $100 |
 | 3. Living / kitchen | FP2, bulbs, plugs, light strip, IR blaster, sensors, air quality | $300 |
 | 4. Bedroom | Full plan in rooms/bedroom.md (lighting, window, Midea AC, purifier, CO2) | ~$1,480 (budget ~$1,270) |
-| 5. Bath / laundry / patio | Vibration sensors, humidity, night light, outdoor sensor + plug | $110 |
+| 5. Bath / laundry | See rooms/bathroom.md | ~$650 |
 | 6. Extras | Living-room blind motors, robot vacuum | $350-600 |
 
 About **$1,300-1,500 in total**, or **~$875 without phase 6**. Each phase works on its own.
