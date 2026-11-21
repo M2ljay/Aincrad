@@ -8,6 +8,9 @@ Everything below is renter-friendly: no wiring, no drilling.
 ## Zones and devices
 
 ### Living / dining (open plan with the kitchen)
+
+Detailed plan (draft): [rooms/living-room.md](rooms/living-room.md). Earlier summary:
+
 - Voice speaker on a shelf or console (one covers living, dining and kitchen).
 - **Aqara FP2** presence sensor (Wi-Fi). It splits one big room into zones
   (couch, dining table, entry), so Jarvis knows you're on the couch, not just "in the room".
