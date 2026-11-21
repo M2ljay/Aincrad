@@ -57,6 +57,7 @@ dry wit (all in `assistant/`). Beyond answering, it:
 - Everyone leaves: lights off, alert if anything is open or unlocked, one-tap "lock all".
 - Door left open 10 minutes: alert.
 - Optional: alerts for mail from important senders in Proton.
+- Logs cold spells (heat is building-controlled) as evidence for the landlord.
 - Watches the server: RomM down, disks nearly full, CPU running hot.
 - Nightly backups of RomM and Home Assistant to Proton Drive, with an alert if one fails.
 

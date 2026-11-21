@@ -79,18 +79,14 @@ About **$1,300-1,500 in total**, or **~$875 without phase 6**. Each phase works 
 
 ## Heating and cooling (from photos, Nov 2026)
 
-**Heat: hot-water baseboard.** Fin-tube baseboard along the walls, fed by the
-building's boiler; the apartment's breaker panel has no heating circuit (its
-circuits are range, dryer, washer, A.C., kitchen plugs). The wall thermostat
-(White-Rodgers, non-programmable) may open a valve for this unit's loop, or it
-may be left over. Test: set it to HEAT, 5°F above room temperature, and check
-whether the baseboard pipes warm within 30 minutes (and back off when lowered).
-
-- **If it responds:** a smart thermostat can replace it (landlord's OK, keep
-  the original). It's likely a 2-wire heat-only connection, which narrows the
-  choice: check the wires before buying.
-- **If not:** heat is the building's. Jarvis still tracks temperature per room
-  and can tell you when it's too cold to report to the landlord.
+**Heat: hot-water baseboard, treated as building-controlled.** Fed by the
+building's boiler; the apartment's breaker panel has no heating circuit, and
+the wall thermostat (White-Rodgers) is assumed not to control anything. No
+smart thermostat. Instead `packages/heat_watch.yaml` averages the indoor
+temperature sensors, alerts when the apartment stays below a set temperature
+(default 66°F) for an hour in heating season, and records each episode in a
+"Heat log" to-do list with time, coldest room and outside temperature: a
+ready-made record for the landlord.
 
 **Cooling: Frigidaire through-the-wall AC in the living room** (the only AC),
 with an IR remote. Controlled by

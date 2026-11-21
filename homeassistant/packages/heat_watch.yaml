@@ -1,0 +1,68 @@
+# Heat is building-controlled (hot-water baseboard from the building boiler),
+# so Jarvis can't change it, but it can watch it and keep evidence.
+#
+# Setup: give every indoor temperature sensor the label "indoor"
+# (Settings > Areas, labels & zones > Labels), and add a Local To-do list named
+# "Heat log" (creates todo.heat_log).
+
+input_number:
+  heat_min_temp:
+    name: Too cold below
+    min: 55
+    max: 75
+    step: 1
+    initial: 66
+    unit_of_measurement: "°F"
+    icon: mdi:thermometer-low
+
+template:
+  - sensor:
+      - name: Indoor temperature
+        unique_id: indoor_temperature_avg
+        unit_of_measurement: "°F"
+        device_class: temperature
+        state_class: measurement
+        state: >
+          {% set vals = label_entities('indoor') | select('match', 'sensor\.')
+               | map('states') | reject('in', ['unknown', 'unavailable']) | map('float') | list %}
+          {{ (vals | sum / vals | count) | round(1) if vals | count > 0 else none }}
+        availability: "{{ label_entities('indoor') | count > 0 }}"
+        attributes:
+          coldest: >
+            {% set ns = namespace(name='', t=999) %}
+            {% for e in label_entities('indoor') | select('match', 'sensor\.') %}
+              {% set t = states(e) | float(999) %}
+              {% if t < ns.t %}{% set ns.name = state_attr(e, 'friendly_name') %}{% set ns.t = t %}{% endif %}
+            {% endfor %}
+            {{ ns.name ~ ' ' ~ ns.t ~ '°F' if ns.t < 999 else 'n/a' }}
+
+automation:
+  - id: heat_too_cold
+    alias: "Heat: apartment too cold"
+    triggers:
+      - trigger: template
+        value_template: >
+          {{ states('sensor.indoor_temperature') | float(99)
+             < states('input_number.heat_min_temp') | float(66) }}
+        for: "01:00:00"
+    conditions:
+      - condition: template      # heating season only (October to May)
+        value_template: "{{ now().month in [10, 11, 12, 1, 2, 3, 4, 5] }}"
+    actions:
+      - variables:
+          temp: "{{ states('sensor.indoor_temperature') }}"
+          coldest: "{{ state_attr('sensor.indoor_temperature', 'coldest') }}"
+          outside: "{{ state_attr('weather.forecast_home', 'temperature') }}"
+      - action: todo.add_item
+        target: {entity_id: todo.heat_log}
+        data:
+          item: "{{ now().strftime('%Y-%m-%d %H:%M') }}: {{ temp }}°F inside"
+          description: >
+            Below {{ states('input_number.heat_min_temp') | int }}°F for over an hour.
+            Coldest room: {{ coldest }}. Outside: {{ outside }}°F.
+      - action: notify.household
+        data:
+          title: Apartment is cold
+          message: >
+            {{ temp }}°F inside for over an hour (coldest: {{ coldest }}).
+            Logged in "Heat log" in case you need to raise it with the landlord.
