@@ -5,6 +5,7 @@ made that someone (or a future Claude session) might otherwise undo.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-21 | Bulbs: Philips Hue White and Color Ambiance, paired directly to Zigbee2MQTT (no Hue Bridge) | Best colour and very smooth low-end dimming (matters for the wake-up fade), reliable Zigbee repeaters, firmware updates through Zigbee2MQTT, long-lived ecosystem. Innr is the budget alternative. A Hue Bridge can be added later for Hue Sync/Matter without replacing bulbs. |
 | 2026-11-21 | Every device must be controllable from iOS, Android, Windows, Linux and macOS | Through Home Assistant locally; Apple Home via HomeKit Bridge, Google Home via a Matter bridge. See `docs/platforms.md`. |
 | 2026-11-21 | Wake-up light keys off a house alarm (any device, or voice) as well as the Fold's | iPhones don't expose their alarm time to Home Assistant. |
 | 2026-11-21 | Bedroom upgrades: FP2 zones, colour bulbs, WLED, Midea Wi-Fi AC, Apollo AIR-1 (CO2), Cube | Tech-loving household; two-way local control over IR; CO2 matters in a closed bedroom. Budget version documented alongside. |
