@@ -34,7 +34,7 @@ Everything below is renter-friendly: no wiring, no drilling.
 Detailed plan: [rooms/bedroom.md](rooms/bedroom.md). Summary:
 
 - Voice speaker on the nightstand.
-- **Aqara FP1E** presence sensor (Zigbee); detects you lying still.
+- **Aqara FP2** presence sensor with bed and desk zones.
 - Smart bulbs in bedside lamps (2); temp/humidity sensor.
 - Bead-chain motor on the blind's tilt chain (sunrise wake-up: slats tilt open).
 - A button on each side of the bed (goodnight / lights).
@@ -89,7 +89,7 @@ into something Jarvis controls: open, closed or anywhere between.
 | 1. Core | Coordinator (SLZB-MR1), Ethernet adapter, living-room speaker | $140 |
 | 2. Safety | 4 leak sensors, door + balcony contacts, fridge contact | $100 |
 | 3. Living / kitchen | FP2, bulbs, plugs, light strip, IR blaster, sensors, air quality | $300 |
-| 4. Bedroom | Speaker, FP1E, bulbs, blind motor, buttons, closet light, fan plug | $260 |
+| 4. Bedroom | Full plan in rooms/bedroom.md (lighting, window, Midea AC, purifier, CO2) | ~$1,480 (budget ~$1,270) |
 | 5. Bath / laundry / balcony | Vibration sensors, humidity, night light, outdoor sensor + plug | $110 |
 | 6. Extras | Living-room blind motors, robot vacuum | $350-600 |
 
