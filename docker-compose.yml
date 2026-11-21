@@ -1,14 +1,19 @@
 # Aincrad home stack. Runs alongside RomM on the same box; nothing here touches RomM.
+# Clone this repo to /srv/aincrad (internal SSD). Do NOT put it on /mnt/storage:
+# that drive is external, nearly full, and mounted with nofail.
 #
 # Ports used on the host:
 #   8123  Home Assistant (web UI + phone apps)
 #   1883  MQTT broker (LAN only)
 #   8099  Zigbee2MQTT web UI
 #   5580  Matter server (local only)
+#   10300 / 10200  Local speech-to-text / text-to-speech (optional)
 #   1143 / 1025  Proton Mail Bridge IMAP/SMTP (127.0.0.1 only, optional)
+#   (8080 is RomM's and is left alone.)
 #
-# Start:            docker compose up -d
-# With Proton Mail: docker compose --profile email up -d
+# Start:              docker compose up -d
+# With local voice:   docker compose --profile voice up -d
+# With Proton Mail:   docker compose --profile email up -d
 
 services:
   homeassistant:
@@ -21,7 +26,8 @@ services:
     volumes:
       - ./homeassistant:/config
       - /etc/localtime:/etc/localtime:ro
-      - /run/dbus:/run/dbus:ro  # Bluetooth
+      - /run/dbus:/run/dbus:ro  # Bluetooth (host needs bluez installed)
+      - /mnt/storage:/mnt/storage:ro   # read-only, only so Jarvis can watch free space
     depends_on:
       - mosquitto
 
@@ -62,6 +68,32 @@ services:
     volumes:
       - ./matter:/data
       - /run/dbus:/run/dbus:ro
+
+  # Optional: speech recognition and the Jarvis voice running on this box
+  # instead of Home Assistant Cloud. Free and private; the Ryzen 8840U handles
+  # it comfortably. In HA add the "Wyoming Protocol" integration twice:
+  # host 127.0.0.1, ports 10300 (Whisper) and 10200 (Piper).
+  whisper:
+    image: rhasspy/wyoming-whisper:latest
+    container_name: whisper
+    restart: unless-stopped
+    profiles: ["voice"]
+    command: --model small-int8 --language en
+    ports:
+      - "127.0.0.1:10300:10300"
+    volumes:
+      - ./voice/whisper:/data
+
+  piper:
+    image: rhasspy/wyoming-piper:latest
+    container_name: piper
+    restart: unless-stopped
+    profiles: ["voice"]
+    command: --voice en_GB-alan-medium   # British male; also try en_GB-northern_english_male-medium
+    ports:
+      - "127.0.0.1:10200:10200"
+    volumes:
+      - ./voice/piper:/data
 
   # Optional: lets Home Assistant (and so Claude) see new mail in Proton.
   # Needs a PAID Proton plan. Community image, not made by Proton.

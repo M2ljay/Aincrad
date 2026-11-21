@@ -30,7 +30,8 @@ brief. Security actions (unlock, garage, alarm) always need a tap on your phone.
 | `assistant/` | Instructions for the two Claude agents |
 | `docs/shopping-list.md` | What to buy, core first |
 | `docs/setup.md` | Phase-by-phase setup |
-| `scripts/check-host.sh` | Checks whether the RomM box can run this |
+| `docs/server.md` | The Minisforum V3 server: prep, Wi-Fi, remote access, backups |
+| `scripts/check-host.sh` | Checks whether a machine can run this |
 
 ## Jarvis
 
@@ -54,6 +55,7 @@ dry wit (all in `assistant/`). Beyond answering, it:
 - Everyone leaves: lights off, alert if anything is open or unlocked, one-tap "lock all".
 - Door left open 10 minutes: alert.
 - Optional: alerts for mail from important senders in Proton.
+- Watches the server: RomM down, disks nearly full, CPU running hot.
 
 ## Limits
 

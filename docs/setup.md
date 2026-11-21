@@ -2,7 +2,14 @@
 
 Do the phases in order. Each one is usable on its own.
 
-## Phase 0: check the RomM box (5 min)
+## Phase 0: prepare the server (10 min)
+
+Already confirmed: the server is Linux with Docker, so the stack runs as-is.
+Do the one-time steps in [server.md](server.md) (grow the disk, Bluetooth,
+clone to `/srv/aincrad`), then go to Phase 1.
+
+<details><summary>Checking a different machine</summary>
+
 
 Copy this repo to the box and run `./scripts/check-host.sh`. Send the output to
 Claude. It shows whether the box can run the stack beside RomM:
@@ -14,10 +21,12 @@ Claude. It shows whether the box can run the stack beside RomM:
   properly there. Run Home Assistant OS in a VM instead.
 - Needs roughly 2 GB free RAM and 20 GB disk.
 
+</details>
+
 ## Phase 1: the hub (30 min)
 
 ```bash
-git clone https://github.com/M2ljay/Aincrad.git && cd Aincrad
+cd /srv/aincrad
 cp .env.example .env                       # fill in TZ, MQTT password, coordinator IP
 cp homeassistant/secrets.yaml.example homeassistant/secrets.yaml
 docker compose run --rm mosquitto mosquitto_passwd -c -b /mosquitto/config/passwd "$MQTT_USER" "$MQTT_PASSWORD"
@@ -48,9 +57,11 @@ docker compose up -d
 4. Settings > Voice assistants > Add assistant named **Jarvis**:
    - Conversation agent: **Jarvis**. Turn on "Prefer handling commands locally"
      so simple things ("lights off") are instant and free; Claude handles the rest.
-   - Voice: a British voice. Home Assistant Cloud has en-GB neural voices
-     (e.g. Ryan); locally, Piper's `en_GB` voices (e.g. `alan`). Try a few in
-     the voice preview.
+   - Speech: run the local voice containers
+     (`docker compose --profile voice up -d`), add the Wyoming Protocol
+     integration for each (127.0.0.1:10300 and 127.0.0.1:10200), and choose
+     them here. Free, private, British voice (Piper `en_GB-alan`). Home
+     Assistant Cloud's en-GB voices (e.g. Ryan) are the paid alternative.
    - Wake word: on each Voice speaker's device page set the wake word to
      **Hey Jarvis** (built in, runs on the speaker itself).
    - Make it the preferred assistant.

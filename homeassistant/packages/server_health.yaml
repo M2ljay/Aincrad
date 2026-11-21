@@ -1,0 +1,58 @@
+# Jarvis keeps an eye on the server itself (and RomM).
+#
+# Setup: Settings > Devices & services > Add > System Monitor, then enable the
+# "Disk usage" sensors for / and /mnt/storage and the "Processor temperature"
+# sensor (they're disabled by default). Check the entity IDs below match.
+
+rest:
+  - resource: http://127.0.0.1:8080/api/heartbeat     # RomM's health endpoint
+    scan_interval: 120
+    timeout: 10
+    sensor:
+      - name: RomM
+        unique_id: romm_heartbeat
+        icon: mdi:gamepad-variant
+        value_template: "up"           # becomes 'unavailable' when RomM doesn't answer
+
+automation:
+  - id: server_romm_down
+    alias: "Server: RomM not responding"
+    triggers:
+      - trigger: state
+        entity_id: sensor.romm
+        to: unavailable
+        for: "00:05:00"
+    actions:
+      - action: notify.household
+        data:
+          title: RomM is down
+          message: >
+            RomM hasn't answered for 5 minutes. On the server:
+            cd /srv/romm && docker compose ps
+
+  - id: server_disk_filling
+    alias: "Server: disk nearly full"
+    triggers:
+      - trigger: numeric_state
+        entity_id:
+          - sensor.system_monitor_disk_usage        # EDIT if named differently ( / )
+          - sensor.system_monitor_disk_usage_mnt_storage   # EDIT ( /mnt/storage )
+        above: 95
+    actions:
+      - action: notify.household
+        data:
+          title: Disk nearly full
+          message: "{{ trigger.to_state.name }} is at {{ trigger.to_state.state }}%."
+
+  - id: server_hot
+    alias: "Server: running hot"
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.system_monitor_processor_temperature   # EDIT if needed
+        above: 90
+        for: "00:05:00"
+    actions:
+      - action: notify.household
+        data:
+          title: Server running hot
+          message: "CPU at {{ trigger.to_state.state }}°C for 5 minutes. Check the tablet's vents."

@@ -3,11 +3,12 @@
 Prices are rough US street prices. Buy the **core** first; everything else can
 come room by room once the hub works.
 
-## Core (about $95)
+## Core (about $100-115)
 
 | Item | Why | ~Price |
 |---|---|---|
-| SMLIGHT SLZB-06M Zigbee coordinator (Ethernet/PoE) | Talks to all Zigbee sensors, plugs and bulbs. Plugs into your router, so no USB passthrough fiddling on the RomM box. | $40 |
+| SMLIGHT SLZB-06M Zigbee coordinator (Ethernet/PoE) | Talks to all Zigbee sensors, plugs and bulbs. Plugs into a free LAN port on the AT&T gateway, so it doesn't depend on the server's Wi-Fi or USB. | $40 |
+| USB-C Ethernet adapter (recommended) | The server is Wi-Fi only; a cable makes the house brain rock-solid. Skip if the server can't be near the gateway. | $15 |
 | Home Assistant Voice Preview Edition | Smart speaker with Claude behind it. Start with one in the main room. | $59 |
 
 ## Starter devices (pick what fits your home)
