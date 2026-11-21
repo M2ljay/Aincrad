@@ -1,0 +1,98 @@
+# Kitchen
+
+Galley behind the TV wall, open to the dining area at one end. GE dishwasher
+(mechanical dial), electric coil range, top-freezer fridge, sink with a pendant
+light above it, a flush ceiling light where the kitchen meets the dining area,
+a ceiling exhaust vent. On the counter: Ninja DualBrew coffee maker, Ninja
+CREAMi. On the rack in the dining corner: microwave, air fryer, blender, juicer.
+
+**Assumptions to confirm:** the wall switch hidden behind the tall rack runs
+the flush ceiling light; the pendant takes a standard bulb.
+
+## Lighting
+
+| Item | Role |
+|---|---|
+| Hue White and Color bulb in the sink pendant (check it fits the shade; a smaller Hue bulb if not) | Task light over the sink |
+| 2 Hue colour bulbs in the flush ceiling light | Main kitchen/dining-edge light |
+| Switch guard on the switch behind the rack + **Hue Smart Button** stuck on the wall at the kitchen entrance | The hidden switch stays on forever; the button (and voice, and motion) does the switching |
+| Under-cabinet light strips (WLED, in aluminium channels) under both upper-cabinet runs | Bright worktop light; dims warm at night |
+| Aqara P1 motion sensor | Lights on as you walk in: full brightness by day, 15% warm during sleep mode |
+
+## Safety
+
+- **Leak sensors** under the sink and beside the dishwasher.
+- **Zigbee smoke alarm** (Heiman or Frient) in the dining corner, *in addition*
+  to the landlord's alarms (never instead). On smoke: every light to full,
+  AC and fans off, Jarvis speaks, critical alert to both phones.
+- **Range left on:** a coil range on a 240 V circuit can't be monitored without
+  electrical work, so a temperature sensor on the wall beside it watches for
+  heat. Hot for 20 minutes with nobody in the kitchen: Jarvis asks.
+  Imperfect but useful.
+- **Freezer:** a Zigbee temperature sensor with an external probe (probe in
+  the freezer, sensor and battery outside). Alert if it warms past 15°F for 20
+  minutes (door ajar, power cut).
+- **Fridge door** contact sensor (already in the apartment plan): reminder
+  after 3 minutes.
+
+## Appliances
+
+- **Coffee:** the Ninja DualBrew needs a button press, so a smart plug alone
+  can't start it. An energy-monitoring plug tells Jarvis when brewing finishes
+  ("Your coffee is ready", in whichever room you're in). For remote starts, a
+  **SwitchBot Bot** (a small Bluetooth button-presser) can press brew once
+  it's prepped: "Jarvis, start the coffee".
+- **Air fryer:** energy-monitoring plug; "The air fryer has finished" announced
+  where you are.
+- **Dishwasher:** vibration sensor on the side panel: "The dishwasher has
+  finished", and a clean/dirty status on the dashboard until the door is
+  opened.
+- Fridge stays off smart plugs (too easy to switch off by accident); the
+  freezer probe covers it.
+
+## Kitchen display
+
+A wall tablet on the side of an upper cabinet (magnetic mount, adhesive cable
+channel to the outlet), running **Fully Kiosk Browser** with the Home
+Assistant dashboard: calendar, shopping list, timers, cat feeding, the camera,
+what's playing. Wakes when someone walks up, dims at night.
+
+## Voice
+
+Hands-busy cooking is where voice earns its keep: timers ("Jarvis, ten
+minutes on the pasta"), the shopping list ("add eggs"), conversions, music. The
+living-room speaker may carry around the wall; a dedicated Voice PE on the end
+of the counter makes it reliable.
+
+## Shopping list
+
+| # | Qty | Device | Role | ~Price |
+|---|---|---|---|---|
+| 1 | 1 | Home Assistant Voice Preview Edition | Kitchen voice: timers, list, music | $59 |
+| 2 | 1 | Aqara Motion Sensor P1 | Lights on entry; range-safety and presence | $25 |
+| 3 | 3 | Philips Hue White and Color Ambiance bulbs | Pendant (check fit) + flush light (2) | $105 |
+| 4 | 1 | ESP32 WLED controller + strips + aluminium channels | Under both upper-cabinet runs | $60 |
+| 5 | 1 | Switch guard + Philips Hue Smart Button | Hidden switch stays on; button at the entrance | $33 |
+| 6 | 2 | Aqara water leak sensors | Under sink, beside dishwasher | $36 |
+| 7 | 1 | Aqara door/window sensor | Fridge door | $15 |
+| 8 | 1 | Zigbee temperature sensor with external probe | Freezer | $20 |
+| 9 | 1 | Zigbee temperature sensor (Aqara / Third Reality) | Beside the range (heat watch) | $15 |
+| 10 | 1 | Zigbee smoke alarm (Heiman / Frient) | Smoke to phones, lights, AC off | $45 |
+| 11 | 1 | Aqara vibration sensor | Dishwasher finished / door opened | $20 |
+| 12 | 2 | Third Reality Zigbee smart plugs (energy monitoring) | Coffee maker, air fryer | $30 |
+| 13 | 1 | SwitchBot Bot + ESP32 Bluetooth proxy (optional) | "Start the coffee"; the proxy extends the server's Bluetooth to the kitchen | $45 |
+| 14 | 1 | Samsung Galaxy Tab A9+ + Fully Kiosk licence + magnetic mount | Kitchen dashboard | $235 |
+| | | | **Total** | **~$745** |
+
+**Budget version (~$400):** no tablet, no second Voice PE, no SwitchBot Bot.
+
+## Routines (in `packages/kitchen.yaml`)
+
+| Routine | What happens |
+|---|---|
+| Walk in | Lights on (15% warm in sleep mode); off 5 minutes after you leave |
+| Coffee / air fryer done | Announced in the room you're in |
+| Dishwasher done | Announced; "clean" shown until the door is opened |
+| Freezer warming | Phones alerted (time-sensitive) |
+| Range unattended | Jarvis asks; phones alerted |
+| Smoke | All lights full, AC and fans off, spoken warning, critical alert |

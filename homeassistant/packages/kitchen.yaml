@@ -1,0 +1,167 @@
+# Kitchen. Entity IDs marked EDIT are filled in once devices are paired.
+# Kitchen devices go in the Area "Kitchen" (area id: kitchen).
+
+input_boolean:
+  dishes_clean:
+    name: Dishwasher has clean dishes
+    icon: mdi:dishwasher
+
+automation:
+  # Lights follow you in; gentle during sleep mode.
+  - id: kitchen_motion_lights
+    alias: "Kitchen: lights on motion"
+    mode: restart
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.kitchen_motion_occupancy      # EDIT
+        to: "on"
+    actions:
+      - action: light.turn_on
+        target: {area_id: kitchen}
+        data:
+          brightness_pct: "{{ 15 if is_state('input_boolean.sleep_mode', 'on') else 100 }}"
+          color_temp_kelvin: "{{ 2200 if is_state('input_boolean.sleep_mode', 'on') else 4000 }}"
+      - wait_for_trigger:
+          - trigger: state
+            entity_id: binary_sensor.kitchen_motion_occupancy  # EDIT
+            to: "off"
+            for: "00:05:00"
+      - action: light.turn_off
+        target: {area_id: kitchen}
+
+  # Dishwasher: a vibration sensor on the side panel; still for 10 minutes after
+  # running 30+ minutes = cycle done. Clean until the door is next opened.
+  - id: kitchen_dishwasher_done
+    alias: "Kitchen: dishwasher finished"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.dishwasher_vibration          # EDIT
+        from: "on"
+        to: "off"
+        for: "00:10:00"
+    conditions:
+      - condition: template
+        value_template: >
+          {{ (as_timestamp(trigger.to_state.last_changed)
+              - as_timestamp(trigger.from_state.last_changed)) > 1800 }}
+    actions:
+      - action: input_boolean.turn_on
+        target: {entity_id: input_boolean.dishes_clean}
+      - action: script.jarvis_speak
+        data:
+          message: "The dishwasher has finished."
+
+  - id: kitchen_dishes_unloaded
+    alias: "Kitchen: dishes no longer marked clean"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.dishwasher_door               # EDIT (contact or tilt)
+        to: "on"
+        for: "00:02:00"
+    actions:
+      - action: input_boolean.turn_off
+        target: {entity_id: input_boolean.dishes_clean}
+
+  # Coffee maker and air fryer on energy-monitoring plugs: when the power
+  # draw falls back after a run, it's done.
+  - id: kitchen_appliance_done
+    alias: "Kitchen: coffee or air fryer ready"
+    mode: parallel
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.coffee_maker_power                   # EDIT
+        below: 5
+        for: "00:00:30"
+        id: coffee
+      - trigger: numeric_state
+        entity_id: sensor.air_fryer_power                      # EDIT
+        below: 5
+        for: "00:00:30"
+        id: air_fryer
+    conditions:
+      - condition: template      # it had actually been running
+        value_template: "{{ trigger.from_state.state | float(0) > 100 }}"
+    actions:
+      - action: script.jarvis_speak
+        data:
+          message: >
+            {{ 'Your coffee is ready.' if trigger.id == 'coffee'
+               else 'The air fryer has finished.' }}
+
+  # Freezer: probe inside, sensor outside. Alert if it warms (door ajar, power cut).
+  - id: kitchen_freezer_warm
+    alias: "Kitchen: freezer warming"
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.freezer_temperature                  # EDIT
+        above: 15
+        for: "00:20:00"
+    actions:
+      - action: notify.household
+        data:
+          title: Freezer warming
+          message: "The freezer is at {{ states('sensor.freezer_temperature') }}°F. Check the door and the power."
+          data:
+            push: {interruption-level: time-sensitive}
+            priority: high
+
+  # Range left on: coil electric range, so heat is the only practical signal
+  # without electrical work. A sensor on the wall beside the range; hot for
+  # 20 minutes with nobody in the kitchen = ask.
+  - id: kitchen_range_unattended
+    alias: "Kitchen: range may be left on"
+    triggers:
+      - trigger: template
+        value_template: >
+          {{ states('sensor.range_side_temperature') | float(0)      {# EDIT #}
+             > states('sensor.indoor_temperature') | float(70) + 15 }}
+        for: "00:20:00"
+    conditions:
+      - condition: state
+        entity_id: binary_sensor.kitchen_motion_occupancy      # EDIT
+        state: "off"
+        for: "00:15:00"
+    actions:
+      - action: script.jarvis_speak
+        data:
+          urgent: true
+          message: "It's quite warm by the range and nobody's been in the kitchen for a while. Is something still on?"
+      - action: notify.household
+        data:
+          title: Range may be on
+          message: "Heat by the range for 20 minutes with nobody in the kitchen."
+          data:
+            push: {interruption-level: time-sensitive}
+            priority: high
+
+  # Smoke (any Zigbee smoke alarm, works alongside the landlord's alarms):
+  # everything to emergency footing.
+  - id: home_smoke
+    alias: "Safety: smoke detected"
+    triggers:
+      - trigger: template
+        value_template: >
+          {{ states.binary_sensor | selectattr('attributes.device_class', 'eq', 'smoke')
+             | selectattr('state', 'eq', 'on') | list | count > 0 }}
+    actions:
+      - action: light.turn_on
+        target: {entity_id: all}
+        data: {brightness_pct: 100}
+      - action: climate.turn_off            # stop fans spreading smoke
+        target: {entity_id: all}
+        continue_on_error: true
+      - action: fan.turn_off
+        target: {entity_id: all}
+        continue_on_error: true
+      - action: script.jarvis_speak
+        data:
+          urgent: true
+          message: "Smoke detected. If there is a fire, leave now and call emergency services."
+      - action: notify.household
+        data:
+          title: SMOKE DETECTED
+          message: "Smoke alarm at home. If you're away, call emergency services or a neighbour."
+          data:
+            push: {interruption-level: critical}
+            priority: high
+            ttl: 0

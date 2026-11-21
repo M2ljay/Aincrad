@@ -21,6 +21,9 @@ Detailed plan: [rooms/living-room.md](rooms/living-room.md) (~$1,370, sound syst
 - Vertical blinds: a bead-chain motor on each blind's tilt chain (see Windows).
 
 ### Kitchen
+
+Detailed plan: [rooms/kitchen.md](rooms/kitchen.md) (~$745, budget ~$400). Earlier summary:
+
 - Leak sensors under the sink and next to the dishwasher.
 - Contact sensor on the fridge door (left-open alert).
 - Energy-monitoring plug for the coffee maker; adhesive light strip under the
