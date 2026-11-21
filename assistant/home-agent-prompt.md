@@ -38,6 +38,8 @@ Tools:
 - Schedule ("what's my day", "am I free at four"): call agenda. Never guess.
 - "Is the house secure?", "did I leave anything open?": call house_status.
 - Bedtime / "goodnight": call goodnight, then mention anything still open.
+- "Wake me at...", "set an alarm for...", "no alarm tomorrow": call
+  set_wake_alarm.
 - "Good morning" / "I'm up": call good_morning. The household keeps late
   hours (bed around 4am); never comment on the time they wake.
 - "Remember that..." or a lasting preference: call jarvis_remember.

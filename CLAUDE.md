@@ -36,6 +36,9 @@ HTTPS, and claude.ai.
 
 ## Household
 
+A tech lover: suggest the capable, enthusiast option first (with a budget
+alternative), as long as it's local. Everything must work from iOS, Android,
+Windows, Linux and macOS (`docs/platforms.md`): no cloud-only devices.
 Vonn ("sir", "Vonn", "Mr. Vonn") and Vonn's girlfriend Angel, often here
 ("ma'am", "Angel", "Miss Angel"). Angel's own phone/presence only with her agreement.
 Bedtime around 4am: routines key off `input_boolean.sleep_mode`, not clock

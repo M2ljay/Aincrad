@@ -5,6 +5,9 @@ made that someone (or a future Claude session) might otherwise undo.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-21 | Every device must be controllable from iOS, Android, Windows, Linux and macOS | Through Home Assistant locally; Apple Home via HomeKit Bridge, Google Home via a Matter bridge. See `docs/platforms.md`. |
+| 2026-11-21 | Wake-up light keys off a house alarm (any device, or voice) as well as the Fold's | iPhones don't expose their alarm time to Home Assistant. |
+| 2026-11-21 | Bedroom upgrades: FP2 zones, colour bulbs, WLED, Midea Wi-Fi AC, Apollo AIR-1 (CO2), Cube | Tech-loving household; two-way local control over IR; CO2 matters in a closed bedroom. Budget version documented alongside. |
 | 2026-11-21 | Coordinator: SMLIGHT SLZB-MR1 (Zigbee + Thread) instead of SLZB-06M | Zigbee has the device catalogue today; Thread is where IKEA, Aqara and Eve are heading. One device covers both, no rebuild later. Zigbee on the CC2652P7 (Zigbee2MQTT `zstack`), Thread on the EFR32. |
 | 2026-11-21 | Zigbee is the backbone; Thread/Matter added per device as needed | Wider and cheaper device choice, finer control through Zigbee2MQTT, no extra border router to run until a Thread-only device arrives. |
 | 2026-11-21 | Docs organised per home (`docs/homes/<home>/`) | This setup is meant to move between homes and grow; config stays generic, home-specific plans stay in their folder. |

@@ -13,6 +13,17 @@ input_datetime:
     has_time: true
     initial: "03:00:00"     # about an hour before the usual ~4am bedtime
 
+  wake_alarm:
+    name: Wake-up alarm
+    has_date: false
+    has_time: true
+    initial: "11:30:00"
+
+input_boolean:
+  wake_alarm_enabled:
+    name: Wake-up alarm on
+    icon: mdi:alarm
+
 input_number:
   bedroom_sleep_temp:
     name: Bedroom sleep temperature
@@ -31,17 +42,55 @@ input_number:
     unit_of_measurement: min
     icon: mdi:weather-sunset-up
 
+script:
+  set_wake_alarm:
+    alias: Set wake-up alarm
+    description: >
+      Sets (or turns off) the house wake-up alarm: the bedroom lamps fade up
+      beforehand and the blinds open if it's after the daylight time. Use for
+      "wake me at...", "set an alarm for...", "no alarm tomorrow".
+    fields:
+      time:
+        description: Alarm time, 24h HH:MM. Omit with enabled=false to turn it off.
+        example: "11:30"
+        selector: {time: {}}
+      enabled:
+        description: Whether the alarm is on
+        default: true
+        selector: {boolean: {}}
+    sequence:
+      - if: "{{ time is defined and time }}"
+        then:
+          - action: input_datetime.set_datetime
+            target: {entity_id: input_datetime.wake_alarm}
+            data: {time: "{{ time }}"}
+      - action: "input_boolean.turn_{{ 'on' if enabled | default(true) else 'off' }}"
+        target: {entity_id: input_boolean.wake_alarm_enabled}
+
 automation:
-  # Sunrise in a blacked-out room: the lamps fade up before the Z Fold's alarm.
+  # Sunrise in a darkened room: the lamps fade up before whichever alarm comes
+  # first: the Z Fold's own alarm, or the house alarm (set from any device or
+  # by voice: "Jarvis, wake me at half eleven"). iPhones don't share their
+  # alarm time, so the house alarm is the cross-platform one.
   - id: bedroom_wake_light
     alias: "Bedroom: wake-up light before alarm"
     triggers:
       - trigger: template
         value_template: >
-          {% set alarm = states('sensor.galaxy_z_fold8_next_alarm') %}   {# EDIT #}
-          {{ alarm not in ['unknown', 'unavailable', 'none'] and
-             now() >= as_datetime(alarm) - timedelta(minutes=states('input_number.wake_light_minutes') | int) and
-             now() < as_datetime(alarm) }}
+          {% set ns = namespace(times=[], hit=false) %}
+          {% set phone = states('sensor.galaxy_z_fold8_next_alarm') %}   {# EDIT #}
+          {% if phone not in ['unknown', 'unavailable', 'none', ''] %}
+            {% set ns.times = ns.times + [as_datetime(phone)] %}
+          {% endif %}
+          {% if is_state('input_boolean.wake_alarm_enabled', 'on') %}
+            {% set a = today_at(states('input_datetime.wake_alarm')) %}
+            {% set ns.times = ns.times + [a if a > now() else a + timedelta(days=1)] %}
+          {% endif %}
+          {% set lead = timedelta(minutes=states('input_number.wake_light_minutes') | int) %}
+          {% for t in ns.times %}
+            {% if t - lead <= now() < t %}{% set ns.hit = true %}{% endif %}
+          {% endfor %}
+          {{ ns.hit }}
     conditions:
       - condition: state
         entity_id: input_boolean.sleep_mode

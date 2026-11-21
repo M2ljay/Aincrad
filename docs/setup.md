@@ -70,7 +70,7 @@ docker compose up -d
      **Hey Jarvis** (built in, runs on the speaker itself).
    - Make it the preferred assistant.
 5. Settings > Voice assistants > **Expose**: expose lights, switches, climate,
-   sensors and the scripts `agenda`, `house_status`, `announce`, `goodnight`, `good_morning`,
+   sensors and the scripts `agenda`, `house_status`, `announce`, `goodnight`, `good_morning`, `set_wake_alarm`,
    `request_unlock`. **Do not expose locks, garage doors or alarm panels.**
 
 ### Making it feel like Jarvis (after Phase 2)

@@ -30,6 +30,7 @@ brief. Security actions (unlock, garage, alarm) always need a tap on your phone.
 | `homeassistant/packages/` | Routines, assistant tools, security rules, phone/calendar settings |
 | `assistant/` | Instructions for the two Claude agents |
 | `docs/homes/` | One folder per home: plan, rooms, budget (currently `apartment-1`) |
+| `docs/platforms.md` | Using the house from iOS, Android, Windows, Linux, macOS, SteamOS |
 | `docs/decisions.md` | Why things are the way they are |
 | `docs/moving.md` | Taking the whole setup to a new home |
 | `docs/thread.md` | Turning on Thread/Matter devices when the first one arrives |

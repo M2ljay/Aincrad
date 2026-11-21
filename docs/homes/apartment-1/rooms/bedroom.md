@@ -83,8 +83,8 @@ Blinds tilt closed on hot sunny afternoons.
 ## Presence, voice and controls
 
 - Voice speaker on the nightstand ($59).
-- **Aqara FP1E** presence sensor ($55): mount it high on the wall aimed at the
-  bed and desk, not the floor, so the cat isn't counted as a person.
+- **Aqara FP2** presence sensor: zones for bed and desk; mount it high on the
+  wall, not aimed at the floor, so the cat isn't counted as a person.
 - A small motion sensor low by the bed for the night path ($20). The cat will
   sometimes trigger it; at 3% amber that's harmless.
 - Two Zigbee buttons, one per side of the bed ($30): single press
@@ -105,7 +105,7 @@ Blinds tilt closed on hot sunny afternoons.
 |---|---|
 | **Goodnight** (voice or double-press) | Sleep mode on, lights off, blinds closed, Z13 to sleep, purifier quiet, Jarvis silent except emergencies |
 | **Night path** | Sleep mode + movement by the bed: under-bed strip at 3% amber for 2 minutes |
-| **Wake-up light** | 20 min before the Z Fold's alarm: lamps fade from 1% to 70%, then the blinds open |
+| **Wake-up light** | 20 min before an alarm (the house alarm, set from any device or by voice, or the Z Fold's own): lamps fade from 1% to 70%; the window opens if it's after 11am |
 | **Good morning** (voice or long-press) | Sleep mode off, morning brief spoken in the room you're in; bedroom window opens if it's after 11am |
 | **Daylight** | 11am: bedroom curtain and blinds open gently |
 | **Desk** | Z13 in use: bias light on; off when it sleeps |
@@ -114,55 +114,63 @@ Blinds tilt closed on hot sunny afternoons.
 
 ## Shopping list
 
-Everything Zigbee (or local Wi-Fi) so it runs without cloud accounts. Prices
-are rough US street prices; brands are suggestions, and equivalents listed as
-supported on zigbee2mqtt.io work the same.
+Revised for: the SLZB-MR1 (Zigbee + Thread), a tech-loving household, and
+control from every OS (see [platforms.md](../../../platforms.md)). Everything is
+local: Zigbee, Matter, or Wi-Fi with a local Home Assistant integration.
 
 | # | Qty | Device | Role | ~Price |
 |---|---|---|---|---|
 | **Voice and presence** |||||
-| 1 | 1 | Home Assistant Voice Preview Edition | Jarvis on the nightstand ("Hey Jarvis") | $59 |
-| 2 | 1 | Aqara FP1E presence sensor | Knows you're in bed or at the desk, even lying still; mount high (cat) | $45 |
+| 1 | 1 | Home Assistant Voice Preview Edition | Jarvis on the nightstand; its 3.5 mm output can feed a better speaker later | $59 |
+| 2 | 1 | **Aqara FP2** presence sensor (Wi-Fi, multi-zone) *(was FP1E)* | Separate zones for bed and desk: Jarvis knows you sat down at the Z13 vs got into bed, and can count people. Native in Apple Home too. Mount high (cat). | $80 |
 | 3 | 2 | Third Reality Zigbee motion sensor | Night path by the bed; walk-in closet | $30 |
-| 4 | 2 | Aqara Wireless Mini Switch | Bedside buttons: press = lights, double = goodnight, hold = good morning | $30 |
+| 4 | 2 | Aqara Wireless Mini Switch | Bedside: press = lights, double = goodnight, hold = good morning | $30 |
+| 5 | 1 | **Aqara Cube T1 Pro** *(new, optional)* | On the nightstand or desk: rotate to dim, flip for scenes, shake for "goodnight" | $50 |
 | **Lighting** |||||
-| 5 | 1 | Torchiere (uplight) floor lamp, standard E26 socket | Main room light in place of a ceiling fixture | $50 |
-| 6 | 1 | Bedside lamp, E26 socket | Second side of the bed | $25 |
-| 7 | 3 | Philips Hue White Ambiance bulbs (or Innr, cheaper); a bright 1600 lm one for the torchiere | Floor lamp + 2 bedside lamps; wake-up light. Hue bulbs pair straight to Zigbee, no Hue Bridge | $60 |
-| 8 | 3 | Gledopto Zigbee LED controller (RGB+CCT) + LED strip | Headboard glow (2 m), under-bed night path (1 m), monitor bias light (1 m) | $100 |
-| 9 | 1 | Innr Zigbee white bulb | Walk-in closet fixture | $12 |
-| 10 | 1 | Lutron Aurora (clips over the closet switch, locks it on, works as a dimmer) | Keeps the closet bulb powered; no wiring | $40 |
+| 6 | 1 | Torchiere (uplight) floor lamp, E26 | Main room light | $50 |
+| 7 | 1 | Bedside lamp, E26 | Second side of the bed | $25 |
+| 8 | 3 | **Philips Hue White and Color Ambiance** bulbs *(was White Ambiance)* | Full colour for scenes and gaming, still warm white for sleep; Zigbee, no Hue Bridge needed | $105 |
+| 9 | 2 | **ESP32 LED controller with WLED** (Gledopto or Athom, pre-flashed) + addressable strips *(was 3 Zigbee controllers)* | One controller runs headboard + under-bed as separate segments (glow and 3% night path); the second does the monitor with per-LED effects and screen sync from the PC (HyperHDR/LedFx). Local Wi-Fi, native HA integration, apps and web UI on every OS | $90 |
+| 10 | 1 | Innr Zigbee white bulb | Closet fixture | $12 |
+| 11 | 1 | Lutron Aurora | Clips over the closet switch: keeps the bulb powered, works as a dimmer | $40 |
 | **Window** |||||
-| 11 | 1 | Aqara Curtain Driver E1, rod version | Opens/closes the blackout curtain (dark till 11am) | $75 |
-| 12 | 1 | Blackout curtain pair + tension rod or no-drill brackets | Real darkness for a 4am bedtime | $40 |
-| 13 | 1 | Zigbee bead-chain blind motor (Zemismart/Moes; match the bead size) | Tilts the vertical blinds | $45 |
+| 12 | 1 | Aqara Curtain Driver E1, rod version (Zigbee) | Blackout curtain: dark till 11am | $75 |
+| 13 | 1 | Blackout curtain pair + tension rod or no-drill brackets | | $40 |
+| 14 | 1 | Zigbee bead-chain blind motor (Zemismart/Moes; match bead size) | Tilts the vertical blinds | $45 |
 | **Air and climate** |||||
-| 14 | 1 | Portable AC with heat pump, ~6,000 BTU SACC, sliding-window kit, IR remote (Midea, Whynter, LG, Black+Decker) | Heating and cooling; Midea models are controlled locally without the IR blaster | $350 |
-| 15 | 1 | Broadlink RM4 Mini | IR blaster for the AC (and the TV) | $25 |
-| 16 | 1 | IKEA STARKVIND air purifier (Zigbee) | HEPA + carbon, auto mode, cat-ready | $230 |
-| 17 | 1 | IKEA VINDSTYRKA air-quality sensor (Zigbee) | PM2.5, VOC, temperature, humidity; drives the purifier and the heat log | $40 |
+| 15 | 1 | **Midea portable AC with heat pump and Wi-Fi**, ~6,000 BTU SACC *(was "any, with IR")* | Controlled locally by Home Assistant with real two-way status (it reports what it's actually doing; IR is one-way guesswork) | $380 |
+| 16 | 1 | **Apollo AIR-1** air-quality sensor (ESPHome) *(was VINDSTYRKA)* | Adds **CO2**: two people asleep with the door shut can push it high enough to affect sleep; Jarvis suggests airing the room. Also PM2.5, VOC, NOx, temperature, humidity, pressure | $100 |
+| 17 | 1 | IKEA STARKVIND purifier (Zigbee) | HEPA + carbon, auto mode follows PM2.5 | $230 |
+| 18 | 1 | Broadlink RM4 Mini | Now just for the TV (the AC no longer needs it); skip if the next TV has a local integration | $25 |
 | **Power and PC** |||||
-| 18 | 1 | Third Reality Zigbee smart plug (energy monitoring) | TV power; also strengthens the Zigbee mesh in this room | $15 |
-| 19 | - | HASS.Agent (free, on the Flow Z13) | PC status, sleep at goodnight, desk light follows the PC | $0 |
-| | | | **Total** | **~$1,270** |
+| 19 | 1 | Third Reality Zigbee smart plug (energy monitoring) | TV power; strengthens the Zigbee mesh | $15 |
+| 20 | - | HASS.Agent (Windows, on the Flow Z13) | PC status, sleep at goodnight, desk scene when the FP2 sees you at the desk | $0 |
+| | | | **Total** (with the Cube) | **~$1,480** |
 
-**Budget swaps:** a $8 light-switch guard instead of the Lutron Aurora (-$32);
-Innr bulbs instead of Hue (-$20); skip the monitor bias strip (-$35). Brings it
-to about $1,180.
+**Changed from the first list, and why:** FP2 for zones and Apple Home; colour
+bulbs and WLED for a tech-lover's lighting (screen sync, effects) with fewer
+controllers; Midea Wi-Fi AC for two-way local control instead of IR; Apollo
+AIR-1 for CO2, which matters most in a bedroom; Cube as a tactile control.
 
-**Buying order:** voice + presence + buttons and the bulbs first (the room is
-usable with Jarvis), then window, then air and climate.
+**Unchanged and why:** the Zigbee motors, switches and sensors are still the
+best choice and work from every OS through Home Assistant. Nothing here needs
+Thread yet; when a Thread-only device is worth having, the MR1 is ready.
 
-**IKEA note:** IKEA is moving its smart range to Matter-over-Thread. This setup
-uses Zigbee, so check the STARKVIND and VINDSTYRKA boxes say Zigbee.
+**Budget version (~$1,270):** FP1E instead of FP2, white-ambiance bulbs,
+VINDSTYRKA instead of AIR-1, no Cube, any portable AC with the IR blaster.
+
+**Buying order:** voice, presence, buttons and bulbs first; then window; then
+air and climate; Cube and WLED whenever it's fun.
+
+**IKEA note:** check the STARKVIND box says Zigbee (IKEA is moving to Thread).
 
 ## Budget
 
 | | ~Cost |
 |---|---|
-| Lighting (lamps, bulbs, strips, closet kit) | $287 |
+| Lighting (lamps, colour bulbs, WLED, closet kit) | $322 |
 | Window (curtain + motor, blind motor) | $160 |
-| Air and climate (AC, IR blaster, purifier, sensor) | $645 |
-| Voice, presence, motion, buttons | $164 |
+| Air and climate (Midea AC, AIR-1, purifier, IR blaster) | $735 |
+| Voice, presence, motion, buttons, Cube | $249 |
 | Smart plug | $15 |
-| **Total** | **~$1,270** (about $1,180 with the budget swaps) |
+| **Total** | **~$1,480** (budget version ~$1,270) |
