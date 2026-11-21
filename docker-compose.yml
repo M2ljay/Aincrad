@@ -7,12 +7,14 @@
 #   1883  MQTT broker (LAN only)
 #   8099  Zigbee2MQTT web UI
 #   5580  Matter server (local only)
+#   8095 / 8097  Music Assistant (optional)
 #   10300 / 10200  Local speech-to-text / text-to-speech (optional)
 #   1143 / 1025  Proton Mail Bridge IMAP/SMTP (127.0.0.1 only, optional)
 #   (8080 is RomM's and is left alone.)
 #
 # Start:              docker compose up -d
 # With local voice:   docker compose --profile voice up -d
+# With music:         docker compose --profile music up -d
 # With Proton Mail:   docker compose --profile email up -d
 
 services:
@@ -68,6 +70,23 @@ services:
     volumes:
       - ./matter:/data
       - /run/dbus:/run/dbus:ro
+
+  # Optional: Music Assistant, the brain of the whole-home sound system.
+  # Plays streaming services and local music to any mix of speakers (AV
+  # receiver, WiiM, AirPlay, Chromecast, Sonos, Voice PE). Web UI on port 8095.
+  music-assistant:
+    image: ghcr.io/music-assistant/server:latest
+    container_name: music-assistant
+    restart: unless-stopped
+    profiles: ["music"]
+    network_mode: host          # speaker discovery (AirPlay, Chromecast, DLNA)
+    security_opt:
+      - apparmor:unconfined
+    cap_add:
+      - SYS_ADMIN
+      - DAC_READ_SEARCH
+    volumes:
+      - ./music-assistant:/data
 
   # Optional: speech recognition and the Jarvis voice running on this box
   # instead of Home Assistant Cloud. Free and private; the Ryzen 8840U handles

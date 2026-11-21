@@ -8,8 +8,9 @@ the large side window and the balcony door. A flush ceiling light over the
 dining table; the switch by the TV controls a wall outlet. Green shag rug. A cat
 is coming soon.
 
-**Status:** draft. Open decisions: sound system direction, litter box location,
-which switch runs the dining light.
+**Status:** planned. Sound system: open system, staged, low priority (no
+budget set yet). Litter box: bathroom or front closet, both covered below.
+The dining light's switch is on the wall opposite the windows, right of the TV.
 
 ## Network (the gateway is right here)
 
@@ -33,6 +34,23 @@ system and future devices have room.
   switched on over the network.
 - **Gaming PC:** HASS.Agent (Windows) for status and commands; wake-on-LAN
   (enable in BIOS and the network adapter) so Jarvis can start it.
+## Watching: Stremio on the PC, easy for everyone
+
+All streaming is Stremio on the Windows PC, behind the Playhub frontend in
+Steam Big Picture. Goal: anyone in the house (Angel, guests) can use it
+without a keyboard. Several ways in, all working at once:
+
+| Remote | Who it's for | How |
+|---|---|---|
+| **Air-mouse remote** with a USB receiver (D-pad, OK, back, volume, voice mic; e.g. WeChip/Rii models, ~$20) | Everyone | Plugs into the PC and acts as keyboard and mouse: D-pad and OK navigate Playhub and Stremio, point-and-click when needed. No setup, no batteries-and-pairing fuss. |
+| Game controller (already there) | You | Big Picture and Playhub are built for it |
+| **Phone remote** in Home Assistant | Anyone with the app, any OS (and the Steam Frame) | A remote card on the dashboard sending keys, play/pause and volume to the PC through HASS.Agent |
+| **Voice** | Everyone | "Jarvis, pause", "volume down", "open Stremio", "turn everything off" through HASS.Agent commands and the PC's media controls |
+| A Zigbee knob or button by the couch (optional) | Everyone | Turn for volume, press to pause |
+
+The LG Magic Remote can't drive the PC directly: graphics cards don't support
+HDMI-CEC, the TV-remote protocol. The air mouse is the simple answer to that.
+
 - **"Jarvis, gaming time":** PC wakes, TV on and switched to the PC's input,
   lights to the gaming scene, AC to your gaming temperature, blinds tilt
   against glare. "Movie time" does the same for the TV's own apps.
@@ -68,6 +86,7 @@ add-on later.
 | **Aqara Pet Feeder C1** (Zigbee) | Scheduled meals, "Jarvis, has the cat been fed?", alert if the hopper is low or a meal is missed. Local. |
 | Water fountain on a smart plug + leak sensor under it | Fountain runtime and filter reminders; catches spills |
 | Litter box: vibration sensor on it + AIR-1 nearby | Logs visits, reminds you to scoop after a set number, flags odour (VOC). Self-cleaning boxes are mostly cloud-only, so not the default. |
+| Litter location | **Bathroom:** has an exhaust fan and easy-clean floors, but it's small and next to the washer/dryer, whose noise and vibration can put a cat off. **Front closet:** quieter and out of sight; needs the door held ajar (a no-drill door stop or latch strap) and a small purifier, since closets don't ventilate. The sensors work the same in either. |
 | Purifier near the litter box: IKEA STARKVIND (Zigbee) | Second purifier for this big space; auto mode follows PM2.5 |
 | Optional indoor camera with local RTSP (e.g. Reolink) | Check on the cat from any device; never pointed outside your own space |
 | Presence sensors mounted high; motion-based night lights dim | So the cat doesn't trigger "someone's home" or bright lights |
@@ -80,7 +99,9 @@ detect and skip rugs, or a lower-pile rug.
 Goal: start in the living room, expand to every room for as long as this
 setup lives, controllable from every OS.
 
-**Recommended: an open system around Music Assistant.**
+**Chosen: an open system around Music Assistant.** Low priority and staged;
+no budget set yet. The Music Assistant server is already in the Docker stack
+(`--profile music`), ready when the first speaker arrives.
 - **Music Assistant** (free, runs in Docker on the server) is the brain: it
   plays Spotify, Apple Music, YouTube Music, Tidal, Qobuz, local files and a
   future Navidrome library to any mix of speakers, groups rooms, and lets music
@@ -97,7 +118,18 @@ setup lives, controllable from every OS.
 - Why: mix any brands, upgrade one piece at a time, nothing cloud-dependent,
   hi-fi quality, and it moves with you.
 
-**Alternative: Sonos.** Arc Ultra soundbar, then Sub and surrounds, then a
-speaker per room. Very polished and simple, works locally with Home Assistant
-and AirPlay 2, but locks you to one brand, costs more per room, and its own
-app has had a rocky history. Music Assistant can still drive it.
+Not chosen: Sonos (single brand, higher cost per room).
+
+### Bass that respects the neighbours and survives every move
+
+- **One sealed subwoofer** (10-12", app-based EQ; SVS SB-1000 Pro / SB-2000 Pro
+  class). Sealed subs give tight bass that carries less through floors and walls
+  than ported ones, and suit small rooms.
+- **On an isolation platform or feet**, so the floor doesn't carry it to the
+  unit below.
+- **Never replaced, only added to:** in a bigger home, add a second identical
+  sub. Two subs give smoother bass than one bigger one, so this purchase stays
+  useful in every home.
+- **Quiet automatically:** the receiver's room correction and dynamic
+  volume/night mode, which Home Assistant can switch on during sleep mode and
+  late evenings.
