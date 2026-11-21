@@ -11,7 +11,8 @@ house and on both phones, calendar, and daily routines.
                        (on the RomM box, Docker)
                           |        |        \
                  Claude API     Zigbee2MQTT   Google Calendar / Proton Bridge
-             (home + writer      (SLZB-06M)
+             (home + writer      (SLZB-MR1:
+                                         Zigbee + Thread)
                 agents)             |
                               lights, plugs, sensors, locks
 ```
@@ -28,8 +29,10 @@ brief. Security actions (unlock, garage, alarm) always need a tap on your phone.
 | `docker-compose.yml` | Home Assistant, MQTT, Zigbee2MQTT, Matter, optional Proton Bridge |
 | `homeassistant/packages/` | Routines, assistant tools, security rules, phone/calendar settings |
 | `assistant/` | Instructions for the two Claude agents |
-| `docs/rooms/` | Detailed plan per room (bedroom first) |
-| `docs/apartment-plan.md` | Room-by-room plan for this apartment, phases and budget |
+| `docs/homes/` | One folder per home: plan, rooms, budget (currently `apartment-1`) |
+| `docs/decisions.md` | Why things are the way they are |
+| `docs/moving.md` | Taking the whole setup to a new home |
+| `docs/thread.md` | Turning on Thread/Matter devices when the first one arrives |
 | `docs/shopping-list.md` | What to buy, core first |
 | `docs/setup.md` | Phase-by-phase setup |
 | `docs/backups.md` | Nightly backups of RomM and Home Assistant to Proton Drive |

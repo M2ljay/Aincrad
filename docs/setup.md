@@ -37,7 +37,8 @@ docker compose up -d
 1. Open `http://<box-ip>:8123` and create your Home Assistant account.
 2. Settings > Devices & services > Add: **MQTT** (host `127.0.0.1`, port 1883,
    the MQTT login from `.env`) and **Matter** (`ws://localhost:5580/ws`).
-3. Plug the SLZB-06M into the router, give it a fixed IP, put that IP in
+3. Plug the SLZB-MR1 into the router, give it a fixed IP, check in its web
+   dashboard that the Zigbee radio is in coordinator mode, put its address in
    `.env`, then `docker compose restart zigbee2mqtt`. The Zigbee2MQTT UI is at
    `http://<box-ip>:8099`.
 

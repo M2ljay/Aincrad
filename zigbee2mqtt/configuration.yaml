@@ -6,7 +6,7 @@ mqtt:
   base_topic: zigbee2mqtt
   server: mqtt://mosquitto:1883
 serial:
-  adapter: ember        # SLZB-06M / ZBDongle-E (EFR32 chips). Use "zstack" for SLZB-06 / ZBDongle-P.
+  adapter: zstack       # SLZB-MR1: Zigbee runs on its TI CC2652P7 chip (the EFR32 chip is for Thread)
 frontend:
   enabled: true
   port: 8099

@@ -1,4 +1,4 @@
-# Apartment plan
+# Apartment 1: plan
 
 One bedroom, one bath, about 750 sq ft. Open kitchen and living/dining (25'x18')
 with a sliding door to the balcony, bedroom (15'x11') with a walk-in closet,
@@ -86,7 +86,7 @@ into something Jarvis controls: open, closed or anywhere between.
 
 | Phase | What | ~Cost |
 |---|---|---|
-| 1. Core | Coordinator, Ethernet adapter, living-room speaker | $115 |
+| 1. Core | Coordinator (SLZB-MR1), Ethernet adapter, living-room speaker | $140 |
 | 2. Safety | 4 leak sensors, door + balcony contacts, fridge contact | $100 |
 | 3. Living / kitchen | FP2, bulbs, plugs, light strip, IR blaster, sensors, air quality | $300 |
 | 4. Bedroom | Speaker, FP1E, bulbs, blind motor, buttons, closet light, fan plug | $260 |

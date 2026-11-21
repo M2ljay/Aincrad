@@ -1,15 +1,15 @@
 # Shopping list
 
-For this apartment specifically, see [apartment-plan.md](apartment-plan.md).
+For the current home specifically, see [homes/apartment-1/plan.md](homes/apartment-1/plan.md).
 
 Prices are rough US street prices. Buy the **core** first; everything else can
 come room by room once the hub works.
 
-## Core (about $100-115)
+## Core (about $125-140)
 
 | Item | Why | ~Price |
 |---|---|---|
-| SMLIGHT SLZB-06M Zigbee coordinator (Ethernet/PoE) | Talks to all Zigbee sensors, plugs and bulbs. Plugs into a free LAN port on the AT&T gateway, so it doesn't depend on the server's Wi-Fi or USB. | $40 |
+| SMLIGHT SLZB-MR1 multi-radio coordinator (Ethernet/PoE) | Two radios: Zigbee for today's devices, Thread for Matter devices later, both at once. Plugs into a free LAN port on the gateway, so it doesn't depend on the server's Wi-Fi or USB. | $65 |
 | USB-C Ethernet adapter (recommended) | The server is Wi-Fi only; a cable makes the house brain rock-solid. Skip if the server can't be near the gateway. | $15 |
 | Home Assistant Voice Preview Edition | Smart speaker with Claude behind it. Start with one in the main room. | $59 |
 

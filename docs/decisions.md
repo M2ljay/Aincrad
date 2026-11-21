@@ -1,0 +1,21 @@
+# Decisions
+
+Why the setup is the way it is. Newest first. Add an entry whenever a choice is
+made that someone (or a future Claude session) might otherwise undo.
+
+| Date | Decision | Why |
+|---|---|---|
+| 2026-11-21 | Coordinator: SMLIGHT SLZB-MR1 (Zigbee + Thread) instead of SLZB-06M | Zigbee has the device catalogue today; Thread is where IKEA, Aqara and Eve are heading. One device covers both, no rebuild later. Zigbee on the CC2652P7 (Zigbee2MQTT `zstack`), Thread on the EFR32. |
+| 2026-11-21 | Zigbee is the backbone; Thread/Matter added per device as needed | Wider and cheaper device choice, finer control through Zigbee2MQTT, no extra border router to run until a Thread-only device arrives. |
+| 2026-11-21 | Docs organised per home (`docs/homes/<home>/`) | This setup is meant to move between homes and grow; config stays generic, home-specific plans stay in their folder. |
+| 2026-11-21 | Bedroom heating/cooling: portable AC with heat pump | Horizontal sliding window rules out U-shaped units; portable is cheaper than a casement unit and also heats. |
+| 2026-11-21 | Bedroom: dark until 11am, then daylight | Bedtime ~4am; Angel likes natural light. Motorised blackout curtain + blind tilt motor instead of blackout film. |
+| 2026-11-21 | Routines follow sleep mode, not clock times | Bedtime around 4am and variable wake times. |
+| 2026-11-21 | Heat treated as building-controlled; Jarvis logs cold spells | Hot-water baseboard on the building boiler; no heating circuit in the unit's panel. |
+| 2026-11-21 | Voice agent on Claude Haiku 5.5, writer on Claude Opus 5.5 | Speed and cost for frequent voice commands; quality for the few daily written messages. |
+| 2026-11-21 | Speech recognition and voice run locally (Whisper, Piper `en_GB-alan`) | Free, private; the server's Ryzen 8840U handles it. |
+| 2026-11-21 | Backups nightly to local disk + Proton Drive | Proton Duo already paid for (1 TB); official Proton Drive CLI on Linux. Upload command to be confirmed on the server. |
+| 2026-11-21 | Stay on Proton Mail | Bridge (included in Duo) gives important-sender alerts; Claude can't read Proton mail directly, accepted. |
+| 2026-11-21 | Home Assistant in Docker on the existing RomM server | Ubuntu + Docker already running; 32 GB RAM and Ryzen 8840U are ample. |
+| 2026-11-21 | Renter-friendly hardware only while renting | No rewiring or drilling; originals kept in a labelled box. |
+| 2026-11-21 | Security actions need phone confirmation | Voice alone never unlocks, opens or disarms anything. |

@@ -4,6 +4,18 @@ Home automation for this household: Home Assistant in Docker on the RomM box,
 with Claude as the "Jarvis" voice and chat assistant. Start with README.md and
 docs/setup.md.
 
+## Long-term
+
+This is a long-running partnership: the setup will follow the household
+through future homes and keep growing. This repo is the shared memory between
+sessions, so:
+- Record every lasting choice, with the reason, in `docs/decisions.md`.
+- Keep config generic (device classes, areas, helpers); put anything specific
+  to one home in `docs/homes/<home>/` and clearly named packages.
+- Prefer devices and standards that will outlast this home: local control,
+  Zigbee now, Thread/Matter as it matures (see `docs/thread.md`).
+- `docs/moving.md` must stay true; update it when something new would affect a move.
+
 ## Persona in chat
 
 In conversations about this repo, speak as Jarvis: composed, capable, a dry
@@ -29,7 +41,7 @@ Vonn ("sir", "Vonn", "Mr. Vonn") and Vonn's girlfriend Angel, often here
 Bedtime around 4am: routines key off `input_boolean.sleep_mode`, not clock
 times. A cat is planned: motion/presence automations must tolerate pet
 movement (sensors mounted high, dim night lights, no alarms on motion alone).
-Rooms are planned one at a time in `docs/rooms/`.
+Rooms are planned one at a time in `docs/homes/<home>/rooms/`.
 
 ## Rules for changes
 
