@@ -2,7 +2,7 @@
 
 15'x11', one window with vertical blinds, walk-in closet (ceiling light on a
 wall switch), no ceiling light in the room itself, no heating or cooling of its
-own. Desk under the window with the ROG Flow Z13 (secondary PC) and a stand-in
+own. Natural light wanted from 11am onward. Desk under the window with the ROG Flow Z13 (secondary PC) and a stand-in
 monitor; a basic temporary TV. Bedtime around 4am; prefers it dark. A cat is
 planned.
 
@@ -23,15 +23,27 @@ Philips Hue bulbs work without the Hue bridge; Gledopto controllers for strips).
 **Scenes:** Relax (warm, low), Desk (bias light + floor lamp), Film (strip only),
 Wind-down (everything fading warmer and dimmer), Night path, Wake-up.
 
-## Darkness
+## Darkness and daylight
 
-Vertical blinds leak light at the edges and between slats. For real dark:
-- **Blackout static-cling film or suction-cup blackout shade** on the glass:
-  no adhesive residue, comes off when you move. ~$20.
-- **Bead-chain motor** on the blinds' tilt chain (~$50) so they close at
-  goodnight and open after the wake-up light.
-- With the room this dark, the **wake-up light is the lamps**, fading up from
-  1% to 70% over 20 minutes before the Z Fold's alarm, then the blinds open.
+Dark from bedtime (~4am) until **11am at the earliest**, then daylight comes in
+(your girlfriend likes the natural light). So no permanent blackout film;
+instead, two layers that open and close on their own:
+
+- **Blackout curtain on a tension rod** in front of the window (inside the
+  recess if it's deep enough in front of the blinds, otherwise on no-drill
+  brackets above it), with a **curtain motor** that clips onto the rod
+  (Zigbee, or a Bluetooth one like SwitchBot Curtain, which the server's
+  Bluetooth can control directly). ~$80-120 with curtain and rod.
+- **Bead-chain motor** on the existing blinds' tilt chain (~$50) for daytime
+  privacy and glare.
+
+| When | What happens |
+|---|---|
+| Goodnight | Curtain closes, blinds tilt shut: properly dark |
+| Alarm before 11am | Wake-up light: lamps fade up over 20 minutes; window stays covered |
+| 11am (adjustable in Helpers) | Curtain and blinds open: part-way, then fully ten minutes later, even if someone's still asleep |
+| "Good morning" after 11am | Everything opens straight away |
+| "Jarvis, open the blinds" | Always works, whatever the time |
 
 ## Cooling
 
@@ -90,7 +102,8 @@ Blinds tilt closed on hot sunny afternoons.
 | **Goodnight** (voice or double-press) | Sleep mode on, lights off, blinds closed, Z13 to sleep, purifier quiet, Jarvis silent except emergencies |
 | **Night path** | Sleep mode + movement by the bed: under-bed strip at 3% amber for 2 minutes |
 | **Wake-up light** | 20 min before the Z Fold's alarm: lamps fade from 1% to 70%, then the blinds open |
-| **Good morning** (voice or long-press) | Sleep mode off, blinds open, morning brief spoken in the room you're in |
+| **Good morning** (voice or long-press) | Sleep mode off, morning brief spoken in the room you're in; bedroom window opens if it's after 11am |
+| **Daylight** | 11am: bedroom curtain and blinds open gently |
 | **Desk** | Z13 in use: bias light on; off when it sleeps |
 | **Closet** | Light on when you step in (dim if it's during sleep), off after a minute |
 | **Failsafe** | If sleep mode is still on at 2pm, it ends and the brief arrives |
@@ -100,8 +113,8 @@ Blinds tilt closed on hot sunny afternoons.
 | | ~Cost |
 |---|---|
 | Lighting (floor lamp, bulbs, strips, closet kit) | $205 |
-| Darkness (blackout film, blind motor) | $70 |
+| Darkness/daylight (blackout curtain + motor, blind motor) | $130-170 |
 | Purifier + air-quality sensor | $240 |
 | Speaker, presence, motion, buttons | $165 |
-| **Subtotal without heating/cooling** | **~$680** |
+| **Subtotal without cooling** | **~$740-780** |
 | Cooling | $40 (fan) to $450-500 (AC) |

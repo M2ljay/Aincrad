@@ -2,6 +2,11 @@
 # Assumes the bedroom's devices are assigned to the Area "Bedroom" (area id: bedroom).
 
 input_datetime:
+  bedroom_daylight_time:
+    name: Bedroom daylight from
+    has_date: false
+    has_time: true
+    initial: "11:00:00"     # window coverings never open earlier than this
   bedroom_precool_time:
     name: Bedroom pre-cool time
     has_date: false
@@ -55,6 +60,25 @@ automation:
           transition: "{{ states('input_number.wake_light_minutes') | int * 60 }}"
       - delay:
           minutes: "{{ states('input_number.wake_light_minutes') | int }}"
+      - if: "{{ now().strftime('%H:%M:%S') >= states('input_datetime.bedroom_daylight_time') }}"
+        then:
+          - action: cover.open_cover
+            target: {area_id: bedroom}
+            continue_on_error: true
+
+  # Daylight: the blackout curtain and blinds open at 11am (earliest), even if
+  # someone's still asleep. Gently: part-way first, fully ten minutes later.
+  - id: bedroom_daylight
+    alias: "Bedroom: let daylight in from 11am"
+    triggers:
+      - trigger: time
+        at: input_datetime.bedroom_daylight_time
+    actions:
+      - action: cover.set_cover_position
+        target: {area_id: bedroom}
+        data: {position: 30}
+        continue_on_error: true
+      - delay: "00:10:00"
       - action: cover.open_cover
         target: {area_id: bedroom}
         continue_on_error: true

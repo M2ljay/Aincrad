@@ -38,9 +38,18 @@ script:
     sequence:
       - action: input_boolean.turn_off
         target: {entity_id: input_boolean.sleep_mode}
-      - action: cover.open_cover
-        target: {entity_id: all}
-        continue_on_error: true
+      # Bedroom window coverings never open before the daylight time (11am);
+      # bedroom_daylight opens them then. Other rooms open now.
+      - variables:
+          early: "{{ now().strftime('%H:%M:%S') < states('input_datetime.bedroom_daylight_time') }}"
+          covers: >
+            {% set all = states.cover | map(attribute='entity_id') | list %}
+            {{ all | reject('in', area_entities('bedroom')) | list if early else all }}
+      - if: "{{ covers | count > 0 }}"
+        then:
+          - action: cover.open_cover
+            target: {entity_id: "{{ covers }}"}
+            continue_on_error: true
       - event: aincrad_good_morning
         event_data: {}
 
