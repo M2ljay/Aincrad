@@ -11,8 +11,8 @@ Everything planned, room by room. Detailed plans in `rooms/`.
 | Living room and dining (incl. network switch, purifier, camera) | $1,195 | $935 | `rooms/living-room.md` |
 | Kitchen (incl. cat feeding station, wall tablet) | $920 | $575 | `rooms/kitchen.md` |
 | Bathroom and laundry (incl. shower music) | $650 | $615 | `rooms/bathroom.md` |
-| Entry and closets (incl. litter setup) | $365 | $335 | `rooms/entry.md` |
-| **Total** | **~$4,690** | **~$3,810** | |
+| Entry and closets (incl. Litter-Robot 4) | $1,045 | $1,015 | `rooms/entry.md` |
+| **Total** | **~$5,370** | **~$4,490** | |
 
 Not included: the sound system's later stages (receiver, speakers, sub:
 ~$1,750-2,800 to start), an optional smart lock, houseplant sensors.
@@ -35,7 +35,7 @@ Each phase works on its own. Spread it out however suits.
 | **6. Climate** | Bedroom portable AC with heat (before summer) | ~$380 | Seasonal |
 | **7. Extras** | Kitchen tablet, kitchen Voice PE, Cube, scale, SwitchBot coffee Bot, camera | ~$500 | When it's fun |
 | **8. Sound system** | Receiver, bookshelf pair, sealed sub | ~$1,750+ | Staged |
-| **9. Cat** | Feeder, fountain kit, litter kit (sensor, VINDSTYRKA, hallway STARKVIND, latch) | ~$500 | Smart extras; the cat needs only ordinary bowls and a litter box on day one. Check houseplants against the ASPCA list before arrival regardless. |
+| **9. Cat** | Litter-Robot 4, feeder, fountain kit, VINDSTYRKA, hallway STARKVIND, latch | ~$1,180 | Smart extras; the cat needs only ordinary bowls and a litter box on day one. Check houseplants against the ASPCA list before arrival regardless. |
 | **10. Safety** | Leak sensors, door/window contacts, Zigbee smoke alarm, patio door bar, freezer probe, front-door vibration sensor | ~$350 | The landlord's smoke alarms cover the basics meanwhile; the ground-floor alerts and leak alarms start working once these arrive |
 
 ## Software, alongside phase 1 (free)

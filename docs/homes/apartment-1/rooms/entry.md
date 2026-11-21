@@ -44,8 +44,33 @@ To make it work:
 - **Air:** the IKEA VINDSTYRKA inside watches odour (VOC); the STARKVIND
   purifier sits just outside in the hallway, cleaning the closet, hallway and
   bathroom air.
-- A vibration sensor on the box logs visits and reminds you to scoop.
-- A battery motion light inside so you can see when scooping.
+- A battery motion light inside, for emptying the drawer.
+
+### Self-cleaning: Litter-Robot 4
+
+The box is a **Litter-Robot 4**: it sifts after every visit into a sealed
+drawer, so it's emptied about weekly instead of scooped daily.
+
+- **Why this one:** Home Assistant has an official Litter-Robot integration,
+  the most complete of any self-cleaning box: drawer level, status and faults,
+  each visit, and the **cat's weight** at every visit, a good early health
+  signal.
+- **Cloud exception:** it needs a Whisker account for its data, like the Dreo
+  air fryer. It keeps cleaning on its own if the internet is down; only the
+  data pauses. No self-cleaning box offers local control.
+- **Fit:** about 22" wide x 27" deep x 30" tall. Measure the closet floor
+  beside the breaker panel (the panel must stay clear), and check the door
+  can stay ajar with the box's entrance facing it. It needs power: if there's
+  no outlet in the closet, a flat extension cord along the baseboard.
+- **Kitten?** It only detects cats over about 3 lb. A kitten uses an ordinary
+  box until then (or the Litter-Robot with automatic cycling off).
+- **Introducing it:** a week with automatic cycling off, so the cat gets used
+  to it before it starts moving.
+
+**What Jarvis does** (`packages/cat.yaml`): drawer nearly full, fault or
+"needs attention", and **no visit in 24 hours**, the one that matters for
+health (call the vet if the cat seems unwell). Its weight history sits in
+Home Assistant alongside everything else.
 
 ## Closet lights
 
@@ -59,11 +84,11 @@ Not everything needs Jarvis.
 |---|---|---|---|---|
 | 1 | 1 | Aqara vibration sensor | Front door knock detection | $20 |
 | 2 | 1 | Aqara Wireless Mini Switch | Leaving / home button | $15 |
-| 3 | 1 | Vibration sensor for the litter box | Visit log, scoop reminder | $20 |
+| 3 | 1 | Litter-Robot 4 | Self-cleaning litter box; visits, drawer level, cat weight | $700 |
 | 4 | 1 | IKEA VINDSTYRKA (Zigbee) | Litter odour (VOC) in the closet | $40 |
 | 5 | 1 | IKEA STARKVIND purifier (Zigbee) | Hallway, just outside the closet | $230 |
 | 6 | 2 | Battery motion LED bars | Coat and utility closet lights | $30 |
 | 7 | 1 | No-drill door latch strap / stop | Keeps the utility closet open for the cat | $10 |
-| | | | **Total** | **~$365** |
+| | | | **Total** | **~$1,045** |
 
 Optional: retrofit smart lock, $200-280, after a lease check.

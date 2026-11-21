@@ -1,0 +1,53 @@
+# Cat care. Litter-Robot 4 through Home Assistant's Litter-Robot integration
+# (cloud account required for data; the box keeps cleaning on its own if the
+# internet is down). Entity IDs marked EDIT are filled in after setup.
+
+automation:
+  - id: cat_litter_drawer_full
+    alias: "Cat: litter drawer nearly full"
+    triggers:
+      - trigger: numeric_state
+        entity_id: sensor.litter_robot_4_waste_drawer        # EDIT (percent)
+        above: 80
+    actions:
+      - action: notify.household
+        data:
+          title: Litter drawer
+          message: "The Litter-Robot's waste drawer is {{ states('sensor.litter_robot_4_waste_drawer') }}% full."
+
+  - id: cat_litter_problem
+    alias: "Cat: Litter-Robot needs attention"
+    triggers:
+      - trigger: state
+        entity_id: sensor.litter_robot_4_status_code         # EDIT
+    conditions:
+      - condition: template      # anything other than ready / cleaning / cat present
+        value_template: >
+          {{ trigger.to_state.state not in ['rdy', 'ccp', 'ccc', 'cd', 'csi', 'cst',
+                                            'unknown', 'unavailable'] }}
+    actions:
+      - action: notify.household
+        data:
+          title: Litter-Robot
+          message: "It reports: {{ trigger.to_state.state }}. Check it when you can."
+
+  # Health: a cat that stops using the box is a vet-worthy sign.
+  - id: cat_no_litter_visit
+    alias: "Cat: no litter box visit in 24 hours"
+    triggers:
+      - trigger: time_pattern
+        hours: "/2"
+    conditions:
+      - condition: template
+        value_template: >
+          {% set last = states('sensor.litter_robot_4_last_seen') %}   {# EDIT #}
+          {{ last not in ['unknown', 'unavailable'] and
+             (now() - as_datetime(last)).total_seconds() > 24 * 3600 }}
+    actions:
+      - action: notify.household
+        data:
+          title: Cat hasn't used the litter box
+          message: >
+            No visit in over 24 hours. If the cat seems unwell or is straining,
+            call the vet.
+      - delay: "12:00:00"
