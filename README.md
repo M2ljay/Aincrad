@@ -31,6 +31,7 @@ brief. Security actions (unlock, garage, alarm) always need a tap on your phone.
 | `assistant/` | Instructions for the two Claude agents |
 | `docs/homes/` | One folder per home; start with `apartment-1/summary.md` (totals, buying order) |
 | `docs/platforms.md` | Using the house from iOS, Android, Windows, Linux, macOS, SteamOS |
+| `docs/backlog.md` | Open questions and ideas not yet decided |
 | `docs/decisions.md` | Why things are the way they are |
 | `docs/moving.md` | Taking the whole setup to a new home |
 | `docs/thread.md` | Turning on Thread/Matter devices when the first one arrives |
