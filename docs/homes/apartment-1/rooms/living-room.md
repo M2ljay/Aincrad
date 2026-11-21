@@ -142,6 +142,19 @@ no budget set yet. The Music Assistant server is already in the Docker stack
 - Why: mix any brands, upgrade one piece at a time, nothing cloud-dependent,
   hi-fi quality, and it moves with you.
 
+**Music services: YouTube Music (mainly) and Apple Music.** Music Assistant has
+providers for both, so playlists and libraries from each play on any speaker.
+Two ways in besides Music Assistant, so music always works even if a provider
+needs attention:
+- **AirPlay 2** from the iPhone Air or a Mac to any speaker (Roam 2, receiver, WiiM).
+- **Google Cast** from the YouTube Music app on the Z Fold, which is why
+  speakers for other rooms should support **both AirPlay 2 and Google Cast**
+  (WiiM devices do). The Roam 2 doesn't do Cast, but YouTube Music and Apple
+  Music both work in the Sonos app as a fallback.
+- YouTube doesn't offer an official API for third-party players, so Music
+  Assistant's YouTube Music provider occasionally needs re-authenticating
+  after YouTube changes something; Apple Music's is steadier.
+
 Not chosen: Sonos (single brand, higher cost per room).
 
 ### Bass that respects the neighbours and survives every move

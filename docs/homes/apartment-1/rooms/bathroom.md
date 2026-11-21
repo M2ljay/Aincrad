@@ -43,9 +43,12 @@ grouped or controlled by Home Assistant reliably. The standout:
   through Music Assistant and Home Assistant from every OS.
 
 **What it does:**
+- **Services:** YouTube Music and Apple Music, both through Music Assistant;
+  AirPlay from Apple devices and the Sonos app as fallbacks.
 - **Music follows you into the shower:** when the shower starts (humidity spike
   with the bathroom occupied), whatever is playing elsewhere moves to the
-  bathroom speaker. If nothing is playing, your "Shower" playlist starts.
+  bathroom speaker. If nothing is playing, your "Shower" playlist starts (a YouTube Music or
+  Apple Music playlist with that name).
 - Softer volume during sleep mode and before 9am.
 - Pauses five minutes after you've left the bathroom.
 - "Jarvis, skip", "louder", "play something upbeat" from the bathroom Voice PE.

@@ -129,7 +129,7 @@ automation:
           - action: music_assistant.play_media
             target: {entity_id: "{{ speaker }}"}
             data:
-              media_id: Shower                               # EDIT: your playlist's name
+              media_id: Shower                               # EDIT: a YouTube Music or Apple Music playlist name
               media_type: playlist
 
   - id: bathroom_shower_music_stop
