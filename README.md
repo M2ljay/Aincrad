@@ -1,4 +1,4 @@
-# home-hub
+# Aincrad
 
 A home assistant with Claude as the brain: smart-home control, voice around the
 house and on both phones, calendar, and daily routines.

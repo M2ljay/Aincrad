@@ -17,7 +17,7 @@ Claude. It shows whether the box can run the stack beside RomM:
 ## Phase 1: the hub (30 min)
 
 ```bash
-git clone <this repo> home-hub && cd home-hub
+git clone https://github.com/M2ljay/Aincrad.git && cd Aincrad
 cp .env.example .env                       # fill in TZ, MQTT password, coordinator IP
 cp homeassistant/secrets.yaml.example homeassistant/secrets.yaml
 docker compose run --rm mosquitto mosquitto_passwd -c -b /mosquitto/config/passwd "$MQTT_USER" "$MQTT_PASSWORD"

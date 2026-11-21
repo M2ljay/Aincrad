@@ -1,4 +1,4 @@
-# Home hub stack. Runs alongside RomM on the same box; nothing here touches RomM.
+# Aincrad home stack. Runs alongside RomM on the same box; nothing here touches RomM.
 #
 # Ports used on the host:
 #   8123  Home Assistant (web UI + phone apps)
