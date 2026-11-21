@@ -39,17 +39,35 @@ docker compose up -d
    fraction of a cent each).
 2. Settings > Devices & services > Add > **Anthropic**, paste the key.
 3. Add two agents (conversation subentries):
-   - **Claude (home)**: model `claude-opus-5-5`, "Control Home Assistant" ON,
+   - **Jarvis**: model `claude-opus-5-5`, "Control Home Assistant" ON,
      instructions from `assistant/home-agent-prompt.md`.
      (For snappier voice replies you can pick `claude-haiku-5-5` here instead.)
-   - **Claude (writer)**: same model, control OFF, instructions from
-     `assistant/writer-agent-prompt.md`.
-4. Settings > Voice assistants > Add assistant: conversation agent
-   **Claude (home)**, speech-to-text and text-to-speech of your choice (the
-   free "Home Assistant Cloud" or local Whisper/Piper). Make it the preferred one.
+   - **Jarvis (writer)**: same model, control OFF, instructions from
+     `assistant/writer-agent-prompt.md`. Put its entity ID in the
+     "Claude writer agent" helper.
+4. Settings > Voice assistants > Add assistant named **Jarvis**:
+   - Conversation agent: **Jarvis**. Turn on "Prefer handling commands locally"
+     so simple things ("lights off") are instant and free; Claude handles the rest.
+   - Voice: a British voice. Home Assistant Cloud has en-GB neural voices
+     (e.g. Ryan); locally, Piper's `en_GB` voices (e.g. `alan`). Try a few in
+     the voice preview.
+   - Wake word: on each Voice speaker's device page set the wake word to
+     **Hey Jarvis** (built in, runs on the speaker itself).
+   - Make it the preferred assistant.
 5. Settings > Voice assistants > **Expose**: expose lights, switches, climate,
    sensors and the scripts `agenda`, `house_status`, `announce`, `goodnight`,
    `request_unlock`. **Do not expose locks, garage doors or alarm panels.**
+
+### Making it feel like Jarvis (after Phase 2)
+
+1. Settings > Areas: put each speaker and each motion/presence sensor in its
+   room. That's how Jarvis knows where to speak.
+2. Add a **Local To-do** list called "Jarvis memory" (that's its long-term
+   memory; you can read and edit it in the To-do panel).
+3. Edit `packages/jarvis.yaml`: your person entities in "welcome home", your
+   calendar in "heads-up", and set quiet hours + how you want to be addressed
+   in Settings > Helpers.
+4. Expose `jarvis_speak`, `jarvis_remember`, `jarvis_recall` to the assistant.
 
 ## Phase 3: phones (10 min per phone)
 

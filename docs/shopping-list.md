@@ -24,6 +24,14 @@ each mains-powered device strengthens the mesh.
 | Temperature/humidity sensors (Aqara, Sonoff SNZB-02) | Per-room climate | $10-15 ea |
 | Water leak sensors | Under sinks, water heater, washer | $15 ea |
 
+## For the Jarvis feel
+
+| Item | Why | ~Price |
+|---|---|---|
+| A Voice Preview Edition per main room | Jarvis answers and speaks in the room you're in | $59 ea |
+| mmWave presence sensor per main room (Aqara FP1E Zigbee, or Aqara FP2 Wi-Fi) | Unlike motion sensors, they detect you sitting still, so Jarvis knows you're still on the couch | $50-80 ea |
+| Wall tablet (any Android tablet or Fire HD + a mount) | Always-on control panel by the door or kitchen; can be styled as a HUD | $80-150 |
+
 ## Bigger items (tell me about your home first)
 
 - **Smart lock**: which one depends on your door and whether you rent. A

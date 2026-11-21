@@ -32,6 +32,19 @@ brief. Security actions (unlock, garage, alarm) always need a tap on your phone.
 | `docs/setup.md` | Phase-by-phase setup |
 | `scripts/check-host.sh` | Checks whether the RomM box can run this |
 
+## Jarvis
+
+Wake word "Hey Jarvis", a British voice, and a composed butler personality with
+dry wit (all in `assistant/`). Beyond answering, it:
+
+- **Speaks first**: welcomes you home with what's coming up and anything left
+  open; gives a spoken heads-up before events and offers to help.
+- **Knows the room**: talks only where someone is (motion/presence per room).
+- **Follows up**: after a heads-up it listens for your answer, no wake word needed.
+- **Remembers**: "Jarvis, remember I like the bedroom at 19 degrees." Stored
+  in a to-do list you can read and edit.
+- **Keeps quiet at night**: quiet hours send things to phones instead.
+
 ## What it does once set up
 
 - "Turn the living room down to 30%", "Is the back door shut?", "What's on my

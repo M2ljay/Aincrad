@@ -1,0 +1,224 @@
+# The "Jarvis" layer: speaks first, talks in the room you're in, follows up,
+# remembers things, and keeps quiet at night.
+#
+# Needs: at least one voice speaker (assist_satellite.* entity) and, for room
+# awareness, a motion or presence sensor in the same Area as each speaker.
+# Memory needs a Local To-do list named "Jarvis memory" (Settings > Devices &
+# services > Add > Local To-do), which creates todo.jarvis_memory.
+
+input_text:
+  jarvis_title:
+    name: How Jarvis addresses you
+    initial: sir                # EDIT: "sir", "ma'am", a name, or "boss"
+
+input_datetime:
+  jarvis_quiet_start:
+    name: Quiet hours start
+    has_date: false
+    has_time: true
+    initial: "22:30:00"
+  jarvis_quiet_end:
+    name: Quiet hours end
+    has_date: false
+    has_time: true
+    initial: "07:00:00"
+
+template:
+  - binary_sensor:
+      - name: Jarvis quiet hours
+        unique_id: jarvis_quiet_hours
+        icon: mdi:sleep
+        state: >
+          {% set s = states('input_datetime.jarvis_quiet_start') %}
+          {% set e = states('input_datetime.jarvis_quiet_end') %}
+          {% set n = now().strftime('%H:%M:%S') %}
+          {{ (n >= s or n < e) if s > e else (s <= n < e) }}
+  - sensor:
+      # Speakers in rooms where someone is right now; empty if nobody detected.
+      - name: Jarvis occupied speakers
+        unique_id: jarvis_occupied_speakers
+        state: "{{ this.attributes.get('speakers', []) | count }}"
+        attributes:
+          speakers: >
+            {% set ns = namespace(out=[]) %}
+            {% for sat in states.assist_satellite %}
+              {% set a = area_id(sat.entity_id) %}
+              {% if a %}
+                {% set occupied = area_entities(a) | select('match', 'binary_sensor\.')
+                     | select('is_state', 'on')
+                     | select('is_state_attr', 'device_class', 'occupancy') | list
+                   + area_entities(a) | select('match', 'binary_sensor\.')
+                     | select('is_state', 'on')
+                     | select('is_state_attr', 'device_class', 'motion') | list
+                   + area_entities(a) | select('match', 'binary_sensor\.')
+                     | select('is_state', 'on')
+                     | select('is_state_attr', 'device_class', 'presence') | list %}
+                {% if occupied | count > 0 %}
+                  {% set ns.out = ns.out + [sat.entity_id] %}
+                {% endif %}
+              {% endif %}
+            {% endfor %}
+            {{ ns.out }}
+
+script:
+  jarvis_speak:
+    alias: Jarvis speak
+    description: >
+      Says something out loud on the speakers in the room(s) where people are.
+      With ask=true it then listens for a reply, so the person can answer
+      without the wake word. During quiet hours it sends to phones instead,
+      unless urgent=true.
+    fields:
+      message:
+        description: What to say
+        required: true
+        selector: {text: {}}
+      ask:
+        description: Listen for a reply afterwards
+        default: false
+        selector: {boolean: {}}
+      context:
+        description: Hidden note for Claude about why it is asking (used with ask)
+        selector: {text: {}}
+      urgent:
+        description: Speak even during quiet hours
+        default: false
+        selector: {boolean: {}}
+    sequence:
+      - variables:
+          occupied: "{{ state_attr('sensor.jarvis_occupied_speakers', 'speakers') or [] }}"
+          speakers: >
+            {{ occupied if occupied | count > 0
+               else states.assist_satellite | map(attribute='entity_id') | list }}
+      - choose:
+          - conditions:
+              - condition: template
+                value_template: "{{ is_state('binary_sensor.jarvis_quiet_hours', 'on') and not urgent }}"
+            sequence:
+              - action: notify.household
+                data:
+                  title: Jarvis
+                  message: "{{ message }}"
+          - conditions:
+              - condition: template
+                value_template: "{{ ask and speakers | count > 0 }}"
+            sequence:
+              # Follow-up only makes sense in one room: use the first occupied one.
+              - action: assist_satellite.start_conversation
+                target:
+                  entity_id: "{{ speakers[0] }}"
+                data:
+                  start_message: "{{ message }}"
+                  extra_system_prompt: "{{ context | default('') }}"
+          - conditions:
+              - condition: template
+                value_template: "{{ speakers | count > 0 }}"
+            sequence:
+              - action: assist_satellite.announce
+                target:
+                  entity_id: "{{ speakers }}"
+                data:
+                  message: "{{ message }}"
+        default:
+          - action: notify.household
+            data:
+              title: Jarvis
+              message: "{{ message }}"
+    mode: queued
+
+  jarvis_remember:
+    alias: Remember something
+    description: >
+      Saves a fact or preference to long-term memory. Use when the user says
+      "remember that...", or tells you a lasting preference (favourite
+      temperature, where they parked, a gift idea).
+    fields:
+      fact:
+        description: The thing to remember, as a self-contained sentence
+        required: true
+        selector: {text: {}}
+    sequence:
+      - action: todo.add_item
+        target: {entity_id: todo.jarvis_memory}
+        data:
+          item: "{{ fact }}"
+          description: "Saved {{ now().strftime('%Y-%m-%d') }}"
+
+  jarvis_recall:
+    alias: Recall memories
+    description: >
+      Returns everything in long-term memory. Call this before answering
+      questions about the user's preferences, past requests or anything they
+      asked you to remember, and when personalising a suggestion.
+    sequence:
+      - action: todo.get_items
+        target: {entity_id: todo.jarvis_memory}
+        data:
+          status: needs_action
+        response_variable: mem
+      - variables:
+          facts: "{{ mem['todo.jarvis_memory']['items'] | map(attribute='summary') | list }}"
+      - stop: done
+        response_variable: facts
+    mode: parallel
+
+automation:
+  - id: jarvis_welcome_home
+    alias: "Jarvis: welcome home"
+    triggers:
+      - trigger: state
+        entity_id:              # EDIT: one line per person (Settings > People)
+          - person.me
+          - person.partner
+        to: home
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.from_state is not none and trigger.from_state.state != 'home' }}"
+    actions:
+      - variables:
+          who: "{{ trigger.to_state.name }}"
+      # Wait until they're actually inside and a room sees them (max 5 min).
+      - wait_template: "{{ states('sensor.jarvis_occupied_speakers') | int(0) > 0 }}"
+        timeout: "00:05:00"
+      - action: script.agenda
+        data: {hours: 12}
+        response_variable: agenda
+      - action: script.house_status
+        response_variable: house
+      - action: conversation.process
+        data:
+          agent_id: "{{ states('input_text.hub_writer_agent') }}"
+          text: >
+            {{ who }} just got home. Write ONE or TWO spoken sentences in your
+            Jarvis voice welcoming them back, mentioning only what's useful:
+            the next event in the coming hours, and anything open or unlocked.
+            If nothing is notable, just a short welcome.
+            Address them as "{{ states('input_text.jarvis_title') }}".
+            Calendar: {{ agenda | tojson }}  House: {{ house | tojson }}
+        response_variable: line
+      - action: script.jarvis_speak
+        data:
+          message: "{{ line.response.speech.plain.speech }}"
+    mode: queued
+
+  - id: jarvis_event_heads_up
+    alias: "Jarvis: spoken heads-up before events"
+    triggers:
+      - trigger: calendar
+        event: start
+        offset: "-0:10:00"
+        entity_id: calendar.personal      # EDIT to match input_text.hub_calendar
+    conditions:
+      - condition: template
+        value_template: "{{ states.person | selectattr('state', 'eq', 'home') | list | count > 0 }}"
+    actions:
+      - action: script.jarvis_speak
+        data:
+          ask: true
+          message: >
+            {{ states('input_text.jarvis_title') | capitalize }}, {{ trigger.calendar_event.summary }}
+            starts in ten minutes. Anything you need before then?
+          context: >
+            You just reminded the user that "{{ trigger.calendar_event.summary }}"
+            starts in 10 minutes{{ ' at ' ~ trigger.calendar_event.location if trigger.calendar_event.location }}.
+            If they ask for help getting ready, act on it. If they say no, just acknowledge briefly.
