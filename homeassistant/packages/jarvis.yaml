@@ -9,7 +9,7 @@
 input_text:
   jarvis_title:
     name: How Jarvis addresses you
-    initial: sir                # EDIT: "sir", "ma'am", a name, or "boss"
+    initial: sir                # also fine: "Vonn", "Mr. Vonn"
 
 input_datetime:
   jarvis_quiet_start:
