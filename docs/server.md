@@ -47,15 +47,10 @@ Install Tailscale on both phones, then in the Home Assistant app set the
 external URL to `http://serverv3:8123` (or the server's Tailscale IP). Bonus:
 RomM becomes reachable away from home the same way.
 
-## Backups (none exist yet, for RomM either)
+## Backups
 
-The external drive is nearly full and the free SSD space is on the same disk,
-so neither counts as a backup. Suggested:
-
-- Home Assistant: Settings > System > Backups > set up automatic backups.
-- Then copy `/srv/aincrad` and `/srv/romm` (configs, saves, database dump) off
-  the machine nightly: to the gaming PC over Samba, or to a cloud bucket.
-  Ask Claude to set this up once you've picked a destination.
+Set up in [backups.md](backups.md): nightly, RomM + Home Assistant, local
+copies plus Proton Drive, with Jarvis alerting on failure.
 
 ## Using the tablet's own screen (idea for later)
 

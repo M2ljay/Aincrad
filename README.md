@@ -30,6 +30,7 @@ brief. Security actions (unlock, garage, alarm) always need a tap on your phone.
 | `assistant/` | Instructions for the two Claude agents |
 | `docs/shopping-list.md` | What to buy, core first |
 | `docs/setup.md` | Phase-by-phase setup |
+| `docs/backups.md` | Nightly backups of RomM and Home Assistant to Proton Drive |
 | `docs/server.md` | The Minisforum V3 server: prep, Wi-Fi, remote access, backups |
 | `scripts/check-host.sh` | Checks whether a machine can run this |
 
@@ -56,6 +57,7 @@ dry wit (all in `assistant/`). Beyond answering, it:
 - Door left open 10 minutes: alert.
 - Optional: alerts for mail from important senders in Proton.
 - Watches the server: RomM down, disks nearly full, CPU running hot.
+- Nightly backups of RomM and Home Assistant to Proton Drive, with an alert if one fails.
 
 ## Limits
 

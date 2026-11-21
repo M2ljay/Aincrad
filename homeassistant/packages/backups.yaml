@@ -1,0 +1,60 @@
+# Receives the nightly backup result from scripts/backup.sh and alerts when
+# something is wrong. Jarvis can also answer "when was the last backup?".
+
+input_datetime:
+  last_backup_ok:
+    name: Last successful backup
+    has_date: true
+    has_time: true
+
+input_text:
+  last_backup_info:
+    name: Last backup details
+    max: 255
+
+automation:
+  - id: backup_result
+    alias: "Backup: record nightly result"
+    triggers:
+      - trigger: webhook
+        webhook_id: aincrad-backup
+        allowed_methods: [POST]
+        local_only: true
+    actions:
+      - choose:
+          - conditions: "{{ trigger.json.status == 'ok' }}"
+            sequence:
+              - action: input_datetime.set_datetime
+                target: {entity_id: input_datetime.last_backup_ok}
+                data: {timestamp: "{{ now().timestamp() }}"}
+              - action: input_text.set_value
+                target: {entity_id: input_text.last_backup_info}
+                data:
+                  value: >
+                    {{ trigger.json.size }}, {{ 'copied to Proton Drive' if trigger.json.uploaded
+                       else 'local only (Proton upload not set up)' }}
+        default:
+          - action: notify.household
+            data:
+              title: Backup failed
+              message: >
+                Last night's backup failed: {{ trigger.json.message }}.
+                Details: journalctl -u aincrad-backup -n 50
+
+  - id: backup_stale
+    alias: "Backup: none in 36 hours"
+    triggers:
+      - trigger: time
+        at: "09:00:00"
+    conditions:
+      - condition: template
+        value_template: >
+          {{ (now().timestamp() - as_timestamp(states('input_datetime.last_backup_ok'), 0)) > 36 * 3600 }}
+    actions:
+      - action: notify.household
+        data:
+          title: No recent backup
+          message: >
+            The last successful backup was
+            {{ states('input_datetime.last_backup_ok') }}. Check the timer:
+            systemctl status aincrad-backup.timer
