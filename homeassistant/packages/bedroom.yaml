@@ -1,7 +1,22 @@
 # Bedroom. Entity IDs marked EDIT are filled in once devices are paired.
 # Assumes the bedroom's devices are assigned to the Area "Bedroom" (area id: bedroom).
 
+input_datetime:
+  bedroom_precool_time:
+    name: Bedroom pre-cool time
+    has_date: false
+    has_time: true
+    initial: "03:00:00"     # about an hour before the usual ~4am bedtime
+
 input_number:
+  bedroom_sleep_temp:
+    name: Bedroom sleep temperature
+    min: 62
+    max: 78
+    step: 1
+    initial: 70             # to be tuned
+    unit_of_measurement: "°F"
+    icon: mdi:snowflake-thermometer
   wake_light_minutes:
     name: Wake-up light duration
     min: 5
@@ -121,3 +136,49 @@ automation:
     actions:
       - action: "light.turn_{{ 'on' if trigger.to_state.state == 'on' else 'off' }}"
         target: {entity_id: light.desk_bias}                 # EDIT
+
+  # Cooling: the apartment runs warm, so the bedroom is pre-cooled before bed.
+  # Works with a bedroom AC (climate entity in the Bedroom area) or, until one
+  # is bought, the fan on a smart plug.
+  - id: bedroom_precool
+    alias: "Bedroom: pre-cool before bed"
+    triggers:
+      - trigger: time
+        at: input_datetime.bedroom_precool_time
+    conditions:
+      - condition: template
+        value_template: >
+          {{ states('sensor.bedroom_air_temperature') | float(0)    {# EDIT: VINDSTYRKA #}
+             > states('input_number.bedroom_sleep_temp') | float(70) }}
+    actions:
+      - action: climate.set_hvac_mode
+        target: {area_id: bedroom}
+        data: {hvac_mode: cool}
+        continue_on_error: true
+      - action: climate.set_temperature
+        target: {area_id: bedroom}
+        data:
+          temperature: "{{ states('input_number.bedroom_sleep_temp') | float(70) }}"
+        continue_on_error: true
+      - action: switch.turn_on
+        target: {entity_id: switch.bedroom_fan}               # EDIT (smart plug)
+        continue_on_error: true
+
+  - id: bedroom_cooling_after_wake
+    alias: "Bedroom: ease off cooling after waking"
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.sleep_mode
+        to: "off"
+        for: "00:30:00"
+    conditions:
+      - condition: state
+        entity_id: binary_sensor.bedroom_presence             # EDIT: FP1E
+        state: "off"
+    actions:
+      - action: climate.turn_off
+        target: {area_id: bedroom}
+        continue_on_error: true
+      - action: switch.turn_off
+        target: {entity_id: switch.bedroom_fan}               # EDIT
+        continue_on_error: true

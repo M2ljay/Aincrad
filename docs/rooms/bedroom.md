@@ -33,19 +33,25 @@ Vertical blinds leak light at the edges and between slats. For real dark:
 - With the room this dark, the **wake-up light is the lamps**, fading up from
   1% to 70% over 20 minutes before the Z Fold's alarm, then the blinds open.
 
-## Heating and cooling
+## Cooling
 
-The window decides the options. **Needed: does it slide sideways, open
-up/down, or crank out? And its width.**
+The apartment runs warm all year, so the bedroom needs cooling only; no heater.
+The window decides the unit. **Needed: does it slide sideways, open up/down,
+or crank out? And its width.**
 
 | Option | Notes | ~Cost |
 |---|---|---|
-| **Window heat pump** (U-shaped, e.g. Midea U heat pump models) | Heats and cools, the quietest window type (the window closes through the U, compressor stays outside). Needs an up/down window. Midea units integrate with Home Assistant locally. Lease check: most allow window units, some require approval. | $450-600 |
-| **Portable heat pump/AC** with a window hose kit | Works with most windows, including sliders. Louder (compressor in the room). Choose one with Wi-Fi/HA support or IR remote. | $400-550 |
-| **Oil-filled radiator** for heat + **fan** for summer | Cheapest; silent heat. Radiator on a heavy-duty 15A smart plug, mechanical switch model only. | $90 |
+| **U-shaped inverter window AC** (e.g. Midea U) | The quietest window type: the window closes into the U and the compressor stays outside, which matters for sleep. Needs an up/down window. Midea units integrate with Home Assistant locally. Lease check: most allow window units, some require approval. | $350-450 |
+| **Portable AC** with a window hose kit | Fits sliding windows. Louder (compressor in the room); pick a dual-hose inverter model for efficiency. Needs HA support or an IR remote. | $350-500 |
+| **Fan only** (interim) | A fan on a smart plug, run with the living-room AC to pull cool air in. Costs almost nothing; enough on mild nights. | $40 |
 
-Recommendation: the window heat pump if the window allows it: one quiet unit
-for both seasons, and Jarvis can pre-cool or warm the room before bed.
+Start with the fan; add the AC once the window type is confirmed.
+
+**Routine:** about an hour before your usual bedtime, if the bedroom is above
+your sleep temperature, Jarvis starts cooling it, so it's ready when you
+are; cooling holds through sleep mode and eases off after good morning if
+you've left the room. Sleep temperature is a helper you can set any time.
+Blinds tilt closed on hot sunny afternoons.
 
 ## Air purifier (cat-ready)
 
@@ -98,4 +104,4 @@ for both seasons, and Jarvis can pre-cool or warm the room before bed.
 | Purifier + air-quality sensor | $240 |
 | Speaker, presence, motion, buttons | $165 |
 | **Subtotal without heating/cooling** | **~$680** |
-| Heating/cooling | $90-600 depending on option |
+| Cooling | $40 (fan) to $450-500 (AC) |
