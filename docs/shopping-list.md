@@ -1,5 +1,7 @@
 # Shopping list
 
+For this apartment specifically, see [apartment-plan.md](apartment-plan.md).
+
 Prices are rough US street prices. Buy the **core** first; everything else can
 come room by room once the hub works.
 

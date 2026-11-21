@@ -28,6 +28,7 @@ brief. Security actions (unlock, garage, alarm) always need a tap on your phone.
 | `docker-compose.yml` | Home Assistant, MQTT, Zigbee2MQTT, Matter, optional Proton Bridge |
 | `homeassistant/packages/` | Routines, assistant tools, security rules, phone/calendar settings |
 | `assistant/` | Instructions for the two Claude agents |
+| `docs/apartment-plan.md` | Room-by-room plan for this apartment, phases and budget |
 | `docs/shopping-list.md` | What to buy, core first |
 | `docs/setup.md` | Phase-by-phase setup |
 | `docs/backups.md` | Nightly backups of RomM and Home Assistant to Proton Drive |

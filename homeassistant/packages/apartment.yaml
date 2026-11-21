@@ -1,0 +1,79 @@
+# Apartment-specific automations. The leak alarm works for any moisture sensor
+# automatically; the others need the entity IDs marked EDIT once the sensors
+# are paired.
+
+automation:
+  - id: apt_leak_any
+    alias: "Apartment: water leak (any sensor)"
+    triggers:
+      - trigger: template
+        value_template: >
+          {{ states.binary_sensor | selectattr('attributes.device_class', 'eq', 'moisture')
+             | selectattr('state', 'eq', 'on') | list | count > 0 }}
+    actions:
+      - variables:
+          where: >
+            {{ states.binary_sensor | selectattr('attributes.device_class', 'eq', 'moisture')
+               | selectattr('state', 'eq', 'on') | map(attribute='name') | join(', ') }}
+      - action: script.jarvis_speak
+        data:
+          urgent: true
+          message: "Water detected: {{ where }}. Please check it right away."
+      - action: notify.household
+        data:
+          title: Water leak
+          message: "Water detected: {{ where }}"
+          data:
+            push:
+              interruption-level: critical   # iPhone: breaks through Focus
+            priority: high                   # Android: delivered immediately
+            ttl: 0
+
+  - id: apt_fridge_open
+    alias: "Apartment: fridge left open"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.fridge_door    # EDIT
+        to: "on"
+        for: "00:03:00"
+    actions:
+      - action: script.jarvis_speak
+        data:
+          message: "The fridge door has been open for three minutes."
+
+  - id: apt_laundry_done
+    alias: "Apartment: laundry done"
+    triggers:
+      - trigger: state
+        entity_id:
+          - binary_sensor.washer_vibration      # EDIT
+          - binary_sensor.dryer_vibration       # EDIT
+        from: "on"
+        to: "off"
+        for: "00:05:00"          # still for 5 minutes = cycle finished, not a pause
+    conditions:
+      # Ignore short blips: only if it had been running for at least 15 minutes.
+      - condition: template
+        value_template: >
+          {{ (as_timestamp(trigger.to_state.last_changed)
+              - as_timestamp(trigger.from_state.last_changed)) > 900 }}
+    actions:
+      - action: script.jarvis_speak
+        data:
+          message: >
+            The {{ 'washer' if 'washer' in trigger.entity_id else 'dryer' }} has finished.
+
+  - id: apt_balcony_open_leaving
+    alias: "Apartment: balcony door open when leaving"
+    triggers:
+      - trigger: template
+        value_template: "{{ states.person | selectattr('state', 'eq', 'home') | list | count == 0 }}"
+    conditions:
+      - condition: state
+        entity_id: binary_sensor.balcony_door     # EDIT
+        state: "on"
+    actions:
+      - action: notify.household
+        data:
+          title: Balcony door open
+          message: Nobody's home and the balcony door is open.
