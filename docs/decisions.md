@@ -5,6 +5,15 @@ made that someone (or a future Claude session) might otherwise undo.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-22 | Homes are named as suit marks: apartment 1 = "Mark I", the next home = "Mark II" | Household naming. |
+| 2026-11-22 | Bedroom: no separate TV. Main desk screen: LG 42" OLED TV on a heavy-duty clamp arm, swivels toward the bed; side: Sceptre 24" vertical on its own arm for chat. 120 Hz everywhere | The desk is used more than a bedroom TV; the OLED doubles as one (LG webOS integration). Static content kept off the OLED. 32" main as fallback if 42" is too close. |
+| 2026-11-22 | Flow Z13 cabling: 240 W charger, HDMI 2.1 to the OLED, USB4 to the Anker A83C3 dock, USB4 to the Sceptre via USB-C to DP | No dock upgrade needed. |
+| 2026-11-22 | Heavy games streamed from the living-room PC (RX 9070 XT) with Sunshine + Moonlight to the Flow and the Odin 2 Portal; Steam Link as the simpler option | One stream at a time (bedroom or Steam Frame). |
+| 2026-11-22 | Bedroom network: test Wi-Fi first; if it struggles, MoCA 2.5 over the bedroom coax (Wi-Fi 7 AP + Flow dock); flat Ethernet as fallback | Cheapest path that only spends money if the test fails. |
+| 2026-11-22 | Steam Frame streams through its own Wi-Fi 6E adapter on the gaming PC, not the home Wi-Fi | The BGW320 has no 6 GHz; keeps VR traffic off the home network. |
+| 2026-11-22 | Closet: white smart bulb in the ceiling dome on a motion sensor; Spider-Man accent from a short WLED strip under the top shelf (red/blue on entry, then soft glow or off) | Replaces the colour-bulb approach: proper working light plus a separate accent. |
+| 2026-11-22 | Bedroom furniture is temporary: furniture-mounted lights use removable mounts; replacements must allow robot-vacuum clearance (or close to the floor), rear cable space, and open backs | Planned replacement. |
+| 2026-11-22 | Kitchen tablet: Samsung Galaxy Tab A11+ Wi-Fi 11" (128 GB), battery protection at 80%, Fully Kiosk Browser + integration | 16:10 suits the HUD; long OS support. Fire HD 10 rejected. |
 | 2026-11-22 | UPS: one APC BE600M1 on the floor behind the TV stand, right side. Battery outlets: AT&T gateway (fibre built in, no separate ONT), SLZB-MR1, 8-port switch | Keeps the network, Zigbee and Jarvis's link up through short cuts. The V3's charger stays on a wall outlet: its ACAD status is the power-cut signal. |
 | 2026-11-22 | Placement: coordinator on the TV stand's top shelf, left end (0.5-1 m from gateway and TV); switch beside the gateway on the middle shelf | Short cables; the coordinator kept a little away from the TV and gateway for a clean Zigbee signal. |
 | 2026-11-22 | Bedroom cooling: no portable AC (window off-limits). A floor fan in the bedroom doorway on a Zigbee plug carries the living-room AC's air; no automated heating | Replaces the earlier portable-AC decision. |

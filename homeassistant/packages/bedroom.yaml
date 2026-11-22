@@ -20,6 +20,10 @@ input_datetime:
     initial: "11:30:00"
 
 input_boolean:
+  closet_accent_glow:
+    name: Closet accent stays on as a soft glow
+    initial: true            # false = the strip goes off after the red/blue flash
+    icon: mdi:spider
   wake_alarm_enabled:
     name: Wake-up alarm on
     icon: mdi:alarm
@@ -160,14 +164,16 @@ automation:
       - action: light.turn_off
         target: {entity_id: light.under_bed_strip}           # EDIT
 
-  # Walk-in closet (Spider-Man themed): on entry a brief red/blue flash, then
-  # normal white light; during sleep mode just a dim warm white, no flash.
+  # Walk-in closet (Spider-Man themed): a white smart bulb in the ceiling dome
+  # gives the working light; a short WLED strip under the top shelf does the
+  # accent: red/blue on entry, then a soft glow (or off, see the helper).
+  # During sleep mode: dim warm white only, no accent.
   - id: bedroom_closet_light
     alias: "Bedroom: closet light on motion"
     mode: single
     triggers:
       - trigger: state
-        entity_id: binary_sensor.closet_motion_occupancy     # EDIT
+        entity_id: binary_sensor.closet_motion_occupancy     # EDIT (sensor inside the door frame)
         to: "on"
     actions:
       - if:
@@ -176,27 +182,39 @@ automation:
             state: "on"
         then:
           - action: light.turn_on
-            target: {entity_id: light.closet}                # EDIT
+            target: {entity_id: light.closet}                # EDIT: white bulb in the dome
             data: {brightness_pct: 20, color_temp_kelvin: 2700}
         else:
           - action: light.turn_on
             target: {entity_id: light.closet}                # EDIT
+            data: {brightness_pct: 100, color_temp_kelvin: 4000}
+          - action: light.turn_on
+            target: {entity_id: light.closet_accent}         # EDIT: WLED strip under the top shelf
             data: {brightness_pct: 100, rgb_color: [226, 35, 26]}    # Spider-Man red
           - delay: "00:00:00.6"
           - action: light.turn_on
-            target: {entity_id: light.closet}                # EDIT
+            target: {entity_id: light.closet_accent}         # EDIT
             data: {brightness_pct: 100, rgb_color: [21, 101, 192]}   # Spider-Man blue
           - delay: "00:00:00.6"
-          - action: light.turn_on
-            target: {entity_id: light.closet}                # EDIT
-            data: {brightness_pct: 100, color_temp_kelvin: 4000, transition: 0.5}
+          - if:
+              - condition: state
+                entity_id: input_boolean.closet_accent_glow
+                state: "on"
+            then:
+              - action: light.turn_on
+                target: {entity_id: light.closet_accent}     # EDIT
+                data: {brightness_pct: 15, rgb_color: [226, 35, 26], transition: 1}
+            else:
+              - action: light.turn_off
+                target: {entity_id: light.closet_accent}     # EDIT
+                data: {transition: 1}
       - wait_for_trigger:
           - trigger: state
             entity_id: binary_sensor.closet_motion_occupancy   # EDIT
             to: "off"
             for: "00:01:00"
       - action: light.turn_off
-        target: {entity_id: light.closet}                    # EDIT
+        target: {entity_id: [light.closet, light.closet_accent]}   # EDIT
 
   # Goodnight extras: PC to sleep, purifier quiet.
   - id: bedroom_goodnight

@@ -29,12 +29,23 @@ Open questions and ideas not yet decided. Move items into a plan (and
 |---|---|
 | Lease rules for a smart lock and an indoor camera | Entry lock, living-room camera |
 | Work hours for leave-by reminders: a Work calendar, or a fixed schedule? | "Leave by" with traffic |
-| Gaming PC: wired Ethernet port, wake-on-LAN support | "Gaming time" |
+| Gaming PC: wired Ethernet port, wake-on-LAN support | "Gaming time", "bedroom gaming" |
+| Bedroom: window recess depth (curtain rod inside, or brackets above)? | Blackout curtain |
+| Bedroom: closet dome's bulb base | Closet bulb |
+| Bedroom: which way the door opens | Doorway fan placement |
+| Does Angel use the bedroom TV? | Replacing it with the swivelling desk OLED |
+| Is there a coax jack near the living-room TV stand? | MoCA, if the streaming test struggles |
+| Should anime (One Piece, Naruto, Hunter x Hunter) join the décor themes? | Themed ideas |
 
 ## Ideas
 
 | Idea | Notes |
 |---|---|
+| **Jarvis HUD dashboard** | Mockup made (canvas "Jarvis HUD Dashboard": kitchen tablet, phone, Steam Frame). Dark navy, arc-reactor blue `#4FD1FF`, amber for attention; fonts Rajdhani / JetBrains Mono / Inter. Header "AINCRAD · MARK I"; systems strip: server, backup, power, internet. Next: build the Home Assistant theme and cards. |
+| **Live mode** (streaming) | HASS.Agent + OBS detect a live stream: bedroom announcements go to phones instead, the doorbell chime is muted in the bedroom, the headboard strip glows red as an on-air light |
+| **"Jarvis, bedroom gaming"** | Wake the gaming PC (WoL), living-room TV stays off, bedroom OLED to the right input, glow strip to gaming colours; the PC goes back to sleep afterwards |
+| **Network upgrade** (only if the streaming test struggles) | Ubiquiti UniFi: two Wi-Fi 7 APs (living room + bedroom), controller self-hosted on the V3 in Docker, PoE injector/switch, bedroom AP over MoCA (wireless mesh as fallback). Gateway Wi-Fi off; the BGW320 stays the router. Separate IoT network. APs' 2.4 GHz on channel 1 or 6 (Zigbee is on 25). Cheaper alternative: one standalone Wi-Fi 7 AP in the bedroom on MoCA. |
+| **Gateway security** | Change the BGW320's default Wi-Fi password and admin access code (both printed on its label). Never store them in the repo. |
 | **"Jarvis, snap"** | A goodnight sequence themed on the Gauntlet: the stones light in turn, then the lights fade out room by room |
 | **Gauntlet stones as a status light** | Each stone a status: backup result, alerts, power, etc. |
 | **Doom's eyes for away / night mode** | Eyes glow when the house is in secured mode |

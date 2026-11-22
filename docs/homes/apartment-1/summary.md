@@ -1,4 +1,4 @@
-# Apartment 1: summary and buying order
+# Mark I (apartment 1): summary and buying order
 
 Everything planned, room by room. Detailed plans in `rooms/`.
 
@@ -7,12 +7,12 @@ Everything planned, room by room. Detailed plans in `rooms/`.
 | Area | Full | Budget | Plan |
 |---|---|---|---|
 | Foundation (SLZB-MR1 coordinator, USB-C Ethernet adapter, APC BE600M1 UPS) | $166 | $166 | `docs/shopping-list.md` |
-| Bedroom (incl. doorway fan, purifier) | $1,175 | $965 | `rooms/bedroom.md` |
+| Bedroom (incl. doorway fan, purifier; desk screens not included) | $1,190 | $950 | `rooms/bedroom.md` |
 | Living room and dining (incl. network switch, purifier, camera, Frame charging, Gauntlet) | $1,325 | $1,065 | `rooms/living-room.md` |
-| Kitchen (incl. cat feeding station, wall tablet) | $920 | $575 | `rooms/kitchen.md` |
+| Kitchen (incl. cat feeding station, wall tablet) | $955 | $575 | `rooms/kitchen.md` |
 | Bathroom and laundry (incl. shower music) | $650 | $615 | `rooms/bathroom.md` |
 | Entry and closets (incl. Litter-Robot 4) | $1,045 | $1,015 | `rooms/entry.md` |
-| **Total** | **~$5,280** | **~$4,400** | |
+| **Total** | **~$5,330** | **~$4,385** | |
 
 Not included: the sound system's later stages (receiver, speakers, sub:
 ~$1,750-2,800 to start), an optional smart lock, houseplant sensors.

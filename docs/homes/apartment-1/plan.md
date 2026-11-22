@@ -1,4 +1,4 @@
-# Apartment 1: plan
+# Mark I (apartment 1): plan
 
 **Start with [summary.md](summary.md)** for totals and buying order. The room
 plans in `rooms/` are the detailed, current versions; the sections below are

@@ -89,8 +89,16 @@ The Zevo is pet-safe (light and a sticky pad, no insecticide), so it can stay.
 
 A wall tablet on the side of an upper cabinet (magnetic mount, adhesive cable
 channel to the outlet), running **Fully Kiosk Browser** with the Home
-Assistant dashboard: calendar, shopping list, timers, cat feeding, the camera,
-what's playing. Wakes when someone walks up, dims at night.
+Assistant dashboard (the Jarvis HUD): calendar, shopping list, timers, cat
+feeding, the camera, what's playing.
+
+- **Tablet: Samsung Galaxy Tab A11+ Wi-Fi, 11"** (1920x1200; 16:10 suits the
+  HUD layout; Android 16 with up to 7 OS upgrades; about $233 for 128 GB).
+  Rejected: Fire HD 10.
+- Turn on **Battery protection** (80% cap) in its settings, since it's
+  powered 24/7.
+- **Fully Kiosk Browser** plus Home Assistant's **Fully Kiosk integration**:
+  wakes on the camera when someone walks up, dims at night.
 
 ## Voice
 
@@ -118,8 +126,8 @@ of the counter makes it reliable.
 | 13 | 1 | SwitchBot Bot + ESP32 Bluetooth proxy (optional) | "Start the coffee"; the proxy extends the server's Bluetooth to the kitchen | $45 |
 | 15 | 1 | Aqara Pet Feeder C1 (Zigbee) | Cat station: scheduled meals and alerts | $110 |
 | 16 | 1 | Cat water fountain + Zigbee smart plug + Aqara leak sensor | Cat station: filter reminders, spill alert | $65 |
-| 14 | 1 | Samsung Galaxy Tab A9+ + Fully Kiosk licence + magnetic mount | Kitchen dashboard | $235 |
-| | | | **Total** | **~$920** (including the cat station) |
+| 14 | 1 | Samsung Galaxy Tab A11+ Wi-Fi 11" 128 GB + Fully Kiosk licence + magnetic mount | Kitchen dashboard (Jarvis HUD); battery protection at 80% | $270 |
+| | | | **Total** | **~$955** (including the cat station) |
 
 **Budget version (~$575):** no tablet, no second Voice PE, no SwitchBot Bot.
 

@@ -1,7 +1,7 @@
 # Living room and dining
 
 Open plan with the kitchen, about 25'x18'. LG C9 OLED (55") on a pole stand, the
-main gaming PC (Windows, Steam Big Picture) connected to it, Quest 3, the AT&T
+main gaming PC (Windows, Steam Big Picture, AMD RX 9070 XT) connected to it, Quest 3, the AT&T
 gateway on the TV stand (the server will sit beside it). Frigidaire
 through-the-wall AC. Two sets of floor-length vertical blinds with bead chains:
 the large side window and the patio door. A flush ceiling light over the
@@ -27,11 +27,26 @@ everything important can be wired:
 That fills all four ports. Add an **8-port gigabit switch** (~$25) so the sound
 system and future devices have room.
 
+**The gateway:** AT&T BGW320-505, Wi-Fi 6 (2.4 and 5 GHz, no 6 GHz), fibre
+straight in through its SFP port (no separate ONT). Port 1 is 5 Gb; ports 2-4
+are 1 Gb. It stays the router whatever happens to Wi-Fi later (see the
+backlog's network upgrade).
+
+**The green RJ45 wall jack by the gateway** is plugged into a gateway LAN port.
+There's no matching jack anywhere in the apartment, so it most likely runs to
+the building's telecom closet. Leave it as it is.
+
 ## TV and PC
 
 - **LG C9:** Home Assistant's LG webOS integration controls it locally: power,
   volume, inputs, apps. Turn on "Mobile TV On" in the TV's settings so it can be
   switched on over the network.
+- **Gaming PC (RX 9070 XT):** also the streaming host for the bedroom (Flow
+  Z13 and Odin 2 Portal via Sunshine/Moonlight) and for the Steam Frame, one
+  stream at a time.
+- **Steam Frame streaming** goes through the Frame's own Wi-Fi 6E USB adapter
+  plugged into the gaming PC, not the home Wi-Fi. Place the adapter (on a USB
+  extension if needed) with a clear line of sight to the play area.
 - **Gaming PC:** HASS.Agent (Windows) for status and commands; wake-on-LAN
   (enable in BIOS and the network adapter) so Jarvis can start it.
 ## Watching: Stremio on the PC, easy for everyone
