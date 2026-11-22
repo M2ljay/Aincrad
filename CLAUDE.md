@@ -45,7 +45,11 @@ A tech lover: suggest the capable, enthusiast option first (with a budget
 alternative), as long as it's local. Everything must work from iOS, Android,
 Windows, Linux and macOS (`docs/platforms.md`): no cloud-only devices.
 Vonn ("sir", "Vonn", "Mr. Vonn") and Vonn's girlfriend Angel, often here
-("ma'am", "Angel", "Miss Angel"). Angel's own phone/presence only with her agreement.
+("ma'am", "Angel", "Miss Angel"). Angel uses the Home Assistant app on her
+iPhone (with her agreement).
+Décor themes: Marvel (Iron Man, Doctor Doom), Sonic, gaming (Valve, VR); the
+walk-in closet is Spider-Man. Themed ideas are welcome when they fit the task
+in hand.
 Bedtime around 4am: routines key off `input_boolean.sleep_mode`, not clock
 times. A cat is planned: motion/presence automations must tolerate pet
 movement (sensors mounted high, dim night lights, no alarms on motion alone).

@@ -7,6 +7,11 @@ Open questions and ideas not yet decided. Move items into a plan (and
 
 - Server battery capped at 80% in the BIOS.
 - Server setup, steps 1-7: the software stack is running on serverv3.
+- Answered: LG C9 is 55"; Angel will use the Home Assistant app (iPhone);
+  the kitchen pendant takes a Hue bulb; the Litter-Robot fits the utility
+  closet; all blind chains are identical; no important email senders for now;
+  UPS questions (fibre built into the gateway, switch and coordinator sit
+  with the gateway).
 
 ## To do
 
@@ -22,22 +27,20 @@ Open questions and ideas not yet decided. Move items into a plan (and
 
 | Question | Needed for |
 |---|---|
-| Does Angel want the Home Assistant app on her phone? Which phone? | Her presence, welcome, alerts; Apple Home sharing |
-| Lease: portable AC with window kit, retrofit smart lock, indoor camera | Bedroom AC, entry lock |
-| Kitchen pendant: does a standard Hue bulb fit the shade? | Kitchen lighting |
-| Utility closet floor size and nearest outlet | Litter-Robot 4 |
-| Blind chains: continuous loop? bead size? (3 blinds) | Blind motors |
-| LG C9 screen size (55" or 65") | Behind-TV strip length |
+| Lease rules for a smart lock and an indoor camera | Entry lock, living-room camera |
+| Work hours for leave-by reminders: a Work calendar, or a fixed schedule? | "Leave by" with traffic |
 | Gaming PC: wired Ethernet port, wake-on-LAN support | "Gaming time" |
-| Important email senders | Proton Mail alerts |
-| Car and commute? | "Leave by" reminders with traffic |
-| What should the morning brief include beyond calendar and weather? | Morning brief |
 
 ## Ideas
 
 | Idea | Notes |
 |---|---|
-| **UPS for the gateway, SLZB-MR1 and network switch** | APC BE600M1, about $86. The V3 stays on a wall outlet (its own battery covers it, and its charger is the power-cut signal). Open questions: is there a separate ONT box (fibre)? Is there already a network switch? Can the gateway and coordinator sit together? |
+| **"Jarvis, snap"** | A goodnight sequence themed on the Gauntlet: the stones light in turn, then the lights fade out room by room |
+| **Gauntlet stones as a status light** | Each stone a status: backup result, alerts, power, etc. |
+| **Doom's eyes for away / night mode** | Eyes glow when the house is in secured mode |
+| **Shelf night-light** | Presence-triggered low glow from the shelf strips at night |
+| **WLED config + snap script** | Once the parts arrive: segments, presets, the snap sequence |
+| **VR mode: Frame battery check** | The charging plug shows charging vs full; an actual battery percentage needs an agent on the Frame itself (go-hass-agent on SteamOS is the candidate). VR mode then warns if it's low. |
 | **Jarvis HUD dashboard** | A custom Home Assistant dashboard styled as a heads-up display, for the kitchen tablet, phones and the Steam Frame. |
 | **VR mode** | "Jarvis, VR mode": lights to a dim glow, robot vacuum held, notifications only for emergencies, AC to a cooler setting (VR gets warm). |
 | **Duck media for phone calls** | The Z Fold's Home Assistant app reports call state: pause the TV and lower music when a call comes in. (iPhones don't report this.) |

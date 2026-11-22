@@ -13,11 +13,15 @@ notify:
     services:
       - action: mobile_app_eternal_fold_8      # Galaxy Z Fold 8
       - action: mobile_app_eternal_iphone_air  # iPhone Air
+      # - action: mobile_app_<angels_iphone>   # EDIT: Angel's iPhone once her app is set up
 
 input_text:
   hub_calendar:
     name: Main calendar entity
     initial: calendar.remember                 # the Google calendar "Remember" (the only one Jarvis uses)
+  hub_bills_calendar:
+    name: Bills calendar entity
+    initial: calendar.bills                    # EDIT: the Google calendar "Bills" (morning brief only)
   hub_writer_agent:
     name: Claude writer agent
     initial: conversation.jarvis_writer        # the agent WITHOUT home control

@@ -5,6 +5,14 @@ made that someone (or a future Claude session) might otherwise undo.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-22 | UPS: one APC BE600M1 on the floor behind the TV stand, right side. Battery outlets: AT&T gateway (fibre built in, no separate ONT), SLZB-MR1, 8-port switch | Keeps the network, Zigbee and Jarvis's link up through short cuts. The V3's charger stays on a wall outlet: its ACAD status is the power-cut signal. |
+| 2026-11-22 | Placement: coordinator on the TV stand's top shelf, left end (0.5-1 m from gateway and TV); switch beside the gateway on the middle shelf | Short cables; the coordinator kept a little away from the TV and gateway for a clean Zigbee signal. |
+| 2026-11-22 | Bedroom cooling: no portable AC (window off-limits). A floor fan in the bedroom doorway on a Zigbee plug carries the living-room AC's air; no automated heating | Replaces the earlier portable-AC decision. |
+| 2026-11-22 | Commute by car to work; leave-by reminders with a 5-minute buffer from Waze travel time; work address added by Vonn as a Zone | Work-hours source still open (backlog). |
+| 2026-11-22 | Morning brief: weather, the Remember calendar, bills due within 3 days (Bills calendar, brief only), overnight report (backup, power cuts, anything open/unlocked once sensors exist) | User's choice. |
+| 2026-11-22 | Walk-in closet: Spider-Man themed. Colour bulb: normal white light plus a brief red/blue accent on entry | Décor theme. |
+| 2026-11-22 | Steam Frame: rests on the Doctor Doom helmet, charged through a 45 W+ PD charger on a Zigbee energy plug (announce full, cut at full; the plug sees charging vs full, not a percentage); a vibration sensor under Doom offers VR mode when it's lifted | Ties the Frame into Jarvis without new hardware on the Frame itself. |
+| 2026-11-22 | Living-room WLED: one controller for the behind-TV strip (~3.5 m for the 55" C9), shelf back edges and Doom's eyes; Infinity Gauntlet stones on their own SMLIGHT SLWF-03 with Pimoroni LED wire, one segment per stone, no soldering | Themed lighting from two controllers. |
 | 2026-11-22 | V3 battery capped at 80% in the BIOS | Linux has no charge threshold for this device. Check it again after any BIOS update or reset to defaults. |
 | 2026-11-22 | Power-cut detection from the V3's charger (`/sys/class/power_supply/ACAD/online`); the V3 stays on a wall outlet, not the UPS | The charger going offline is the power-cut signal; on the UPS it would never drop. The V3's own battery carries it through outages. |
 | 2026-11-22 | Server pulls the repo with a read-only deploy key (`~/.ssh/aincrad_deploy`) | The server can fetch updates but never push. |

@@ -5,10 +5,11 @@ For the current home specifically, see [homes/apartment-1/plan.md](homes/apartme
 Prices are rough US street prices. Buy the **core** first; everything else can
 come room by room once the hub works.
 
-## Core (about $125-140)
+## Core (about $210-225)
 
 | Item | Why | ~Price |
 |---|---|---|
+| APC BE600M1 UPS | Battery outlets for the AT&T gateway (fibre built in), SLZB-MR1 and 8-port switch. The V3 stays on a wall outlet: its own battery covers it, and its charger is the power-cut signal. | $86 |
 | SMLIGHT SLZB-MR1 multi-radio coordinator (Ethernet/PoE) | Two radios: Zigbee for today's devices, Thread for Matter devices later, both at once. Plugs into a free LAN port on the gateway, so it doesn't depend on the server's Wi-Fi or USB. | $65 |
 | USB-C Ethernet adapter (recommended) | The server is Wi-Fi only; a cable makes the house brain rock-solid. Skip if the server can't be near the gateway. | $15 |
 | Home Assistant Voice Preview Edition | Smart speaker with Claude behind it. Start with one in the main room. | $59 |

@@ -15,7 +15,7 @@ planned.
 | Zigbee LED strip behind the headboard / along the bed frame | Warm, low ambient light for winding down | $30 |
 | Short strip under the bed (same controller or a second one) | Night path: 3% amber when you get up while asleep | $15 |
 | Bias light strip behind the monitor | Eases eye strain; follows the PC on/off | $20 |
-| Closet: smart bulb + motion sensor + switch guard | Light on as you step in. The guard (or a Zigbee button mounted over the switch) keeps the wall switch on so the bulb always has power | $40 |
+| Closet (Spider-Man themed): Hue colour bulb + motion sensor + Lutron Aurora | On entry, a brief red/blue Spider-Man flash, then normal white light (just dim warm white during sleep mode). Light on as you step in. The guard (or a Zigbee button mounted over the switch) keeps the wall switch on so the bulb always has power | $40 |
 
 All bulbs and strips Zigbee and tunable white or colour (IKEA TRADFRI, Innr,
 Philips Hue bulbs work without the Hue bridge; Gledopto controllers for strips).
@@ -45,29 +45,22 @@ instead, two layers that open and close on their own:
 | "Good morning" after 11am | Everything opens straight away |
 | "Jarvis, open the blinds" | Always works, whatever the time |
 
-## Heating and cooling
+## Cooling
 
-The apartment runs warm all year, so cooling is what matters; a unit that also
-heats covers the odd cold spell.
-The window is a **horizontal slider** (both sashes slide, a screen on one
-side), which rules out the U-shaped window units (they need up/down windows).
+The apartment runs warm all year. The bedroom has no AC of its own: the
+window is off-limits for a unit or hose. Instead, a **floor fan in the
+bedroom doorway**, on a Zigbee smart plug, carries the living-room AC's cool
+air in. No automated heating (the building heats; see the apartment plan).
 
-| Option | Notes | ~Cost |
-|---|---|---|
-| **Portable AC with heat** (standing unit, single hose) | Chosen for budget. Heats and cools; stands beside the desk with its hose to the window (sliding-window kits are usually included). Size by the **SACC** rating, about 5,500-7,000 BTU for this room (the bigger "ASHRAE" number on the box overstates it). Prefer a heat-pump heat mode over a plain heater, and either an IR remote (IR blaster, $25) or a Midea model, which Home Assistant controls locally. Noise: 50-55 dB, so the routine cools the room before bed and runs it on low/sleep through the night. | $300-400 + $25 IR blaster |
-| **Slider/casement window AC** (tall, narrow unit made for sideways-sliding windows) | Quieter and more efficient (compressor outside), but cooling only and pricier. Compressor outside, so quieter and more efficient than a portable. Fits in the sash opening on the side without the screen (or take the screen out while it's in). Leaves most of the glass clear for daylight. Controlled by an IR blaster in the bedroom, or Wi-Fi if the model has local HA support. The blackout curtain needs to clear its front so it isn't blowing into the fabric. Lease check for window units. | $400-500 + $25 IR blaster |
-| **Portable AC** (dual-hose inverter) with a sliding-window kit | Fits too. Louder (compressor in the room) and takes floor space by the window, which competes with the desk. | $350-550 |
-| **Fan only** (interim) | A fan on a smart plug, run with the living-room AC. | $40 |
-
-Measure before buying: the sash opening's **height** and the **width** it can
-open to. Casement/slider units typically need about 15" of width and 21-24" of
-height.
-
-**Routine:** about an hour before your usual bedtime, if the bedroom is above
-your sleep temperature, Jarvis starts cooling it, so it's ready when you
-are; cooling holds through sleep mode and eases off after good morning if
-you've left the room. Sleep temperature is a helper you can set any time.
-Blinds tilt closed on hot sunny afternoons.
+- Choose a fan with a mechanical (or memory) switch, so it starts whenever its
+  plug turns on.
+- **Pre-cool before bed** (`bedroom_precool` in `bedroom.yaml`): at the
+  pre-cool time (3am, an hour before the usual bedtime), if the bedroom is
+  above your sleep temperature, the living-room AC switches to cool at that
+  temperature and the doorway fan starts. The fan runs through sleep mode and
+  goes off 30 minutes after good morning once you've left the bedroom; the
+  living-room AC is left as it is.
+- Blinds tilt closed on hot sunny afternoons.
 
 ## Air purifier (cat-ready)
 
@@ -109,7 +102,7 @@ Blinds tilt closed on hot sunny afternoons.
 | **Good morning** (voice or long-press) | Sleep mode off, morning brief spoken in the room you're in; bedroom window opens if it's after 11am |
 | **Daylight** | 11am: bedroom curtain and blinds open gently |
 | **Desk** | Z13 in use: bias light on; off when it sleeps |
-| **Closet** | Light on when you step in (dim if it's during sleep), off after a minute |
+| **Closet** | Red/blue Spider-Man flash, then white as you step in (dim warm white during sleep), off after a minute |
 | **Failsafe** | If sleep mode is still on at 2pm, it ends and the brief arrives |
 
 ## Shopping list
@@ -131,33 +124,33 @@ local: Zigbee, Matter, or Wi-Fi with a local Home Assistant integration.
 | 7 | 1 | Bedside lamp, E26 | Second side of the bed | $25 |
 | 8 | 3 | **Philips Hue White and Color Ambiance** bulbs *(was White Ambiance)* | Full colour for scenes and gaming, still warm white for sleep; Zigbee, no Hue Bridge needed | $105 |
 | 9 | 2 | **ESP32 LED controller with WLED** (Gledopto or Athom, pre-flashed) + addressable strips *(was 3 Zigbee controllers)* | One controller runs headboard + under-bed as separate segments (glow and 3% night path); the second does the monitor with per-LED effects and screen sync from the PC (HyperHDR/LedFx). Local Wi-Fi, native HA integration, apps and web UI on every OS | $90 |
-| 10 | 1 | Innr Zigbee white bulb | Closet fixture | $12 |
+| 10 | 1 | Philips Hue White and Color Ambiance bulb | Spider-Man closet: red/blue accent on entry, then white | $35 |
 | 11 | 1 | Lutron Aurora | Clips over the closet switch: keeps the bulb powered, works as a dimmer | $40 |
 | **Window** |||||
 | 12 | 1 | Aqara Curtain Driver E1, rod version (Zigbee) | Blackout curtain: dark till 11am | $75 |
 | 13 | 1 | Blackout curtain pair + tension rod or no-drill brackets | | $40 |
 | 14 | 1 | Zigbee bead-chain blind motor (Zemismart/Moes; match bead size) | Tilts the vertical blinds | $45 |
 | **Air and climate** |||||
-| 15 | 1 | **Midea portable AC with heat pump and Wi-Fi**, ~6,000 BTU SACC *(was "any, with IR")* | Controlled locally by Home Assistant with real two-way status (it reports what it's actually doing; IR is one-way guesswork) | $380 |
+| 15 | 1 | Floor fan (mechanical or memory switch) + Third Reality Zigbee smart plug *(replaces the portable AC: the window is off-limits)* | In the bedroom doorway: carries the living-room AC's air in; pre-cool before bed | $50 |
 | 16 | 1 | **Apollo AIR-1** air-quality sensor (ESPHome) *(was VINDSTYRKA)* | Adds **CO2**: two people asleep with the door shut can push it high enough to affect sleep; Jarvis suggests airing the room. Also PM2.5, VOC, NOx, temperature, humidity, pressure | $100 |
 | 17 | 1 | IKEA STARKVIND purifier (Zigbee) | HEPA + carbon, auto mode follows PM2.5 | $230 |
 | 18 | 1 | Broadlink RM4 Mini | Now just for the TV (the AC no longer needs it); skip if the next TV has a local integration | $25 |
 | **Power and PC** |||||
 | 19 | 1 | Third Reality Zigbee smart plug (energy monitoring) | TV power; strengthens the Zigbee mesh | $15 |
 | 20 | - | HASS.Agent (Windows, on the Flow Z13) | PC status, sleep at goodnight, desk scene when the FP2 sees you at the desk | $0 |
-| | | | **Total** (with the Cube) | **~$1,480** |
+| | | | **Total** (with the Cube) | **~$1,175** |
 
 **Changed from the first list, and why:** FP2 for zones and Apple Home; colour
 bulbs and WLED for a tech-lover's lighting (screen sync, effects) with fewer
-controllers; Midea Wi-Fi AC for two-way local control instead of IR; Apollo
+controllers; a doorway fan instead of a bedroom AC (the window is off-limits); Apollo
 AIR-1 for CO2, which matters most in a bedroom; Cube as a tactile control.
 
 **Unchanged and why:** the Zigbee motors, switches and sensors are still the
 best choice and work from every OS through Home Assistant. Nothing here needs
 Thread yet; when a Thread-only device is worth having, the MR1 is ready.
 
-**Budget version (~$1,270):** FP1E instead of FP2, white-ambiance bulbs,
-VINDSTYRKA instead of AIR-1, no Cube, any portable AC with the IR blaster.
+**Budget version (~$965):** FP1E instead of FP2, white-ambiance bulbs (the
+closet keeps its colour bulb), VINDSTYRKA instead of AIR-1, no Cube.
 
 **Buying order:** voice, presence, buttons and bulbs first; then window; then
 air and climate; Cube and WLED whenever it's fun.
@@ -168,9 +161,9 @@ air and climate; Cube and WLED whenever it's fun.
 
 | | ~Cost |
 |---|---|
-| Lighting (lamps, colour bulbs, WLED, closet kit) | $322 |
+| Lighting (lamps, colour bulbs, WLED, Spider-Man closet kit) | $345 |
 | Window (curtain + motor, blind motor) | $160 |
-| Air and climate (Midea AC, AIR-1, purifier, IR blaster) | $735 |
+| Air (doorway fan + plug, AIR-1, purifier, IR blaster) | $405 |
 | Voice, presence, motion, buttons, Cube | $249 |
 | Smart plug | $15 |
-| **Total** | **~$1,480** (budget version ~$1,270) |
+| **Total** | **~$1,175** (budget version ~$965) |

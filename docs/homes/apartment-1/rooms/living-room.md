@@ -1,6 +1,6 @@
-# Living room and dining (draft)
+# Living room and dining
 
-Open plan with the kitchen, about 25'x18'. LG C9 OLED on a pole stand, the
+Open plan with the kitchen, about 25'x18'. LG C9 OLED (55") on a pole stand, the
 main gaming PC (Windows, Steam Big Picture) connected to it, Quest 3, the AT&T
 gateway on the TV stand (the server will sit beside it). Frigidaire
 through-the-wall AC. Two sets of floor-length vertical blinds with bead chains:
@@ -9,7 +9,7 @@ dining table; the switch by the TV controls a wall outlet. Green shag rug. A cat
 is coming soon.
 
 **Status:** planned. Sound system: open system, staged, low priority (no
-budget set yet). Litter box: bathroom or front closet, both covered below.
+budget set yet). Litter box: utility closet (see entry.md).
 The dining light's switch is on the wall opposite the windows, right of the TV.
 
 ## Network (the gateway is right here)
@@ -55,13 +55,39 @@ HDMI-CEC, the TV-remote protocol. The air mouse is the simple answer to that.
   lights to the gaming scene, AC to your gaming temperature, blinds tilt
   against glare. "Movie time" does the same for the TV's own apps.
 
+## The TV stand
+
+Top shelf, left to right (keep the centre low: the TV's remote sensor is
+there):
+
+| Position | What |
+|---|---|
+| Left end, tucked behind | SLZB-MR1 coordinator (0.5-1 m from the gateway and TV) |
+| Left | Figures |
+| Left of centre | Iron Man helmet "bucket" holding the Quest 3 |
+| Centre | Steam Controller on a Spigen puck dock, with the LEGO 76223 Nano Gauntlet beside it |
+| Right of centre | Marvel Legends Doctor Doom helmet holding the Steam Frame, its controllers flanking Doom |
+| Middle shelf | 8-port switch beside the AT&T gateway |
+| Floor, behind the stand (right side) | APC BE600M1 UPS: gateway, coordinator and switch on its battery outlets |
+
+- **Steam Frame charging:** a right-angle USB-C cable from a 45 W+ USB-C PD
+  charger, on a Zigbee energy-monitoring plug. When the charge draw drops,
+  Jarvis announces "The Frame is fully charged" and cuts the plug, so it isn't
+  held at full. The plug knows "charging" vs "full", not a percentage; for
+  VR mode's battery check, a battery level from the Frame itself (go-hass-agent
+  on SteamOS) is the candidate.
+- **Frame controllers** run on AA batteries: use rechargeables.
+- **VR mode trigger:** a Zigbee vibration sensor under Doom's base. Lifting the
+  Frame off the helmet makes Jarvis offer VR mode.
+
 ## Lighting
 
 Daylight from two big windows, but only one ceiling light (dining).
 
 | Item | Role |
 |---|---|
-| Behind-TV light: WLED strip on an ESP32 controller, with **HyperHDR** on the gaming PC capturing the screen | Lighting that follows the picture for everything from the PC. Also music-reactive (LedFx) once the sound system exists. Same system as the bedroom monitor light. |
+| Behind-TV light: WLED strip on an ESP32 controller, with **HyperHDR** on the gaming PC capturing the screen | About 3.5 m for the 55" C9 (a 5 m reel cut to fit, ~210 LEDs at 60/m). Follows the picture for everything from the PC; music-reactive (LedFx) once the sound system exists. The same controller also drives strips along the shelf back edges and **Doctor Doom's green eyes**, each its own segment. |
+| **Infinity Gauntlet stones:** SMLIGHT SLWF-03 (pre-flashed WLED, screw terminals, USB-C power) with Pimoroni flexible LED wire cut into 6 pieces | One WLED segment per stone, so each stone is its own light. No soldering. |
 | 2 floor lamps (one by the couch, one corner uplight) with Hue colour bulbs | Main evening light for the living area |
 | Hue colour bulb in the dining ceiling fixture + Lutron Aurora on its switch | Dining light, always powered, dimmable from the wall |
 | Lamp in the switched outlet by the TV, Hue bulb, Aurora or a guard on that switch | So the outlet switch can't cut power to a smart bulb |
@@ -187,7 +213,10 @@ prices. Sound system listed separately (staged, low priority, not in the total).
 | 4 | 1 | Philips Hue Tap Dial switch (Zigbee) | By the couch: dial = volume, 4 buttons = scenes / pause / all off | $50 |
 | 5 | 1 | Air-mouse remote with USB receiver (WeChip/Rii) | Anyone can run Playhub and Stremio | $20 |
 | **Lighting** |||||
-| 6 | 1 | ESP32 WLED controller + addressable strip for the back of the TV | Picture-synced light (HyperHDR on the PC), music-reactive later | $50 |
+| 6 | 1 | ESP32 WLED controller + 5 m addressable strip (60/m, ~3.5 m behind the TV) + shelf strips + LEDs for Doom's eyes | Picture-synced light, shelf glow, Doom's eyes | $65 |
+| 6a | 1 | SMLIGHT SLWF-03 + Pimoroni 5 m flexible LED wire | Infinity Gauntlet stones, one segment each | ~$45 (to confirm) |
+| 6b | 1 | 45 W+ USB-C PD charger + right-angle USB-C cable + Zigbee energy-monitoring plug | Steam Frame charging: announce full, cut at full | $50 |
+| 6c | 1 | Aqara vibration sensor | Under Doom's base: Frame lifted = offer VR mode | $20 |
 | 7 | 2 | Floor lamps: one by the couch (in the switched outlet), one corner uplight | Evening light for the living area | $90 |
 | 8 | 4 | Philips Hue White and Color Ambiance bulbs | 2 floor lamps + dining fixture (check how many bulbs it takes) | $140 |
 | 9 | 2 | Lutron Aurora | Dining-light switch and the switched-outlet switch: always powered, dimmable | $80 |
@@ -202,9 +231,9 @@ prices. Sound system listed separately (staged, low priority, not in the total).
 | 16 | 1 | IKEA STARKVIND purifier (Zigbee) | Living/dining air (a second one goes by the litter box) | $230 |
 | **Cat** (the feeder and fountain are in the kitchen list: the station is by the kitchen bin) |||||
 | 17 | 1 | Indoor camera with local RTSP (Reolink E1 Pro), optional | Check on the cat from any device; covers the patio door too | $50 |
-| | | | **Total** | **~$1,195** |
+| | | | **Total** | **~$1,325** |
 
-**Budget version (~$935):** Innr bulbs, light-switch guards instead of the
+**Budget version (~$1,065):** Innr bulbs, light-switch guards instead of the
 Auroras, Apollo AIR-1 swapped for an IKEA VINDSTYRKA, no vibration sensor or
 camera.
 

@@ -90,16 +90,45 @@ automation:
         target: {entity_id: weather.forecast_home}
         data: {type: daily}
         response_variable: wx
+      - action: calendar.get_events            # Bills: used in the brief only
+        target:
+          entity_id: "{{ states('input_text.hub_bills_calendar') }}"
+        data:
+          duration: {hours: 72}
+        response_variable: bills_raw
+        continue_on_error: true
+      - variables:
+          bills: >
+            {{ (bills_raw or {}).get(states('input_text.hub_bills_calendar'), {}).get('events', [])
+               | map(attribute='summary') | list }}
+          have_sensors: >
+            {{ states.binary_sensor
+               | selectattr('attributes.device_class', 'in', ['door', 'window', 'garage_door', 'opening'])
+               | list | count > 0 or states.lock | list | count > 0 }}
+          overnight:
+            backup: >
+              {{ states('input_text.last_backup_info') }}, last success
+              {{ states('input_datetime.last_backup_ok') }}
+            power_cuts: "{{ states('counter.power_cuts_overnight') }}"
+            open_or_unlocked: >
+              {{ (state_attr('sensor.open_doors_and_windows', 'names') or [])
+                 + (state_attr('sensor.unlocked_locks', 'names') or [])
+                 if have_sensors else 'not reported: no door, window or lock sensors yet' }}
       - action: conversation.process
         data:
           agent_id: "{{ states('input_text.hub_writer_agent') }}"
           text: >
-            Write my morning brief (I keep late hours, so this may be midday): at most 5 short
-            lines, plain text, no greeting fluff. Cover today's events with
-            times, the weather (high/low, rain), and one practical note (e.g.
-            leave early, bring an umbrella). If the calendar is empty say so.
-            Calendar: {{ agenda | tojson }}
+            Write my morning brief (I keep late hours, so this may be midday): at most 6 short
+            lines, plain text, no greeting fluff. Cover, in order: the weather
+            (high/low, rain); today's events from my calendar with times (say
+            if it's empty); bills due in the next 3 days, only if there are
+            any; and a one-line overnight report (the backup, any power cuts,
+            anything open or unlocked), saying "all quiet" if nothing needs
+            attention. End with one practical note if there is one.
             Weather: {{ wx['weather.forecast_home'].forecast[:1] | tojson }}
+            Calendar: {{ agenda | tojson }}
+            Bills due within 3 days: {{ bills | tojson }}
+            Overnight: {{ overnight | tojson }}
         response_variable: brief
       - action: script.jarvis_speak
         data:

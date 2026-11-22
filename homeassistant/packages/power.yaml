@@ -1,0 +1,62 @@
+# Power-cut detection. The V3 server stays on a wall outlet (not the UPS), so
+# its charger going offline means the mains is down; the V3's own battery
+# keeps it running, and the UPS keeps the gateway, coordinator and switch up.
+# /sys is visible inside the Home Assistant container.
+
+command_line:
+  - binary_sensor:
+      name: Mains power
+      unique_id: mains_power
+      command: "cat /sys/class/power_supply/ACAD/online"
+      payload_on: "1"
+      payload_off: "0"
+      device_class: power
+      scan_interval: 30
+
+counter:
+  power_cuts_overnight:
+    name: Power cuts overnight
+    icon: mdi:power-plug-off
+
+automation:
+  - id: power_cut_started
+    alias: "Power: mains lost"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.mains_power
+        from: "on"
+        to: "off"
+        for: "00:00:30"
+    actions:
+      - action: counter.increment
+        target: {entity_id: counter.power_cuts_overnight}
+      - action: notify.household
+        data:
+          title: Power cut
+          message: "Mains power lost at {{ now().strftime('%-I:%M %p') }}. The server is on battery."
+          data:
+            push: {interruption-level: time-sensitive}
+            priority: high
+
+  - id: power_cut_ended
+    alias: "Power: mains restored"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.mains_power
+        from: "off"
+        to: "on"
+    actions:
+      - action: notify.household
+        data:
+          title: Power restored
+          message: "Mains power back at {{ now().strftime('%-I:%M %p') }}."
+
+  # The overnight count starts fresh at goodnight.
+  - id: power_cut_counter_reset
+    alias: "Power: reset overnight count at goodnight"
+    triggers:
+      - trigger: event
+        event_type: aincrad_goodnight
+    actions:
+      - action: counter.reset
+        target: {entity_id: counter.power_cuts_overnight}

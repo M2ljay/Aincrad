@@ -104,7 +104,7 @@ into something Jarvis controls: open, closed or anywhere between.
 | 1. Core | Coordinator (SLZB-MR1), Ethernet adapter, living-room speaker | $140 |
 | 2. Safety | 4 leak sensors, door + patio contacts, fridge contact | $100 |
 | 3. Living / kitchen | FP2, bulbs, plugs, light strip, IR blaster, sensors, air quality | $300 |
-| 4. Bedroom | Full plan in rooms/bedroom.md (lighting, window, Midea AC, purifier, CO2) | ~$1,480 (budget ~$1,270) |
+| 4. Bedroom | Full plan in rooms/bedroom.md (lighting, window, doorway fan, purifier, CO2) | ~$1,175 (budget ~$965) |
 | 5. Bath / laundry | See rooms/bathroom.md | ~$650 |
 | 6. Extras | Living-room blind motors, robot vacuum | $350-600 |
 

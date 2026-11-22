@@ -160,19 +160,36 @@ automation:
       - action: light.turn_off
         target: {entity_id: light.under_bed_strip}           # EDIT
 
-  # Walk-in closet: light on when you step in, off after.
+  # Walk-in closet (Spider-Man themed): on entry a brief red/blue flash, then
+  # normal white light; during sleep mode just a dim warm white, no flash.
   - id: bedroom_closet_light
     alias: "Bedroom: closet light on motion"
-    mode: restart
+    mode: single
     triggers:
       - trigger: state
         entity_id: binary_sensor.closet_motion_occupancy     # EDIT
         to: "on"
     actions:
-      - action: light.turn_on
-        target: {entity_id: light.closet}                    # EDIT
-        data:
-          brightness_pct: "{{ 20 if is_state('input_boolean.sleep_mode', 'on') else 100 }}"
+      - if:
+          - condition: state
+            entity_id: input_boolean.sleep_mode
+            state: "on"
+        then:
+          - action: light.turn_on
+            target: {entity_id: light.closet}                # EDIT
+            data: {brightness_pct: 20, color_temp_kelvin: 2700}
+        else:
+          - action: light.turn_on
+            target: {entity_id: light.closet}                # EDIT
+            data: {brightness_pct: 100, rgb_color: [226, 35, 26]}    # Spider-Man red
+          - delay: "00:00:00.6"
+          - action: light.turn_on
+            target: {entity_id: light.closet}                # EDIT
+            data: {brightness_pct: 100, rgb_color: [21, 101, 192]}   # Spider-Man blue
+          - delay: "00:00:00.6"
+          - action: light.turn_on
+            target: {entity_id: light.closet}                # EDIT
+            data: {brightness_pct: 100, color_temp_kelvin: 4000, transition: 0.5}
       - wait_for_trigger:
           - trigger: state
             entity_id: binary_sensor.closet_motion_occupancy   # EDIT
@@ -210,9 +227,9 @@ automation:
       - action: "light.turn_{{ 'on' if trigger.to_state.state == 'on' else 'off' }}"
         target: {entity_id: light.desk_bias}                 # EDIT
 
-  # Cooling: the apartment runs warm, so the bedroom is pre-cooled before bed.
-  # Works with a bedroom AC (climate entity in the Bedroom area) or, until one
-  # is bought, the fan on a smart plug.
+  # Cooling: the apartment runs warm and the bedroom has no AC of its own (the
+  # window is off-limits). A floor fan in the bedroom doorway, on a Zigbee
+  # plug, carries the living-room AC's cool air in. No automated heating.
   - id: bedroom_precool
     alias: "Bedroom: pre-cool before bed"
     triggers:
@@ -225,21 +242,21 @@ automation:
           {{ states('sensor.bedroom_air_temperature') | float(0)
              > states('input_number.bedroom_sleep_temp') | float(70) }}
     actions:
-      - action: climate.set_hvac_mode
-        target: {area_id: bedroom}
+      - action: climate.set_hvac_mode                  # the living-room AC (IR)
+        target: {area_id: living_room}
         data: {hvac_mode: cool}
         continue_on_error: true
       - action: climate.set_temperature
-        target: {area_id: bedroom}
+        target: {area_id: living_room}
         data:
           temperature: "{{ states('input_number.bedroom_sleep_temp') | float(70) }}"
         continue_on_error: true
       - action: switch.turn_on
-        target: {entity_id: switch.bedroom_fan}               # EDIT (smart plug)
+        target: {entity_id: switch.bedroom_fan}               # EDIT: doorway fan's Zigbee plug
         continue_on_error: true
 
   - id: bedroom_cooling_after_wake
-    alias: "Bedroom: ease off cooling after waking"
+    alias: "Bedroom: doorway fan off after waking"
     triggers:
       - trigger: state
         entity_id: input_boolean.sleep_mode
@@ -247,12 +264,9 @@ automation:
         for: "00:30:00"
     conditions:
       - condition: state
-        entity_id: binary_sensor.bedroom_presence             # EDIT: FP1E
+        entity_id: binary_sensor.bedroom_presence             # EDIT: FP2 bedroom zone
         state: "off"
-    actions:
-      - action: climate.turn_off
-        target: {area_id: bedroom}
-        continue_on_error: true
+    actions:                       # the living-room AC is left as it is
       - action: switch.turn_off
         target: {entity_id: switch.bedroom_fan}               # EDIT
         continue_on_error: true
