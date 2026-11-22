@@ -11,7 +11,16 @@ script:
       - variables:
           open_now: "{{ state_attr('sensor.open_doors_and_windows', 'names') | reject('search', '(?i)front door|entry') | list }}"
           unlocked: "{{ state_attr('sensor.unlocked_locks', 'names') }}"
-      - if: "{{ open_now | count > 0 or unlocked | count > 0 }}"
+          have_sensors: >
+            {{ states.binary_sensor
+               | selectattr('attributes.device_class', 'in', ['door', 'window', 'garage_door', 'opening'])
+               | list | count > 0 }}
+      - if: "{{ not have_sensors }}"
+        then:
+          - action: script.jarvis_speak
+            data:
+              message: "I can't check the doors and windows yet: no sensors are installed. Lights off in a moment."
+      - if: "{{ have_sensors and (open_now | count > 0 or unlocked | count > 0) }}"
         then:
           - action: script.jarvis_speak
             data:
@@ -19,7 +28,8 @@ script:
                 Before you go: {{ (open_now + unlocked) | join(', ') }}
                 {{ 'is' if (open_now + unlocked) | count == 1 else 'are' }} still
                 {{ 'open' if unlocked | count == 0 else 'open or unlocked' }}.
-        else:
+      - if: "{{ have_sensors and open_now | count == 0 and unlocked | count == 0 }}"
+        then:
           - action: script.jarvis_speak
             data:
               message: "All secure. Lights off in a moment."

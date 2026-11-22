@@ -31,7 +31,13 @@ cp .env.example .env                       # fill in TZ, MQTT password, coordina
 cp homeassistant/secrets.yaml.example homeassistant/secrets.yaml
 docker compose run --rm mosquitto mosquitto_passwd -c -b /mosquitto/config/passwd "$MQTT_USER" "$MQTT_PASSWORD"
 #   (or replace the two variables with the values from .env)
-docker compose up -d
+sudo chown -R 1883:1883 mosquitto/          # Mosquitto runs as uid 1883 and must own its files
+
+# Until the SLZB-MR1 arrives, start only the services that don't need it
+# (Zigbee2MQTT would fail without a coordinator):
+docker compose up -d homeassistant mosquitto matter-server
+docker compose up -d whisper piper          # local voice (naming them enables their profile)
+# Once the coordinator is set up: docker compose up -d
 ```
 
 1. Open `http://<box-ip>:8123` and create your Home Assistant account.
@@ -52,10 +58,12 @@ docker compose up -d
 2. Settings > Devices & services > Add > **Anthropic**, paste the key.
 3. Add two agents (conversation subentries):
    - **Jarvis**: model `claude-haiku-5-5` (fast replies, about 0.2¢ per
-     command), "Control Home Assistant" ON, instructions from
+     command), effort Low, web search on, web fetch and code execution off,
+     "Control Home Assistant" ON, instructions from
      `assistant/home-agent-prompt.md`.
-   - **Jarvis (writer)**: model `claude-opus-5-5` (better writing; runs only a
-     few times a day), control OFF, instructions from
+   - **Jarvis (writer)** (`conversation.jarvis_writer`): model
+     `claude-opus-5-5` (better writing; runs only a few times a day), effort
+     Low, no tools, control OFF, instructions from
      `assistant/writer-agent-prompt.md`. Put its entity ID in the
      "Claude writer agent" helper.
 4. Settings > Voice assistants > Add assistant named **Jarvis**:
@@ -81,7 +89,7 @@ docker compose up -d
    memory; you can read and edit it in the To-do panel).
 3. Edit `packages/jarvis.yaml`: your person entities in "welcome home", your
    calendar in "heads-up", and set the fallback quiet hours + how you want to be addressed
-   in Settings > Helpers.
+   in the package YAML (see "Helpers" under Day-to-day).
 4. Expose `jarvis_speak`, `jarvis_remember`, `jarvis_recall` to the assistant.
 
 ## Phase 3: your devices (10 min each)
@@ -131,7 +139,11 @@ The Frame runs SteamOS, so it uses the browser rather than phone apps:
 ## Phase 4: calendar (15 min)
 
 1. Settings > Devices & services > Add > **Google Calendar** (it walks you
-   through creating Google OAuth credentials).
+   through creating Google OAuth credentials). When creating the OAuth client
+   in Google Cloud, choose **Web application** and add
+   `https://my.home-assistant.io/redirect/oauth` as an authorized redirect
+   URI; the sign-in fails without it. Jarvis uses only the calendar
+   "Remember" (`calendar.remember`).
 2. Find your calendar's entity ID (e.g. `calendar.yourname_gmail_com`) and put
    it in the **Main calendar entity** helper and in `hub_event_reminder` in
    `packages/routines.yaml`.
@@ -161,8 +173,13 @@ debug automations by talking to you.
 
 ## Day-to-day
 
+- **Helpers** (times, temperatures, names, how Jarvis addresses people): set
+  their values in the package YAML files under `homeassistant/packages/`, then
+  Developer tools > YAML > reload. Their `initial:` values override UI changes
+  at every restart, so a change made only in Settings > Helpers won't last.
+  (On/off toggles like guest mode can be flipped in the UI for the moment.)
 - The day follows **sleep mode**: "Goodnight" turns it on, "Good morning" turns it off
-  and brings the morning brief. Quiet hours follow it too (fallback window in Helpers).
+  and brings the morning brief. Quiet hours follow it too (fallback window in `jarvis.yaml`).
 - Guest mode / vacation mode: toggles in Helpers, pause the presence and brief
   automations.
 - After editing YAML: Developer tools > YAML > check configuration, then reload.

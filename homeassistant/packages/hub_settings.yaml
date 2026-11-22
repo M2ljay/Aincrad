@@ -4,22 +4,23 @@
 #    Settings > Devices > Mobile App for the notify action names
 #    (notify.mobile_app_<phone_name>) and put them below.
 # 2. Calendar and Claude agent entity IDs are set in the input_text helpers
-#    below; change them in the UI (Settings > Helpers) without editing YAML.
+#    below. Change helper values here in YAML, then reload: initial: values
+#    override changes made in the UI at every restart.
 
 notify:
   - platform: group
     name: household            # -> notify.household, used by every routine
     services:
-      - action: mobile_app_galaxy_z_fold8   # EDIT: Galaxy Z Fold 8 (name as shown in the app)
-      - action: mobile_app_iphone_air       # EDIT: iPhone Air
+      - action: mobile_app_eternal_fold_8      # Galaxy Z Fold 8
+      - action: mobile_app_eternal_iphone_air  # iPhone Air
 
 input_text:
   hub_calendar:
     name: Main calendar entity
-    initial: calendar.personal                 # EDIT to your Google Calendar entity
+    initial: calendar.remember                 # the Google calendar "Remember" (the only one Jarvis uses)
   hub_writer_agent:
     name: Claude writer agent
-    initial: conversation.claude_writer        # EDIT: the agent WITHOUT home control
+    initial: conversation.jarvis_writer        # the agent WITHOUT home control
 
 input_boolean:
   guest_mode:

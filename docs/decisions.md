@@ -5,6 +5,14 @@ made that someone (or a future Claude session) might otherwise undo.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-22 | V3 battery capped at 80% in the BIOS | Linux has no charge threshold for this device. Check it again after any BIOS update or reset to defaults. |
+| 2026-11-22 | Power-cut detection from the V3's charger (`/sys/class/power_supply/ACAD/online`); the V3 stays on a wall outlet, not the UPS | The charger going offline is the power-cut signal; on the UPS it would never drop. The V3's own battery carries it through outages. |
+| 2026-11-22 | Server pulls the repo with a read-only deploy key (`~/.ssh/aincrad_deploy`) | The server can fetch updates but never push. |
+| 2026-11-22 | Jarvis agent: Haiku 5.5, effort Low, web search on, web fetch and code execution off. Writer: Opus 5.5, effort Low, no tools | Fast, cheap voice replies with live answers; the writer only composes from data it's given. |
+| 2026-11-22 | Jarvis uses only the Google calendar "Remember" (`calendar.remember`) | User's choice. |
+| 2026-11-22 | Proton Drive CLI 0.9.0 with a headless keyring; password in `/etc/aincrad-keyring-pass` (root, 600); uploads to `/my-files/Backups/serverv3` | Lets the nightly backup upload from a systemd timer with no desktop session. |
+| 2026-11-22 | Home Assistant reverse-proxy trust set in the UI (Settings > System > Network), not YAML | The YAML `http:` proxy options are deprecated since 2026.8. |
+| 2026-11-22 | Helper values are set in package YAML, not the UI | `initial:` overrides UI changes at every restart. |
 | 2026-11-21 | Self-cleaning litter box: Litter-Robot 4 | Best Home Assistant integration of any self-cleaning box (visits, drawer, faults, cat weight). Cloud exception: no self-cleaning box is local, and it keeps working offline. |
 | 2026-11-21 | Buying order: comfort and entertainment first; cat and safety phases last | User's priority. |
 | 2026-11-21 | Litter box in the utility closet (door held ajar, VINDSTYRKA inside, STARKVIND in the hallway) | Quieter than the bathroom (washer/dryer), keeps dust and odour away from the shower; away from the feeding station. Breaker panel kept clear. |

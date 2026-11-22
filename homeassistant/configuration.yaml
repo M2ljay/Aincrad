@@ -10,13 +10,9 @@ automation: !include automations.yaml   # automations made in the UI
 script: !include scripts.yaml           # scripts made in the UI
 scene: !include scenes.yaml
 
-# Tailscale Serve puts HTTPS in front of Home Assistant (see docs/server.md).
-# HTTPS is what lets browsers, e.g. on the Steam Frame, use the microphone.
-http:
-  use_x_forwarded_for: true
-  trusted_proxies:
-    - 127.0.0.1
-    - ::1
+# Reverse proxy (Tailscale Serve, see docs/server.md): trusted proxies are set
+# in the UI under Settings > System > Network, not here (the YAML http: proxy
+# options are deprecated since 2026.8).
 
 recorder:
   purge_keep_days: 14

@@ -28,9 +28,10 @@ clarity, and keep it out of committed files, commit messages and docs.
 
 ## Claude models
 
-Voice/home agent: `claude-haiku-5-5`. Writer agent (morning brief, welcome
-home): `claude-opus-5-5`. Chosen by the user for speed and cost; don't change
-without asking.
+Voice/home agent: `claude-haiku-5-5`, effort Low, web search on, web fetch and
+code off. Writer agent (`conversation.jarvis_writer`; morning brief, welcome
+home): `claude-opus-5-5`, effort Low, no tools. Chosen by the user for speed
+and cost; don't change without asking.
 
 ## Devices
 

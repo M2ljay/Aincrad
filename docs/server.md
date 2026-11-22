@@ -25,6 +25,8 @@ All commands over SSH on the server.
    git clone https://github.com/M2ljay/Aincrad.git /srv/aincrad
    ```
    Then continue with Phase 1 in setup.md from inside `/srv/aincrad`.
+   The server pulls updates with a read-only GitHub deploy key
+   (`~/.ssh/aincrad_deploy`), so it can fetch but never push.
 
 ## Wi-Fi only: what it means
 

@@ -9,17 +9,14 @@ ROMM_DB_CONTAINER=romm-db
 
 # The account that is logged in to the Proton Drive CLI (the session is per user).
 UPLOAD_USER=joyboy
-REMOTE_DIR=/Backups/serverv3
+REMOTE_DIR=/my-files/Backups/serverv3
 
 # --- Off-site upload --------------------------------------------------------
-# Left commented until the Proton Drive CLI is installed and its exact commands
-# are confirmed on the server (run `proton-drive --help` and send it to Claude).
+# Proton Drive CLI 0.9.0 with a headless keyring; the keyring password is in
+# /etc/aincrad-keyring-pass (root, mode 600). The working upload() lives in
+# /etc/aincrad-backup.conf on serverv3.
+# PENDING: copy that working upload() here so the repo matches the server.
 # The script calls upload "<archive path>" and treats a non-zero exit as failure.
-#
-# upload() {
-#   chown "$UPLOAD_USER" "$1"
-#   runuser -u "$UPLOAD_USER" -- proton-drive <UPLOAD COMMAND> "$1" "$REMOTE_DIR"
-# }
 #
 # Optional: delete remote copies older than 30 days.
 # prune_remote() { ... }

@@ -78,7 +78,7 @@ automation:
       - trigger: template
         value_template: >
           {% set ns = namespace(times=[], hit=false) %}
-          {% set phone = states('sensor.galaxy_z_fold8_next_alarm') %}   {# EDIT #}
+          {% set phone = states('sensor.eternal_fold_8_next_alarm') %}   {# EDIT if the sensor is named differently #}
           {% if phone not in ['unknown', 'unavailable', 'none', ''] %}
             {% set ns.times = ns.times + [as_datetime(phone)] %}
           {% endif %}
@@ -221,7 +221,8 @@ automation:
     conditions:
       - condition: template
         value_template: >
-          {{ states('sensor.bedroom_air_temperature') | float(0)    {# EDIT: VINDSTYRKA #}
+          {# EDIT: the bedroom air-quality sensor's temperature #}
+          {{ states('sensor.bedroom_air_temperature') | float(0)
              > states('input_number.bedroom_sleep_temp') | float(70) }}
     actions:
       - action: climate.set_hvac_mode

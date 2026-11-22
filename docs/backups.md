@@ -31,13 +31,15 @@ end-to-end encrypted; local copies are root-only (mode 600).
    journalctl -u aincrad-backup -n 30               # should end with "done"
    ```
    At this point backups run nightly but stay on the server.
-3. Off-site copy to Proton Drive:
-   - Install Proton's official Proton Drive CLI for Linux from Proton's
-     website, as your normal user (not root), and log in once.
-   - Run `proton-drive --help` and send the output to Claude, who will fill in
-     the `upload()` and `prune_remote()` lines in `/etc/aincrad-backup.conf`.
-     (The CLI is new and still 0.x, so its commands are confirmed on the
-     server rather than guessed.)
+3. Off-site copy to Proton Drive (set up on serverv3):
+   - Proton Drive CLI 0.9.0, with a **headless keyring** so it can run from a
+     timer with no desktop session. The keyring password is stored in
+     `/etc/aincrad-keyring-pass` (owned by root, mode 600).
+   - Uploads go to `/my-files/Backups/serverv3` in Proton Drive.
+   - The working `upload()` is in `/etc/aincrad-backup.conf`.
+   - PENDING: the step-by-step keyring setup, to be written up here from what
+     was done on the server.
+   - Remote pruning isn't set up yet (about 2 GB a year; see the backlog).
 
 ## Restore
 

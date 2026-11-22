@@ -61,9 +61,19 @@ script:
       "did I leave anything open?" or a general status check.
     sequence:
       - variables:
+          opening_sensors: >
+            {{ states.binary_sensor
+               | selectattr('attributes.device_class', 'in', ['door', 'window', 'garage_door', 'opening'])
+               | list | count }}
+          lock_count: "{{ states.lock | list | count }}"
+      - variables:
           status:
-            open: "{{ state_attr('sensor.open_doors_and_windows', 'names') }}"
-            unlocked: "{{ state_attr('sensor.unlocked_locks', 'names') }}"
+            open: >
+              {{ state_attr('sensor.open_doors_and_windows', 'names') if opening_sensors | int > 0
+                 else 'unknown: no door or window sensors are installed yet' }}
+            unlocked: >
+              {{ state_attr('sensor.unlocked_locks', 'names') if lock_count | int > 0
+                 else 'unknown: no smart locks are installed' }}
             lights_on: "{{ states('sensor.lights_on') }}"
             home: "{{ states.person | selectattr('state', 'eq', 'home') | map(attribute='name') | list }}"
             away: "{{ states.person | rejectattr('state', 'eq', 'home') | map(attribute='name') | list }}"

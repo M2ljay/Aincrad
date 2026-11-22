@@ -41,7 +41,7 @@ instead, two layers that open and close on their own:
 |---|---|
 | Goodnight | Curtain closes, blinds tilt shut: properly dark |
 | Alarm before 11am | Wake-up light: lamps fade up over 20 minutes; window stays covered |
-| 11am (adjustable in Helpers) | Curtain and blinds open: part-way, then fully ten minutes later, even if someone's still asleep |
+| 11am (adjustable: `bedroom_daylight_time` in `bedroom.yaml`) | Curtain and blinds open: part-way, then fully ten minutes later, even if someone's still asleep |
 | "Good morning" after 11am | Everything opens straight away |
 | "Jarvis, open the blinds" | Always works, whatever the time |
 

@@ -113,7 +113,8 @@ automation:
     triggers:
       - trigger: template
         value_template: >
-          {{ states('sensor.range_side_temperature') | float(0)      {# EDIT #}
+          {# EDIT: the temperature sensor beside the range #}
+          {{ states('sensor.range_side_temperature') | float(0)
              > states('sensor.indoor_temperature') | float(70) + 15 }}
         for: "00:20:00"
     conditions:
