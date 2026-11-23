@@ -5,6 +5,9 @@ made that someone (or a future Claude session) might otherwise undo.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-23 | SAO naming in the UI: home = "Mark I" / "Town of Beginnings"; server = "CARDINAL"; VR session scene = "Link start" (ends with "LOG OUT") | Household theme for the HUD and scenes. |
+| 2026-11-23 | Angel has a cat allergy (planning constraint): the bedroom door stays closed with a fan in the bedroom; washable rugs; HEPA filtration where useful | Keeps the bedroom as low-allergen as possible. |
+| 2026-11-23 | Interior door sensors (bedroom, bathroom, fridge) carry the Home Assistant label "interior" and are excluded from security alerts, "left open" checks and status reports | A closed bedroom door with a contact sensor would otherwise raise the asleep/away alarm on every night-time trip. |
 | 2026-11-23 | Feature walls: dusty violet (not pink-leaning mauve, not grey-mauve) on the dining-facing side of the TV partition and the kitchen-doorway wall; black-and-white checker (peel-and-stick) on the back wall of the dining area. All other walls stay white (current colour); the TV face stays white | Living-room palette. Lease check before painting. |
 | 2026-11-23 | The dining area by the patio door becomes Angel's office / chill / crafting / content space. Meals move to a counter-height table with 2-3 stools in the transition between living and dining | Angel's space. |
 | 2026-11-23 | A Japanese-style folding screen marks the start of Angel's office (freestanding, cat-proof panels) | Divides without fixing anything to the walls. |

@@ -6,7 +6,8 @@ gateway on the TV stand (the server will sit beside it). Frigidaire
 through-the-wall AC. Two sets of floor-length vertical blinds with bead chains:
 the large side window and the patio door. A flush ceiling light over the
 dining area (which becomes Angel's office: see `angel-office.md`); the switch
-by the TV controls a wall outlet. A cat is coming soon.
+by the TV controls a wall outlet. A cat is coming soon: **a grey cat**, which is why the rug colours were chosen with
+fur visibility in mind.
 
 **Status:** planned. Sound system: open system, staged, low priority (no
 budget set yet). Litter box: utility closet (see entry.md).
@@ -31,6 +32,12 @@ The dining light's switch is on the wall opposite the windows, right of the TV.
   (Medium Lavender, Dark Purple, White). Prefer flat tiles: flush, nothing to
   trap dust or cat hair. Optional One Piece easter egg. Source through LEGO
   Pick a Brick or BrickLink.
+
+## One Piece theme
+
+Devil Fruit bean bags (purple confirmed); custom wanted posters of Vonn and
+Angel (on the purple wall, see `angel-office.md`); an optional One Piece
+easter egg in the coffee table's LEGO bed.
 
 ## Rug
 
@@ -207,9 +214,9 @@ can be reached from outside and passers-by can see in after dark.
 | Optional indoor camera with local RTSP (e.g. Reolink) | Check on the cat from any device; never pointed outside your own space |
 | Presence sensors mounted high; motion-based night lights dim | So the cat doesn't trigger "someone's home" or bright lights |
 
-Robot vacuum: the new Mayfield rug is low-pile (~0.39"), so the robot can
-clean it; schedule a daily pass over the rug while you're out (the beige
-shows grey cat fur a little more).
+Robot vacuum constraints: rugs low pile, no loop pile, total height with the
+pad under ~2 cm; a daily pass over the rug while you're out. The new Mayfield
+rug (~0.39") qualifies. Dock location to be decided.
 
 ## Sound system (decision pending)
 

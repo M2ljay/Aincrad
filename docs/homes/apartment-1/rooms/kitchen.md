@@ -117,7 +117,7 @@ of the counter makes it reliable.
 | 4 | 1 | ESP32 WLED controller + strips + aluminium channels | Under both upper-cabinet runs | $60 |
 | 5 | 1 | Switch guard + Philips Hue Smart Button | Hidden switch stays on; button at the entrance | $33 |
 | 6 | 2 | Aqara water leak sensors | Under sink, beside dishwasher | $36 |
-| 7 | 1 | Aqara door/window sensor | Fridge door | $15 |
+| 7 | 1 | Aqara door/window sensor | Fridge door; label it `interior` | $15 |
 | 8 | 1 | Zigbee temperature sensor with external probe | Freezer | $20 |
 | 9 | 1 | Zigbee temperature sensor (Aqara / Third Reality) | Beside the range (heat watch) | $15 |
 | 10 | 1 | Zigbee smoke alarm (Heiman / Frient) | Smoke to phones, lights, AC off | $45 |

@@ -1,5 +1,6 @@
 # Ground-floor home: doors and windows are watched while everyone is asleep or
-# out. If someone without the app is staying (e.g. Angel, if she doesn't use
+# out. Interior door sensors (bedroom, bathroom, fridge) must carry the label
+# "interior" so moving between rooms at night never raises an alarm. If someone without the app is staying (e.g. Angel, if she doesn't use
 # it), turn on Guest mode so their comings and goings don't raise alerts. Contact sensors only (a cat can't open a door or window, so no false
 # alarms from pets). Works with every contact sensor whose device class is
 # door, window or opening: nothing to edit.
@@ -28,7 +29,8 @@ automation:
              and e.new_state is not none and e.old_state is not none
              and e.new_state.attributes.get('device_class') in ['door', 'window', 'opening']
              and e.old_state.state == 'off' and e.new_state.state == 'on'
-             and 'fridge' not in e.entity_id }}
+             and 'fridge' not in e.entity_id
+             and e.entity_id not in label_entities('interior') }}
       - condition: state
         entity_id: binary_sensor.house_secured_mode
         state: "on"

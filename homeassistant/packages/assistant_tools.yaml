@@ -4,17 +4,21 @@
 
 template:
   - sensor:
+      # Outside doors and windows only: contact sensors on interior doors
+      # (bedroom, bathroom, fridge) carry the label "interior" and are left out.
       - name: Open doors and windows
         unique_id: hub_open_openings
         icon: mdi:door-open
         state: >
           {{ states.binary_sensor
              | selectattr('attributes.device_class', 'in', ['door', 'window', 'garage_door', 'opening'])
+             | rejectattr('entity_id', 'in', label_entities('interior'))
              | selectattr('state', 'eq', 'on') | list | count }}
         attributes:
           names: >
             {{ states.binary_sensor
                | selectattr('attributes.device_class', 'in', ['door', 'window', 'garage_door', 'opening'])
+               | rejectattr('entity_id', 'in', label_entities('interior'))
                | selectattr('state', 'eq', 'on') | map(attribute='name') | list }}
       - name: Unlocked locks
         unique_id: hub_unlocked_locks

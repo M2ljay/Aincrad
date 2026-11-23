@@ -10,6 +10,9 @@ it dark. A cat is planned.
 - **Bed** on the left wall; **dresser** on the far wall; **desk** under the
   window on the right wall; the **walk-in closet** door beside the desk.
 - Jacks: two old RJ11 phone jacks (phone only) and one coax jack in the corner.
+- **Door kept closed** (Angel's cat allergy), with the fan inside the bedroom.
+  A contact sensor on the bedroom door, labelled `interior` in Home Assistant
+  so it never sets off the security alerts.
 - **Furniture is temporary.** The current wood bed, dresser and nightstand
   will be replaced, so lights mounted on furniture use removable mounts;
   anything placed on walls or at outlets stays put.
@@ -65,9 +68,11 @@ instead, two layers that open and close on their own:
 ## Cooling
 
 The apartment runs warm all year. The bedroom has no AC of its own: the
-window is off-limits for a unit or hose. Instead, a **floor fan in the
-bedroom doorway**, on a Zigbee smart plug, carries the living-room AC's cool
-air in. No automated heating (the building heats; see the apartment plan).
+window is off-limits for a unit or hose. The original plan was a **floor fan
+in the bedroom doorway**, on a Zigbee smart plug, carrying the living-room
+AC's cool air in. **Open issue:** the door now stays closed (Angel's cat
+allergy) with the fan inside the room, so the living-room AC's air no longer
+reaches it; how to cool the bedroom is an open question in the backlog. No automated heating (the building heats; see the apartment plan).
 
 - Choose a fan with a mechanical (or memory) switch, so it starts whenever its
   plug turns on.
@@ -192,7 +197,8 @@ Twitch setup, with a clear chair mat on top if the chair has castors.
 
 - Window recess depth: curtain rod inside the recess, or brackets above?
 - The closet dome's bulb base.
-- Which way the bedroom door opens (where the doorway fan can stand).
+- Cooling with the door closed: the living-room AC's air no longer reaches
+  the bedroom (see the backlog).
 - Does Angel use the bedroom TV? (It's being replaced by the swivelling desk OLED.)
 - Is there a coax jack near the living-room TV stand (for MoCA)?
 
@@ -242,10 +248,11 @@ local: Zigbee, Matter, or Wi-Fi with a local Home Assistant integration.
 | 16 | 1 | **Apollo AIR-1** air-quality sensor (ESPHome) *(was VINDSTYRKA)* | Adds **CO2**: two people asleep with the door shut can push it high enough to affect sleep; Jarvis suggests airing the room. Also PM2.5, VOC, NOx, temperature, humidity, pressure | $100 |
 | 17 | 1 | IKEA STARKVIND purifier (Zigbee) | HEPA + carbon, auto mode follows PM2.5 | $230 |
 | **Power and PC** |||||
+| 18 | 1 | Aqara door/window sensor | Bedroom door (kept closed for the cat allergy); labelled `interior` | $15 |
 | 19 | 1 | Third Reality Zigbee smart plug (energy monitoring) | Desk power: shows when the desk setup is in use; strengthens the Zigbee mesh | $15 |
 | 20 | - | HASS.Agent (Windows, on the Flow Z13) | PC status, sleep at goodnight, desk scene when the FP2 sees you at the desk | $0 |
 | 21 | - | LG webOS integration (built in) | Controls the desk OLED, as with the C9 | $0 |
-| | | | **Total** (with the Cube and desk-lamp bulb) | **~$1,190** |
+| | | | **Total** (with the Cube and desk-lamp bulb) | **~$1,205** |
 
 **Changed from the first list, and why:** FP2 for zones and Apple Home; colour
 bulbs and WLED for a tech-lover's lighting (screen sync, effects) with fewer
@@ -256,7 +263,7 @@ AIR-1 for CO2, which matters most in a bedroom; Cube as a tactile control.
 best choice and work from every OS through Home Assistant. Nothing here needs
 Thread yet; when a Thread-only device is worth having, the MR1 is ready.
 
-**Budget version (~$950):** FP1E instead of FP2, white-ambiance bulbs,
+**Budget version (~$965):** FP1E instead of FP2, white-ambiance bulbs,
 VINDSTYRKA instead of AIR-1, no Cube, no desk-lamp bulb (the closet keeps its
 accent strip).
 
@@ -273,5 +280,5 @@ air and climate; Cube and WLED whenever it's fun.
 | Window (curtain + motor, blind motor) | $160 |
 | Air (doorway fan + plug, AIR-1, purifier) | $380 |
 | Voice, presence, motion, buttons, Cube | $249 |
-| Smart plug | $15 |
-| **Total** | **~$1,190** (budget version ~$950) |
+| Smart plug, bedroom door sensor | $30 |
+| **Total** | **~$1,205** (budget version ~$965) |

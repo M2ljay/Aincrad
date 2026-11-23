@@ -2,6 +2,12 @@
 
 Everything planned, room by room. Detailed plans in `rooms/`.
 
+## Dashboard
+
+The Jarvis HUD mockup (boards for the kitchen tablet, phone and Steam Frame)
+is described in `docs/dashboard.md`; next step is building the Home Assistant
+theme and cards.
+
 ## Totals
 
 | Area | Full | Budget | Plan |

@@ -40,7 +40,7 @@ Open questions and ideas not yet decided. Move items into a plan (and
 | Gaming PC: wired Ethernet port, wake-on-LAN support | "Gaming time", "bedroom gaming" |
 | Bedroom: window recess depth (curtain rod inside, or brackets above)? | Blackout curtain |
 | Bedroom: closet dome's bulb base | Closet bulb |
-| Bedroom: which way the door opens | Doorway fan placement |
+| Bedroom cooling with the door closed: the living-room AC's air no longer reaches the bedroom, so the fan alone circulates warm air. A bedroom AC is ruled out (window off-limits). What should cool it? | Bedroom comfort; `bedroom_precool` still assumes the doorway-fan setup |
 | Does Angel use the bedroom TV? | Replacing it with the swivelling desk OLED |
 | Is there a coax jack near the living-room TV stand? | MoCA, if the streaming test struggles |
 | Should anime (One Piece, Naruto, Hunter x Hunter) join the décor themes? | Themed ideas |
@@ -53,7 +53,7 @@ Open questions and ideas not yet decided. Move items into a plan (and
 
 | Idea | Notes |
 |---|---|
-| **Jarvis HUD dashboard** | Mockup made (canvas "Jarvis HUD Dashboard": kitchen tablet, phone, Steam Frame). Dark navy, arc-reactor blue `#4FD1FF`, amber for attention; fonts Rajdhani / JetBrains Mono / Inter. Header "AINCRAD · MARK I"; systems strip: server, backup, power, internet. Next: build the Home Assistant theme and cards. |
+| **Jarvis HUD dashboard** | Mockup done; details in `docs/dashboard.md`. Next: build the Home Assistant theme and cards. |
 | **On Air mode** (Vonn streaming; was "Live mode") | HASS.Agent detects OBS live: bedroom announcements become silent phone notifications, DND on, the doorbell chime muted in the bedroom, shelf WLED and the headboard strip red as the on-air light; everything reverts when the stream ends |
 | **"Jarvis, bedroom gaming"** | Wake the gaming PC (WoL), living-room TV stays off, bedroom OLED to the right input, glow strip to gaming colours; the PC goes back to sleep afterwards |
 | **Network upgrade** (only if the streaming test struggles) | Ubiquiti UniFi: two Wi-Fi 7 APs (living room + bedroom), controller self-hosted on the V3 in Docker, PoE injector/switch, bedroom AP over MoCA (wireless mesh as fallback). Gateway Wi-Fi off; the BGW320 stays the router. Separate IoT network. APs' 2.4 GHz on channel 1 or 6 (Zigbee is on 25). Cheaper alternative: one standalone Wi-Fi 7 AP in the bedroom on MoCA. |

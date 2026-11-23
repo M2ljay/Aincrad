@@ -66,6 +66,8 @@ Homes are named as suit marks: apartment 1 (`docs/homes/apartment-1/`) is
 - Security actions (locks, garage, alarm) must always go through
   `request_unlock` with phone confirmation. Never expose those entities to the
   voice assistant.
+- Contact sensors on interior doors (bedroom, bathroom, fridge) get the Home
+  Assistant label `interior`; security and "left open" logic must exclude it.
 - Routines target device classes and domains, not brand-specific entity IDs.
   Put anything the user must edit behind an `# EDIT` comment or a helper.
 - Never commit secrets: `.env`, `homeassistant/secrets.yaml`, `mosquitto/config/passwd`.

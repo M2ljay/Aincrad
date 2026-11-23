@@ -99,7 +99,7 @@ air-quality sensor, small purifier) goes wherever the box does.
 | 2 | 1 | Lutron Aurora | Toggle light switch stays on, becomes a dimmer | $40 |
 | 3 | 1 | ESP32 WLED controller + short strip | Toe-kick night light | $35 |
 | 4 | 1 | Aqara Motion Sensor P1 | Occupancy | $25 |
-| 5 | 1 | Aqara door/window sensor | Bathroom door (occupancy, privacy) | $15 |
+| 5 | 1 | Aqara door/window sensor | Bathroom door (occupancy, privacy); label it `interior` | $15 |
 | 6 | 1 | Aqara temperature/humidity sensor | Shower detection, fan control | $20 |
 | 7 | 1 | SwitchBot Bot (+ ESP32 Bluetooth proxy if needed) | Flips the exhaust fan switch | $45 |
 | 8 | 3 | Aqara water leak sensors | Washer, vanity, toilet | $54 |
