@@ -24,6 +24,10 @@ Detailed plan: [rooms/living-room.md](rooms/living-room.md) (~$1,195, sound syst
 - Contact sensor on the patio slider.
 - Vertical blinds: a bead-chain motor on each blind's tilt chain (see Windows).
 
+### Angel's office (the dining area)
+
+Detailed plan: [rooms/angel-office.md](rooms/angel-office.md).
+
 ### Kitchen
 
 Detailed plan: [rooms/kitchen.md](rooms/kitchen.md) (~$920 with the cat station, budget ~$575). Earlier summary:

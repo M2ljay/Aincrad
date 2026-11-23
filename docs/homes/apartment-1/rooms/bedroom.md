@@ -27,7 +27,7 @@ it dark. A cat is planned.
 |---|---|---|
 | Torchiere floor lamp (uplight) + smart bulb | Main room light: bounces off the ceiling, replaces the missing fixture. In the far corner between the bed and the dresser (outlet on that wall) | $60 |
 | Smart bulb for the existing bedside lamp + a second bedside lamp | Reading, wake-up light | $40 |
-| LED strip behind the headboard (removable mounts) | Warm, low ambient light for winding down; red "on air" light in Live mode (backlog) | $30 |
+| LED strip behind the headboard (removable mounts) | Warm, low ambient light for winding down; red light in On Air mode (backlog) | $30 |
 | Short strip under the bed's side rail (same controller) | Night path: 3% amber when you get up while asleep | $15 |
 | Bias light strip behind the desk OLED | Eases eye strain; follows the PC on/off | $20 |
 | Desk lamp (the straw-hat lamp): smart bulb, optional | Desk task light, part of desk scenes | $35 |
@@ -141,6 +141,33 @@ No dock upgrade needed.
 **Desk hardware (not in the smart-home totals):** LG 42" OLED TV, two clamp
 arms (heavy-duty for the OLED), an Ultra High Speed HDMI 2.1 cable, a USB-C to
 DisplayPort cable.
+
+## Desk audio
+
+- **Current speakers:** Logitech Z407 (on Bluetooth), to be retired or moved
+  once the new system is in.
+- **New: WiiM Amp** (standard, not the Pro, which lacks AirPlay; AirPlay 2;
+  60 W/ch into 8 ohms, 120 W/ch into 4 ohms; subwoofer output) with **ELAC
+  Debut 3.0 DB63** passive speakers, on desk stands or pads, angled to the ears.
+  2.0 for now; a sub on the WiiM's sub out is optional later.
+- **Signal path:** Z13 -> USB-to-optical converter -> WiiM optical in (the
+  line-in stays free). Windows volume at 100%; volume controlled through the
+  WiiM / Home Assistant. Auto-sense on for optical.
+- **Jarvis speaks here even with the Z13 off**, through the official local
+  WiiM integration (Home Assistant 2026.4+). A "Jarvis speaks" script saves the
+  current input, speaks, then switches back to optical (the WiiM doesn't
+  return from a Wi-Fi source by itself). It also joins Music Assistant like any
+  other speaker.
+- **Twitch:** OBS captures the Z13's audio before the converter, so Jarvis
+  never reaches the stream and the amp's latency doesn't matter to it. Use
+  headphones or OBS noise suppression when live.
+- **Mark II:** KEF LS50 Meta on the same WiiM Amp; the DB63s move to the living
+  room with a second WiiM (multiroom).
+
+## Sharingan rug
+
+The round red-and-black Sharingan rug moves here, in front of the desk and
+Twitch setup, with a clear chair mat on top if the chair has castors.
 
 ## Game streaming and the bedroom network
 

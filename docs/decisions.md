@@ -5,6 +5,14 @@ made that someone (or a future Claude session) might otherwise undo.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-23 | Feature walls: dusty violet (not pink-leaning mauve, not grey-mauve) on the dining-facing side of the TV partition and the kitchen-doorway wall; black-and-white checker (peel-and-stick) on the back wall of the dining area. All other walls stay white (current colour); the TV face stays white | Living-room palette. Lease check before painting. |
+| 2026-11-23 | The dining area by the patio door becomes Angel's office / chill / crafting / content space. Meals move to a counter-height table with 2-3 stools in the transition between living and dining | Angel's space. |
+| 2026-11-23 | A Japanese-style folding screen marks the start of Angel's office (freestanding, cat-proof panels) | Divides without fixing anything to the walls. |
+| 2026-11-22 | Living-room palette: green leads (couch), brown/walnut anchors (recliner, table), purple accents (bean bag, wall, TV panel), cream softens, matte black frames (TV stand, hardware). No gold anywhere (Angel). Orange bean bag optional | Household palette. |
+| 2026-11-22 | Living-room rug: Addison Rugs "Mayfield" washable zebra print (Overstock item #46103699), Beige, 9x12. Tonal, low (~0.39"), robot-vacuum and VR friendly | Supersedes all earlier rug shortlists; the custom shooting-star rug is shelved. |
+| 2026-11-22 | TV stand: keep the black glass stand; vinyl-wrap the curved wooden side legs plum (left) and sage (right), matte | Supersedes the Switch red/blue and plum/gold ideas. |
+| 2026-11-22 | Bedroom desk audio: WiiM Amp (standard, not Pro: the Amp Pro lacks AirPlay) + ELAC Debut 3.0 DB63 passive speakers | Jarvis must speak in the bedroom with the Z13 off (official local WiiM integration); AirPlay 2 for iOS. Supersedes the Edifier M60 / KEF LSX II LT recommendations. |
+| 2026-11-22 | Bedroom desk speakers are 2.0; neighbours only a minor consideration (sub optional later) | |
 | 2026-11-22 | Homes are named as suit marks: apartment 1 = "Mark I", the next home = "Mark II" | Household naming. |
 | 2026-11-22 | Bedroom: no separate TV. Main desk screen: LG 42" OLED TV on a heavy-duty clamp arm, swivels toward the bed; side: Sceptre 24" vertical on its own arm for chat. 120 Hz everywhere | The desk is used more than a bedroom TV; the OLED doubles as one (LG webOS integration). Static content kept off the OLED. 32" main as fallback if 42" is too close. |
 | 2026-11-22 | Flow Z13 cabling: 240 W charger, HDMI 2.1 to the OLED, USB4 to the Anker A83C3 dock, USB4 to the Sceptre via USB-C to DP | No dock upgrade needed. |

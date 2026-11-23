@@ -5,12 +5,63 @@ main gaming PC (Windows, Steam Big Picture, AMD RX 9070 XT) connected to it, Que
 gateway on the TV stand (the server will sit beside it). Frigidaire
 through-the-wall AC. Two sets of floor-length vertical blinds with bead chains:
 the large side window and the patio door. A flush ceiling light over the
-dining table; the switch by the TV controls a wall outlet. Green shag rug. A cat
-is coming soon.
+dining area (which becomes Angel's office: see `angel-office.md`); the switch
+by the TV controls a wall outlet. A cat is coming soon.
 
 **Status:** planned. Sound system: open system, staged, low priority (no
 budget set yet). Litter box: utility closet (see entry.md).
 The dining light's switch is on the wall opposite the windows, right of the TV.
+
+## Furniture (confirmed)
+
+- **Couch:** Cushie, light green, 98.5" wide.
+- **Recliner:** brown.
+- **Bean bags:** purple One Piece Devil Fruit (lithic.home), confirmed; an
+  orange one is optional.
+- **TV stand:** black glass, 3-tier, with curved wooden side legs, to be
+  vinyl-wrapped matte **plum (left)** and **sage (right)**. Order swatches.
+
+### Coffee table
+
+- Proposed: walnut stain (repeats the recliner's brown); black is still
+  acceptable. Undecided.
+- **LEGO bed under the glass:** a base of Sand Green flat tiles/plates (Black
+  or Dark Blue if the table stays black); a shooting star in tiles: White head,
+  tail fading Medium Lavender to Dark Purple; a scatter of 1x1 round tiles
+  (Medium Lavender, Dark Purple, White). Prefer flat tiles: flush, nothing to
+  trap dust or cat hair. Optional One Piece easter egg. Source through LEGO
+  Pick a Brick or BrickLink.
+
+## Rug
+
+- **Addison Rugs "Mayfield" washable zebra print, Beige, 9x12** (Overstock
+  item #46103699); check the pattern and model are the zebra when choosing the
+  size. Expect ~$350-400. At 9x12 it likely needs a commercial washer.
+- A thin non-slip pad underneath; keep the total height under 2 cm for the
+  robot vacuum and VR.
+- Beige shows grey cat fur a little more: a daily robot-vacuum pass over the
+  rug while you're out.
+- (A custom "Shooting Star Rug" concept exists on a design canvas; shelved.)
+
+## Walls and accents
+
+- **Dusty violet wall:** the dining-facing side of the TV partition (wrapping
+  from the TV-wall corner) and the wall around the kitchen doorway. Stop the
+  paint at the partition's outside corner; it meets the checker wall at an
+  inside corner with a crisp line. Test swatches at night. **Lease check
+  before painting.**
+- All other walls stay white; the TV face stays white.
+- **Accents:** matte black or walnut (lamp bases, frames, hardware); cream
+  throws and cushions. **No gold** (Angel). The Iron Man helmet collectible:
+  confirm with Angel whether it's exempt.
+- **WLED idle scenes** lavender and amber; **teal is reserved for Jarvis**.
+
+## Transition zone (meals)
+
+- A **counter-height table with 2-3 stools** between the living and dining
+  areas (walnut or matte black; stools tuck under; keep the walkway clear).
+- **Pattern budget for the open space:** the zebra rug and the checker wall
+  only; keep every other textile solid.
 
 ## Network (the gateway is right here)
 
@@ -104,7 +155,7 @@ Daylight from two big windows, but only one ceiling light (dining).
 | Behind-TV light: WLED strip on an ESP32 controller, with **HyperHDR** on the gaming PC capturing the screen | About 3.5 m for the 55" C9 (a 5 m reel cut to fit, ~210 LEDs at 60/m). Follows the picture for everything from the PC; music-reactive (LedFx) once the sound system exists. The same controller also drives strips along the shelf back edges and **Doctor Doom's green eyes**, each its own segment. |
 | **Infinity Gauntlet stones:** SMLIGHT SLWF-03 (pre-flashed WLED, screw terminals, USB-C power) with Pimoroni flexible LED wire cut into 6 pieces | One WLED segment per stone, so each stone is its own light. No soldering. |
 | 2 floor lamps (one by the couch, one corner uplight) with Hue colour bulbs | Main evening light for the living area |
-| Hue colour bulb in the dining ceiling fixture + Lutron Aurora on its switch | Dining light, always powered, dimmable from the wall |
+| Hue colour bulb in the dining ceiling fixture + Lutron Aurora on its switch | Now the light for Angel's office (see `angel-office.md`); always powered, dimmable from the wall |
 | Lamp in the switched outlet by the TV, Hue bulb, Aurora or a guard on that switch | So the outlet switch can't cut power to a smart bulb |
 
 The behind-TV sync covers the PC (the only source). The TV's own apps (Netflix
@@ -156,8 +207,9 @@ can be reached from outside and passers-by can see in after dark.
 | Optional indoor camera with local RTSP (e.g. Reolink) | Check on the cat from any device; never pointed outside your own space |
 | Presence sensors mounted high; motion-based night lights dim | So the cat doesn't trigger "someone's home" or bright lights |
 
-Robot vacuum: the shag rug will tangle most robots. Either a model that can
-detect and skip rugs, or a lower-pile rug.
+Robot vacuum: the new Mayfield rug is low-pile (~0.39"), so the robot can
+clean it; schedule a daily pass over the rug while you're out (the beige
+shows grey cat fur a little more).
 
 ## Sound system (decision pending)
 

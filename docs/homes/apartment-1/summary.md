@@ -11,6 +11,7 @@ Everything planned, room by room. Detailed plans in `rooms/`.
 | Living room and dining (incl. network switch, purifier, camera, Frame charging, Gauntlet) | $1,325 | $1,065 | `rooms/living-room.md` |
 | Kitchen (incl. cat feeding station, wall tablet) | $955 | $575 | `rooms/kitchen.md` |
 | Bathroom and laundry (incl. shower music) | $650 | $615 | `rooms/bathroom.md` |
+| Angel's office (dining area) | not yet costed | | `rooms/angel-office.md` |
 | Entry and closets (incl. Litter-Robot 4) | $1,045 | $1,015 | `rooms/entry.md` |
 | **Total** | **~$5,330** | **~$4,385** | |
 

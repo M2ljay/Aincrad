@@ -21,6 +21,14 @@ Open questions and ideas not yet decided. Move items into a plan (and
 | Restore test | Unpack a backup into /tmp and check saves and config are there |
 | Bluetooth scanning in Docker | Get Home Assistant's Bluetooth working in the container |
 | Leftover keyring processes | Check the headless keyring doesn't leave processes running after each backup |
+| Measure the dining area | Wall to wall, with the kitchen doorway and patio door positions, for a layout sketch: Angel's office, the screen, the high-top table |
+| Order samples | Purple paint swatches; checker wallpaper sample; TV-leg vinyl swatches (plum, sage) |
+| Measure the coffee table's glass bed | LEGO plate/tile counts and the star layout |
+| Buy | Mayfield zebra Beige 9x12 + thin pad; patio contact + vibration sensors and charley bar (already in the living-room list); Zigbee button (Recording mode); HEPA purifier, temperature sensor + fan plug (Angel's office); WiiM Amp; ELAC DB63; USB-to-optical converter |
+| Tests | Ring light comes back on after a power cut; A/V sync in fast games through the optical path; the WiiM input-restore script |
+| Build | Recording mode, Office sleep, Dinner time, the 1-2 minute patio cat-escape alert, the "Jarvis speaks" WiiM script |
+| HASS.Agent MediaPlayer under Docker | If its TTS is silent, set the agent's Home Assistant address to 192.168.1.109 rather than the container IP |
+| Optional: bedroom subwoofer | On the WiiM Amp's sub out |
 | Repo: working `upload()` and keyring steps | Copy from serverv3 into `scripts/backup.conf.example` and `docs/backups.md` |
 
 ## Open questions
@@ -36,13 +44,17 @@ Open questions and ideas not yet decided. Move items into a plan (and
 | Does Angel use the bedroom TV? | Replacing it with the swivelling desk OLED |
 | Is there a coax jack near the living-room TV stand? | MoCA, if the streaming test struggles |
 | Should anime (One Piece, Naruto, Hunter x Hunter) join the décor themes? | Themed ideas |
+| Lease: painting permission (purple wall), a ceiling-track screen, camera rules | Living room, Angel's office |
+| Calendar platform (Google or iCloud) for the shared and Angel's content calendars on the dashboards | Calendars |
+| Walnut or black coffee table? Keep or drop the orange bean bag? | Living room |
+| Is the Iron Man helmet exempt from the no-gold rule? (ask Angel) | Living room décor |
 
 ## Ideas
 
 | Idea | Notes |
 |---|---|
 | **Jarvis HUD dashboard** | Mockup made (canvas "Jarvis HUD Dashboard": kitchen tablet, phone, Steam Frame). Dark navy, arc-reactor blue `#4FD1FF`, amber for attention; fonts Rajdhani / JetBrains Mono / Inter. Header "AINCRAD · MARK I"; systems strip: server, backup, power, internet. Next: build the Home Assistant theme and cards. |
-| **Live mode** (streaming) | HASS.Agent + OBS detect a live stream: bedroom announcements go to phones instead, the doorbell chime is muted in the bedroom, the headboard strip glows red as an on-air light |
+| **On Air mode** (Vonn streaming; was "Live mode") | HASS.Agent detects OBS live: bedroom announcements become silent phone notifications, DND on, the doorbell chime muted in the bedroom, shelf WLED and the headboard strip red as the on-air light; everything reverts when the stream ends |
 | **"Jarvis, bedroom gaming"** | Wake the gaming PC (WoL), living-room TV stays off, bedroom OLED to the right input, glow strip to gaming colours; the PC goes back to sleep afterwards |
 | **Network upgrade** (only if the streaming test struggles) | Ubiquiti UniFi: two Wi-Fi 7 APs (living room + bedroom), controller self-hosted on the V3 in Docker, PoE injector/switch, bedroom AP over MoCA (wireless mesh as fallback). Gateway Wi-Fi off; the BGW320 stays the router. Separate IoT network. APs' 2.4 GHz on channel 1 or 6 (Zigbee is on 25). Cheaper alternative: one standalone Wi-Fi 7 AP in the bedroom on MoCA. |
 | **Gateway security** | Change the BGW320's default Wi-Fi password and admin access code (both printed on its label). Never store them in the repo. |
