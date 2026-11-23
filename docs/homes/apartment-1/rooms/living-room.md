@@ -13,7 +13,9 @@ fur visibility in mind.
 budget set yet). Litter box: utility closet (see entry.md).
 The dining light's switch is on the wall opposite the windows, right of the TV.
 
-## Furniture (confirmed)
+## Décor
+
+### Furniture (confirmed)
 
 - **Couch:** Cushie, light green, 98.5" wide.
 - **Recliner:** brown.
@@ -33,13 +35,13 @@ The dining light's switch is on the wall opposite the windows, right of the TV.
   trap dust or cat hair. Optional One Piece easter egg. Source through LEGO
   Pick a Brick or BrickLink.
 
-## One Piece theme
+### One Piece theme
 
 Devil Fruit bean bags (purple confirmed); custom wanted posters of Vonn and
 Angel (on the purple wall, see `angel-office.md`); an optional One Piece
 easter egg in the coffee table's LEGO bed.
 
-## Rug
+### Rug
 
 - **Addison Rugs "Mayfield" washable zebra print, Beige, 9x12** (Overstock
   item #46103699); check the pattern and model are the zebra when choosing the
@@ -50,7 +52,7 @@ easter egg in the coffee table's LEGO bed.
   rug while you're out.
 - (A custom "Shooting Star Rug" concept exists on a design canvas; shelved.)
 
-## Walls and accents
+### Walls and accents
 
 - **Dusty violet wall:** the dining-facing side of the TV partition (wrapping
   from the TV-wall corner) and the wall around the kitchen doorway. Stop the
@@ -63,7 +65,7 @@ easter egg in the coffee table's LEGO bed.
   confirm with Angel whether it's exempt.
 - **WLED idle scenes** lavender and amber; **teal is reserved for Jarvis**.
 
-## Transition zone (meals)
+### Transition zone (meals)
 
 - A **counter-height table with 2-3 stools** between the living and dining
   areas (walnut or matte black; stools tuck under; keep the walkway clear).
@@ -218,7 +220,7 @@ Robot vacuum constraints: rugs low pile, no loop pile, total height with the
 pad under ~2 cm; a daily pass over the rug while you're out. The new Mayfield
 rug (~0.39") qualifies. Dock location to be decided.
 
-## Sound system (decision pending)
+## Sound system
 
 Goal: start in the living room, expand to every room for as long as this
 setup lives, controllable from every OS.

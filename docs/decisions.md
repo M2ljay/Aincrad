@@ -5,6 +5,7 @@ made that someone (or a future Claude session) might otherwise undo.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-11-23 | Bathroom décor theme: Van Gogh x Samurai Champloo ("ukiyo-e meets brushstrokes meets beats"); device plan unchanged | User's choice. |
 | 2026-11-23 | SAO naming in the UI: home = "Mark I" / "Town of Beginnings"; server = "CARDINAL"; VR session scene = "Link start" (ends with "LOG OUT") | Household theme for the HUD and scenes. |
 | 2026-11-23 | Angel has a cat allergy (planning constraint): the bedroom door stays closed with a fan in the bedroom; washable rugs; HEPA filtration where useful | Keeps the bedroom as low-allergen as possible. |
 | 2026-11-23 | Interior door sensors (bedroom, bathroom, fridge) carry the Home Assistant label "interior" and are excluded from security alerts, "left open" checks and status reports | A closed bedroom door with a contact sensor would otherwise raise the asleep/away alarm on every night-time trip. |

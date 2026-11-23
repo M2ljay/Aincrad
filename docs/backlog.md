@@ -24,7 +24,7 @@ Open questions and ideas not yet decided. Move items into a plan (and
 | Measure the dining area | Wall to wall, with the kitchen doorway and patio door positions, for a layout sketch: Angel's office, the screen, the high-top table |
 | Order samples | Purple paint swatches; checker wallpaper sample; TV-leg vinyl swatches (plum, sage) |
 | Measure the coffee table's glass bed | LEGO plate/tile counts and the star layout |
-| Buy | Mayfield zebra Beige 9x12 + thin pad; Zigbee button (Recording mode); temperature sensor + fan plug (Angel's office); WiiM Amp; ELAC DB63; USB-to-optical converter |
+| Buy | Mayfield zebra Beige 9x12 + thin pad; Zigbee button (Recording mode); temperature sensor + fan plug (Angel's office); WiiM Amp; ELAC DB63; USB-to-optical converter; Japanese folding screen; neon sign |
 | Tests | Ring light comes back on after a power cut; A/V sync in fast games through the optical path; the WiiM input-restore script |
 | Build | Recording mode, Office sleep, Dinner time, the "Jarvis speaks" WiiM script |
 | HASS.Agent MediaPlayer under Docker | If its TTS is silent, set the agent's Home Assistant address to 192.168.1.109 rather than the container IP |

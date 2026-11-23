@@ -39,7 +39,8 @@ transition zone (see `living-room.md`).
 
 ## Window (patio door)
 
-- Keep the vertical blinds; add thermal/blackout curtains on a rod or track
+- Keep the vertical blinds (their motor is already planned in
+  `living-room.md`); add thermal/blackout curtains on a rod or track
   mounted above and wider than the frame, so the panels stack clear of the
   slider, the security bar and the sensor.
 

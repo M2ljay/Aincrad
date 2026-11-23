@@ -9,6 +9,27 @@ light and the fan are on separate switches. Inward-swinging door.
 Confirmed: the vanity bar takes standard E26 bulbs, and the light switch is a
 toggle (so the Lutron Aurora fits). **Music in the shower is a must.**
 
+## Décor
+
+The device plan is unchanged; this is the look.
+
+- **Theme: Van Gogh x Samurai Champloo** ("ukiyo-e meets brushstrokes meets
+  beats"). Van Gogh collected and painted after Japanese woodblock prints;
+  Champloo mixes Edo Japan with hip-hop.
+- **Shower curtain:** Hokusai's "The Great Wave" (fabric, with a clear liner).
+- **Toilet-alcove back wall:** a pair: Hiroshige's "Sudden Shower over
+  Shin-Ōhashi Bridge" beside Van Gogh's "Bridge in the Rain (after Hiroshige)".
+- **Large wall beside the toilet:** an officially licensed Samurai Champloo
+  poster, or Van Gogh's "Almond Blossoms". Optional: a framed Nujabes record
+  sleeve.
+- Optional: a magnetic wave-pattern panel on the dryer's visible side.
+- **Palette:** indigo / Prussian blue, cream, ink black (suits the fixed cool
+  finishes). Fixed metals stay chrome; added accessories matte black or
+  bamboo. Replace the grey bath mat with a long indigo runner. No gold.
+- **Humidity:** art framed behind glass or acrylic; bathroom-rated Command
+  strips; no peel-and-stick wallpaper.
+- The "Champloo" scene (below) is the soundtrack; the night light stays amber.
+
 ## Lighting
 
 | Item | Role |
