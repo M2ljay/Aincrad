@@ -58,6 +58,11 @@ grouped or controlled by Home Assistant reliably. The standout:
 This makes the bathroom the first stage of the sound system: the Music
 Assistant server (already in the stack) gets switched on with the Roam 2.
 
+### "Champloo" scene
+
+A lo-fi / Nujabes playlist through Music Assistant on the existing Sonos Roam 2
+(no new speaker).
+
 ## Laundry
 
 - **Vibration sensors** on the washer cabinet and on the dryer: "The washer
@@ -117,7 +122,7 @@ Litter kit, wherever the box goes: vibration sensor ($20), IKEA VINDSTYRKA
 | Routine | What happens |
 |---|---|
 | Occupied | Vanity bar on (neutral white); off a minute after you leave |
-| Occupied in sleep mode | Only the toe-kick, 5% amber |
+| Occupied in sleep mode | Only the toe-kick, 5% amber (stays amber whatever the décor) |
 | Shower | Fan on at 70% humidity, off when it clears |
 | Washer / dryer done | Announced where you are |
 | Washing left in the washer | Up to three gentle reminders |

@@ -302,7 +302,7 @@ prices. Sound system listed separately (staged, low priority, not in the total).
 | **Climate and air** |||||
 | 14 | 1 | Broadlink RM4 Mini | Controls the Frigidaire AC by IR | $25 |
 | 15 | 1 | Apollo AIR-1 | CO2, PM2.5, VOC, temperature for the room; drives the purifier | $100 |
-| 16 | 1 | IKEA STARKVIND purifier (Zigbee) | Living/dining air (a second one goes by the litter box) | $230 |
+| 16 | 1 | IKEA STARKVIND purifier (Zigbee) | Living/dining air, placed near Angel's corner (craft dust, cat dander; a second one goes by the litter box) | $230 |
 | **Cat** (the feeder and fountain are in the kitchen list: the station is by the kitchen bin) |||||
 | 17 | 1 | Indoor camera with local RTSP (Reolink E1 Pro), optional | Check on the cat from any device; covers the patio door too | $50 |
 | | | | **Total** | **~$1,325** |

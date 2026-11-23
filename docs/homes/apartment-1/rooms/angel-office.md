@@ -46,8 +46,9 @@ transition zone (see `living-room.md`).
 ## Comfort and air
 
 - Temperature sensor + a fan on a smart plug (auto-cool).
-- A small **HEPA air purifier** (craft dust and cat dander; Angel has a cat
-  allergy).
+- Air: the living/dining **IKEA STARKVIND** purifier (see `living-room.md`)
+  covers this space; place it near Angel's corner (craft dust and cat dander;
+  Angel has a cat allergy).
 - An extra robot-vacuum pass around this corner.
 
 ## Storage
@@ -67,12 +68,10 @@ transition zone (see `living-room.md`).
 
 ## Security (ground-level patio door)
 
-- Contact sensor + stick-on glass vibration sensor; charley/security bar.
-  (These are the same devices as in the living-room list; not bought twice.)
-- Open-door checks in Goodnight and Link start; an alert if it's opened after
-  Goodnight (`openings_watch.yaml`); a cat-escape alert if it's open longer
-  than 1-2 minutes. Security actions keep phone confirmation. Camera pending
-  the lease rules.
+Covered by the living-room plan (`living-room.md`): contact sensor, glass
+vibration sensor, security bar, blind motor, optional camera. The existing
+alerts apply: door opened while asleep or away (`openings_watch.yaml`), and
+"door left open" after 10 minutes. Security actions keep phone confirmation.
 
 ## Scenes
 
@@ -80,7 +79,8 @@ transition zone (see `living-room.md`).
   rooms, the fan following the temperature.
 - **Dinner time** (at the high-top): warm overhead light, WLED amber, TV paused,
   announcements held.
-- Ceiling flush mount: smart bulbs (bulb base to be confirmed).
+- Ceiling flush mount: already planned (Hue bulbs + Lutron Aurora, see
+  `living-room.md`).
 
 ## Calendars
 
@@ -90,6 +90,6 @@ transition zone (see `living-room.md`).
 
 ## Status
 
-Planned, not yet costed. Not built yet: Recording mode, Office sleep, Dinner
-time and the 1-2 minute cat-escape alert are described here but have no
+Planned, not yet costed. Not built yet: Recording mode, Office sleep and
+Dinner time are described here but have no
 automations yet.

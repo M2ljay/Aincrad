@@ -166,8 +166,11 @@ DisplayPort cable.
 - **Twitch:** OBS captures the Z13's audio before the converter, so Jarvis
   never reaches the stream and the amp's latency doesn't matter to it. Use
   headphones or OBS noise suppression when live.
-- **Mark II:** KEF LS50 Meta on the same WiiM Amp; the DB63s move to the living
-  room with a second WiiM (multiroom).
+- Fits the music decision: AirPlay 2 + Google Cast, and Music Assistant drives
+  the WiiM like any other speaker.
+- **Mark II:** KEF LS50 Meta on the same WiiM Amp; the DB63s then become the
+  starter bookshelf pair for the living-room receiver (the sound system's
+  first stage), not a second WiiM.
 
 ## Sharingan rug
 
@@ -225,7 +228,7 @@ local: Zigbee, Matter, or Wi-Fi with a local Home Assistant integration.
 | # | Qty | Device | Role | ~Price |
 |---|---|---|---|---|
 | **Voice and presence** |||||
-| 1 | 1 | Home Assistant Voice Preview Edition | Jarvis on the nightstand; its 3.5 mm output can feed a better speaker later | $59 |
+| 1 | 1 | Home Assistant Voice Preview Edition | Jarvis on the nightstand, for voice; bedroom music goes through the desk WiiM Amp, not the Voice PE's 3.5 mm output | $59 |
 | 2 | 1 | **Aqara FP2** presence sensor (Wi-Fi, multi-zone) *(was FP1E)* | Separate zones for bed and desk: Jarvis knows you sat down at the Z13 vs got into bed, and can count people. Native in Apple Home too. Mount high (cat). | $80 |
 | 3 | 2 | Third Reality Zigbee motion sensor | Night path by the bed; walk-in closet | $30 |
 | 4 | 2 | Aqara Wireless Mini Switch | Bedside: press = lights, double = goodnight, hold = good morning | $30 |

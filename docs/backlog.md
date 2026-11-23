@@ -24,9 +24,9 @@ Open questions and ideas not yet decided. Move items into a plan (and
 | Measure the dining area | Wall to wall, with the kitchen doorway and patio door positions, for a layout sketch: Angel's office, the screen, the high-top table |
 | Order samples | Purple paint swatches; checker wallpaper sample; TV-leg vinyl swatches (plum, sage) |
 | Measure the coffee table's glass bed | LEGO plate/tile counts and the star layout |
-| Buy | Mayfield zebra Beige 9x12 + thin pad; patio contact + vibration sensors and charley bar (already in the living-room list); Zigbee button (Recording mode); HEPA purifier, temperature sensor + fan plug (Angel's office); WiiM Amp; ELAC DB63; USB-to-optical converter |
+| Buy | Mayfield zebra Beige 9x12 + thin pad; Zigbee button (Recording mode); temperature sensor + fan plug (Angel's office); WiiM Amp; ELAC DB63; USB-to-optical converter |
 | Tests | Ring light comes back on after a power cut; A/V sync in fast games through the optical path; the WiiM input-restore script |
-| Build | Recording mode, Office sleep, Dinner time, the 1-2 minute patio cat-escape alert, the "Jarvis speaks" WiiM script |
+| Build | Recording mode, Office sleep, Dinner time, the "Jarvis speaks" WiiM script |
 | HASS.Agent MediaPlayer under Docker | If its TTS is silent, set the agent's Home Assistant address to 192.168.1.109 rather than the container IP |
 | Optional: bedroom subwoofer | On the WiiM Amp's sub out |
 | Repo: working `upload()` and keyring steps | Copy from serverv3 into `scripts/backup.conf.example` and `docs/backups.md` |
@@ -45,7 +45,7 @@ Open questions and ideas not yet decided. Move items into a plan (and
 | Is there a coax jack near the living-room TV stand? | MoCA, if the streaming test struggles |
 | Should anime (One Piece, Naruto, Hunter x Hunter) join the décor themes? | Themed ideas |
 | Lease: painting permission (purple wall), a ceiling-track screen, camera rules | Living room, Angel's office |
-| Calendar platform (Google or iCloud) for the shared and Angel's content calendars on the dashboards | Calendars |
+| Calendars: Angel wants a shared household calendar on the kitchen tablet plus her own content calendar in her office. Platform (Google or iCloud)? | Dashboards |
 | Walnut or black coffee table? Keep or drop the orange bean bag? | Living room |
 | Is the Iron Man helmet exempt from the no-gold rule? (ask Angel) | Living room décor |
 
