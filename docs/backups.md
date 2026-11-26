@@ -41,6 +41,16 @@ end-to-end encrypted; local copies are root-only (mode 600).
      was done on the server.
    - Remote pruning isn't set up yet (about 2 GB a year; see the backlog).
 
+## Core Health on the gaming PC
+
+Each run also writes `homeassistant/www/core-status.json`: the result, the last
+success, failures in a row, free space on `/mnt/storage` and whether RomM
+answers. Home Assistant serves that folder without a login, so Core on the
+gaming PC reads `http://serverv3:8123/local/core-status.json` and shows it in
+its Health section. The file holds no passwords or paths beyond the storage
+mount. Home Assistant only serves `www/` if the folder existed when it started,
+so restart Home Assistant once after the first backup run.
+
 ## Restore
 
 ```bash
