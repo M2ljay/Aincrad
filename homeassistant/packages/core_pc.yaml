@@ -1,0 +1,149 @@
+# Core, the living-room gaming PC (Eternal Core), in Home Assistant.
+#
+# Core publishes its own state over MQTT with discovery, so its entities appear
+# by themselves under the device "Core (<PC name>)": game running and which
+# game, Nuvio/Stremio playing, idle, asleep, Stream mode, VR, plus three
+# controls (Wake TV, Stream mode switch, Sleep PC). Updating Steam is not
+# offered: it stays on the PC.
+#
+# This package adds:
+#   - Aincrad's sleep mode published for Core (it skips its bedtime "save now"
+#     reminders while sleep mode is on);
+#   - lights down in the living room while a game runs, back when it ends;
+#   - a movie scene while Nuvio or Stremio plays, back when it stops.
+# Nothing here acts while sleep mode is on.
+#
+# Setup (once):
+#   1. A broker login for Core, on the server (no -c: that would replace the file):
+#        docker compose exec mosquitto mosquitto_passwd -b /mosquitto/config/passwd core '<password>'
+#        docker compose restart mosquitto
+#   2. On the PC: Core > Gaming Mode > Home Assistant: server serverv3, port 1883,
+#      user core, the password (Save password), turn it on.
+#   3. The entities are named after the PC: core_<node>_<what>, where <node> is
+#      the PC's name in lower case (Core's agent log says "connected ... as
+#      core/<node>"). Replace "livingroom_pc" below with it.            # EDIT
+
+automation:
+  - id: core_pc_publish_sleep_mode
+    alias: "Core PC: tell Core about sleep mode"
+    description: Core reads aincrad/sleep_mode (retained) and keeps quiet while it is on.
+    triggers:
+      - trigger: state
+        entity_id: input_boolean.sleep_mode
+      - trigger: homeassistant
+        event: start
+    actions:
+      - action: mqtt.publish
+        data:
+          topic: aincrad/sleep_mode
+          payload: "{{ states('input_boolean.sleep_mode') }}"
+          retain: true
+
+  - id: core_pc_game_lights_down
+    alias: "Core PC: lights down when a game starts"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.core_livingroom_pc_game        # EDIT
+        from: "off"
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.sleep_mode
+        state: "off"
+      # Streaming to a handheld: nobody is sitting in front of the TV.
+      - condition: state
+        entity_id: binary_sensor.core_livingroom_pc_stream_mode # EDIT
+        state: "off"
+    actions:
+      - action: scene.create
+        data:
+          scene_id: core_pc_before_game
+          snapshot_entities: "{{ area_entities('living_room') | select('match', 'light\\.') | list }}"
+      - action: light.turn_on
+        target: {area_id: living_room}
+        data:
+          brightness_pct: 15     # EDIT to taste
+          transition: 3
+
+  - id: core_pc_game_lights_back
+    alias: "Core PC: lights back when the game ends"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.core_livingroom_pc_game        # EDIT
+        from: "on"
+        to: "off"
+        for: "00:01:00"          # a quick restart of the game does not flash the lights
+    conditions:
+      - condition: state
+        entity_id: input_boolean.sleep_mode
+        state: "off"
+      - condition: template      # only if the lights were dimmed by the automation above
+        value_template: "{{ states('scene.core_pc_before_game') not in ['unknown', 'unavailable'] }}"
+    actions:
+      - action: scene.turn_on
+        target: {entity_id: scene.core_pc_before_game}
+        data:
+          transition: 3
+
+  - id: core_pc_movie_scene
+    alias: "Core PC: movie scene while Nuvio or Stremio plays"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.core_livingroom_pc_media_playing   # EDIT
+        from: "off"
+        to: "on"
+    conditions:
+      - condition: state
+        entity_id: input_boolean.sleep_mode
+        state: "off"
+    actions:
+      - action: scene.create
+        data:
+          scene_id: core_pc_before_movie
+          snapshot_entities: "{{ area_entities('living_room') | select('match', 'light\\.') | list }}"
+      - action: light.turn_on
+        target: {area_id: living_room}
+        data:
+          brightness_pct: 5      # EDIT to taste
+          transition: 5
+      - action: cover.close_cover    # against glare on the screen
+        target: {area_id: living_room}
+        continue_on_error: true
+
+  - id: core_pc_movie_scene_end
+    alias: "Core PC: lights back when the movie stops"
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.core_livingroom_pc_media_playing   # EDIT
+        from: "on"
+        to: "off"
+        for: "00:02:00"          # a pause to grab a snack keeps the scene
+    conditions:
+      - condition: state
+        entity_id: input_boolean.sleep_mode
+        state: "off"
+      - condition: template
+        value_template: "{{ states('scene.core_pc_before_movie') not in ['unknown', 'unavailable'] }}"
+    actions:
+      - action: scene.turn_on
+        target: {entity_id: scene.core_pc_before_movie}
+        data:
+          transition: 5
+
+  # Core's own automations can send events (Core > Gaming Mode > Automations,
+  # action "Tell Home Assistant"). They arrive as the "Automation" event entity
+  # and on core/<node>/event. Example hook, off until you add actions:
+  - id: core_pc_event_example
+    alias: "Core PC: example reaction to a Core event"
+    mode: queued
+    triggers:
+      - trigger: mqtt
+        topic: core/+/event
+    conditions:
+      - condition: template
+        value_template: "{{ trigger.payload_json.event_type | default('') == 'stream-on' }}"
+    actions:
+      - action: logbook.log
+        data:
+          name: Core
+          message: "A stream started on the gaming PC."

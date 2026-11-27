@@ -30,6 +30,7 @@ Open questions and ideas not yet decided. Move items into a plan (and
 | HASS.Agent MediaPlayer under Docker | If its TTS is silent, set the agent's Home Assistant address to 192.168.1.109 rather than the container IP |
 | Optional: bedroom subwoofer | On the WiiM Amp's sub out |
 | Repo: working `upload()` and keyring steps | Copy from serverv3 into `scripts/backup.conf.example` and `docs/backups.md` |
+| Core MQTT bridge | Create the `core` broker login, turn the bridge on in Core on the PC, replace `livingroom_pc` in `packages/core_pc.yaml` with the PC's node name, tune the dim levels |
 
 ## Open questions
 

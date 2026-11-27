@@ -32,3 +32,5 @@ the home-specific plan and a few settings change.
    way as before. Reassign devices to their new Areas.
 4. Review home-specific packages; retire or adapt them.
 5. Tailscale, phones and Steam Frame need nothing: the addresses don't change.
+6. The gaming PC (Core) reaches the MQTT broker as `serverv3`. If that name does not resolve on the new
+   network, enter the server's address in Core > Gaming Mode > Home Assistant.

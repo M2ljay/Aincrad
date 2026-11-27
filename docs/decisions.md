@@ -70,3 +70,4 @@ made that someone (or a future Claude session) might otherwise undo.
 | 2026-11-21 | Home Assistant in Docker on the existing RomM server | Ubuntu + Docker already running; 32 GB RAM and Ryzen 8840U are ample. |
 | 2026-11-21 | Renter-friendly hardware only while renting | No rewiring or drilling; originals kept in a labelled box. |
 | 2026-11-21 | Security actions need phone confirmation | Voice alone never unlocks, opens or disarms anything. |
+| 2026-11-26 | The gaming PC (Core) talks to Home Assistant over MQTT with discovery, through Aincrad's Mosquitto, with its own broker login | Local and push-based; the entities appear without YAML and survive a Home Assistant rebuild. Core only offers wake TV, Stream mode and sleep; updating Steam stays on the PC. Sleep mode goes back to Core on `aincrad/sleep_mode` so it keeps quiet at night. Example automations in `packages/core_pc.yaml`. |
