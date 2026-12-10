@@ -54,8 +54,9 @@ Bedtime around 4am: routines key off `input_boolean.sleep_mode`, not clock
 times. A cat is planned: motion/presence automations must tolerate pet
 movement (sensors mounted high, dim night lights, no alarms on motion alone).
 Rooms are planned one at a time in `docs/homes/<home>/rooms/`.
-Homes are named as suit marks: apartment 1 (`docs/homes/apartment-1/`) is
-"Mark I"; the next home will be "Mark II".
+The home is Latveria; Jarvis is the assistant that runs it. Homes are
+numbered as suit marks: apartment 1 (`docs/homes/apartment-1/`) is
+"Latveria Mark I"; the next home will be "Latveria Mark II".
 
 ## Rules for changes
 

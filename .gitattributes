@@ -1,0 +1,3 @@
+# Count Home Assistant YAML in GitHub's language bar
+*.yaml linguist-detectable
+*.yml linguist-detectable

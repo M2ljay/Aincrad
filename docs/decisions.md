@@ -5,6 +5,11 @@ made that someone (or a future Claude session) might otherwise undo.
 
 | Date | Decision | Why |
 |---|---|---|
+| 2026-12-10 | The home is named Latveria; Jarvis is the assistant that runs it, not the home's name (reverses the earlier plan to run everything under the Jarvis name and logo) | The home needed its own identity, separate from its steward. |
+| 2026-12-10 | Homes are "Latveria Mark I", "Latveria Mark II" and so on; this apartment is Latveria Mark I | Keeps the suit-mark numbering under the new name. |
+| 2026-12-10 | Repository renamed from M2ljay/Aincrad to M2ljay/Eternal-Latveria; Aincrad is now only the VR branch of the Eternal family | Ends the overlap between the home and VR names. |
+| 2026-12-10 | Eternal family branches: Core, Aincrad (VR), Sunny, Netrunner, Jarvis and Latveria; Latveria and Jarvis are separate branches | Family hierarchy, recorded in the Core guide. |
+| 2026-12-10 | The travel branch is Sunny (Eternal Sunny), renamed from Log Pose; it covers everything on the go, including the AYN Thor and AYN Portal handhelds, and keeps the Log Pose logo | Log Pose stays as its symbol and One Piece tie. |
 | 2026-11-23 | Bathroom décor theme: Van Gogh x Samurai Champloo ("ukiyo-e meets brushstrokes meets beats"); device plan unchanged | User's choice. |
 | 2026-11-23 | SAO naming in the UI: home = "Mark I" / "Town of Beginnings"; server = "CARDINAL"; VR session scene = "Link start" (ends with "LOG OUT") | Household theme for the HUD and scenes. |
 | 2026-11-23 | Angel has a cat allergy (planning constraint): the bedroom door stays closed with a fan in the bedroom; washable rugs; HEPA filtration where useful | Keeps the bedroom as low-allergen as possible. |
