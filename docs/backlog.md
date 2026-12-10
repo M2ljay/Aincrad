@@ -17,6 +17,7 @@ Open questions and ideas not yet decided. Move items into a plan (and
 
 | Item | Notes |
 |---|---|
+| Latveria logo | Design with Gemini for the Eternal family; original centrepiece (no Doom mask) |
 | Prune remote backups | About 2 GB a year in Proton Drive; not urgent |
 | Restore test | Unpack a backup into /tmp and check saves and config are there |
 | Bluetooth scanning in Docker | Get Home Assistant's Bluetooth working in the container |
