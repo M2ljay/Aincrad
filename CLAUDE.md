@@ -1,4 +1,4 @@
-# Aincrad
+# Latveria
 
 Home automation for this household: Home Assistant in Docker on the RomM box,
 with Claude as the "Jarvis" voice and chat assistant. Start with README.md and
